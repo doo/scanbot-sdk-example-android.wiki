@@ -38,3 +38,4 @@ The result `documentBitmap` is the cropped (and optionally filtered) document im
 * `ContourDetector.IMAGE_FILTER_DEEP_BINARIZATION` - A filter for black and white conversion primary used for low-contrast documents.
 * `ContourDetector.IMAGE_FILTER_EDGE_HIGHLIGHT` - A filter that enhances edges in low-contrast documents.
 * `ContourDetector.IMAGE_FILTER_LOW_LIGHT_BINARIZATION` - Binarization filter primarily intended to use on low-contrast documents with hard shadows.
+* `ContourDetector.IMAGE_FILTER_LOW_LIGHT_BINARIZATION_2` - Binarization filter primarily intended to use on low-contrast documents with hard shadows.
