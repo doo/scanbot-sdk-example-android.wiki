@@ -1,9 +1,20 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.54.0**
+The current version of the SDK is **1.55.0**
 
 
 ## Release History and Changelog
+
+### Version 1.55.0 (17 Oct 2019)
+- 🎉 New:
+  * Added new features in `TIFFWriter`:
+    - Support for further TIFF compressions like CCITTFAX4, ADOBE_DEFLATE, etc. See the enum `TIFFImageWriterCompressionOptions`.
+    - Ability to define DPI value in TIFF metadata.
+- 🚀 Improvements:
+  * Improved API of the `TIFFWriter` class:
+    - Deprecated some methods like `writeBinarizedSinglePageTIFFFromFile`, `writeSinglePageTIFFFromFile`, `writeBinarizedMultiPageTIFFFromFileList`, `writeMultiPageTIFFFromFileList`. Instead please use the new unified and simplified methods based on TIFF parameters `TIFFImageWriterParameters` - e.g. `writeTIFFFromFiles(List<File> sourceFiles, File targetFile, TIFFImageWriterParameters parameters)`.
+- 👉 See our updated [tiff-writer](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/tiff-writer) example app.
+
 
 ### Version 1.54.0 (19 Aug 2019)
 - 🐞 Bug fixes:
