@@ -1,9 +1,18 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.55.0**
+The current version of the SDK is **1.56.0**
 
 
 ## Release History and Changelog
+
+### Version 1.56.0 (25 Oct 2019)
+- 🚀 Improvements:
+  * MRZ Scanner: Added all checkdigits in MRZ result as additional fields - see `MRZRecognitionResult.checkDigits`.
+- 🐞 Bug fixes:
+  * Fixed NPEs in the `EditPolygonImageView` when trying to use it without the `MagnifierView`.
+  * Fixed crashes in the beta Barcode Scanner with parsing AAMVA data of PDF417 barcodes on US driver licenses.
+  * Cleaned up SDK manifests (removed unused permissions as well as some obsolete and conflicting attributes).
+
 
 ### Version 1.55.0 (17 Oct 2019)
 - 🎉 New:
