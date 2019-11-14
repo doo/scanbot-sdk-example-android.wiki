@@ -41,6 +41,7 @@ The current version of the SDK is **1.56.1**
 
 ### Version 1.53.0 (15 Aug 2019)
 - 🎉 New:
+  * Added a new image filter `LOW_LIGHT_BINARIZATION_2`.
   * New recognizer for the European Health Insurance Cards (EHIC). 
     Provides live detection and data extraction of all fields on the back of the card. 
     Available as **Classical SDK Components** (`HealthInsuranceCardScanner`, `HealthInsuranceCardScannerFrameHandler`) as well as the **Ready-To-Use UI Component** (`HealthInsuranceCardScannerActivity`). 
