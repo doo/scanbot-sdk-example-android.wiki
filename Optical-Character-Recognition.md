@@ -10,6 +10,28 @@ The OCR engine supports a wide variety of languages. For each desired language a
 Furthermore the special data file `osd.traineddata` is required (used for orientation and script detection).
 The Scanbot SDK package contains no language data files to keep the SDK small in size. You have to download and include the desired files in your app.
 
+## Preconditions to achieve a good OCR result
+
+### Conditions while scanning
+A perfect document for OCR is flat, straight, doesn't show large shadows, folds, or any other objects that could distract it and is in the highest possible resolution. Our UI and algorithms do their best to meet these requirements. But as in photography, you can never fully get the image information back that was lost during the shot.
+
+### Languages
+You can use multiple languages for OCR. But since the recognition of characters and words is a very complicated process, increasing the number of languages lowers the overall precision. With more languages, there are more results where the detected word could match. We suggest using as few languages as possible. Make sure that the language you're trying to detect is supported by the SDK and added to the project.
+
+### Size and position
+Put the document on a flat surface. Take the photo from straight above in parallel to the document to make sure that the perspective correction doesn't need to fix much. The document should fill out the camera frame while still showing all of the text that needs to be recognized. This results in more pixels for each character that needs to be detected and hence, more detail. Skewed pages decrease the recognition quality.
+
+### Light and shadows
+More ambient light is always better. The camera takes the shot at a lower ISO value, which results in less grainy photos. You should make sure that there are no visible shadows. If you have large shadows, it's better to take the shot at an angle instead. That's why we also don't recommend to use the flashlight. From this low distance, it creates a light spot at the center of the document, which decreases the quality.
+
+### Focus
+The document needs to be properly focused so that the characters are sharp and clear. The auto-focus of the camera works well if you meet the minimum required distance for the lens to be able to focus. Which usually starts at 5-10cm.
+
+### Typefaces
+The OCR trained data is optimized for common serif and sans-serif font types. Decorative or script fonts decrease the quality of the detection a lot.
+
+
+## Implementing OCR
 
 ## Step 1 - Add OCR Feature as Dependency
 The OCR feature is provided in **Scanbot SDK Package II**. You have to add the corresponding dependency for Package II `io.scanbot:sdk-package-2` or higher in your `build.gradle`:
