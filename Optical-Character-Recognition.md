@@ -13,7 +13,7 @@ The Scanbot SDK package contains no language data files to keep the SDK small in
 ## Preconditions to achieve a good OCR result
 
 ### Conditions while scanning
-A perfect document for OCR is flat, straight, doesn't show large shadows, folds, or any other objects that could distract it and is in the highest possible resolution. Our UI and algorithms do their best to meet these requirements. But as in photography, you can never fully get the image information back that was lost during the shot.
+A perfect document for OCR is flat, straight, doesn't show large shadows, folds, or any other objects that could distract it and is in the highest possible resolution. Our UI and algorithms do their best to help you meet these requirements. But as in photography, you can never fully get the image information back that was lost during the shot.
 
 ### Languages
 You can use multiple languages for OCR. But since the recognition of characters and words is a very complicated process, increasing the number of languages lowers the overall precision. With more languages, there are more results where the detected word could match. We suggest using as few languages as possible. Make sure that the language you're trying to detect is supported by the SDK and added to the project.
