@@ -1,9 +1,14 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.56.2**
+The current version of the SDK is **1.56.3**
 
 
 ## Release History and Changelog
+
+### Version 1.56.3 (14 Jan 2020)
+- 🐞 Bug fixes:
+  * Fixed the camera issue in RTU UI `DocumentScannerActivity`.
+
 
 ### Version 1.56.2 (13 Dec 2019)
 - 🐞 Bug fixes:
