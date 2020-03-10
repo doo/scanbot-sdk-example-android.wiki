@@ -10,7 +10,7 @@ Implement the **Ready-To-Use UI** (RTU UI) with only a few lines of code and get
 ## Requirements
 
 ### Operating System
-- Android 4.1 (API Level 16) and higher
+- Android 5.0 (API Level 21) and higher
 
 ### Hardware
 - Rear-facing camera with autofocus
