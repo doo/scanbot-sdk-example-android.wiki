@@ -1,8 +1,11 @@
 The **Ready-To-Use UI** (RTU UI) is a set of easy to integrate and customize high-level UI components (Activities) for the most common tasks in Scanbot SDK: 
+
 - Document Scanner - `DocumentScannerActivity`
 - Cropping - `CroppingActivity`
 - MRZ Scanner - `MRZScannerActivity`
 - Barcode and QR-Code Scanner - `BarcodeScannerActivity`
+- European Health Insurance Card Scanner - `HealthInsuranceCardScannerActivity`
+- Customizable Workflow Scanner - `WorkflowScannerActivity`
 
 The design and behavior of these ready-to-use Activities are based on our long years of experience as well as the feedback from our SDK customers.
 
@@ -32,16 +35,15 @@ In order to use the RTU UI components you have to initialize the Scanbot SDK usi
 
 In your `Application` class:
 
-```
-import io.scanbot.sdk.ScanbotSDKInitializer;
+```kotlin
+import io.scanbot.sdk.ScanbotSDKInitializer
 
-@Override
-public void onCreate() {
-    new ScanbotSDKInitializer()
+override fun onCreate() {
+    ScanbotSDKInitializer()
       // .license(this, "YOUR_SCANBOT_SDK_LICENSE_KEY")
-      .initialize(this);
+      .initialize(this)
 
-    super.onCreate();
+    super.onCreate()
 }
 ```
 
