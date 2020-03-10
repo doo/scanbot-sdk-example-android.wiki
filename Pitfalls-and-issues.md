@@ -33,4 +33,4 @@ Solution: Either your trial license period is expired or you set the license key
   
 Solution: Our example apps doesn't contain a Scanbot SDK license key and run in a **trial mode (trial period of 1 minute)**. 
 After the trial period is over the Scanbot SDK functions will stop working. 
-The UI components (like Scanning UI) will stop working or may be terminated. You have to restart the app to get another trial period.
+The UI components (like Scanning UI) will stop working. You have to restart the app to get another trial period.
