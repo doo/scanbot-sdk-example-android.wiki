@@ -1,5 +1,6 @@
 Since version **1.39.0** the Scanbot SDK for Android provides a simple and convenient API ([`OpticalCharacterRecognizer`](https://scanbotsdk.github.io/documentation/android/api/io.scanbot.sdk/io/scanbot/sdk/ocr/OpticalCharacterRecognizer.html)) to run Optical Character Recognition (OCR) on images.
 As result you can get
+
 - a searchable PDF document with the recognized text layer (aka. sandwiched PDF document)
 - recognized text as plain text
 - bounding boxes of all recognized paragraphs, lines and words
@@ -47,11 +48,12 @@ Get the latest `$scanbotSdkVersion` from [[Release History]].
 You can find a list of all supported OCR languages and download links on this [Tesseract wiki page](https://github.com/tesseract-ocr/tesseract/wiki/Data-Files).
 
 ⚠️ Please choose and download the proper version of the language data files:
-- For the latest version of Scanbot SDK **1.50.0 or newer** - [LSTM Data Files for Version **4.00**](https://github.com/tesseract-ocr/tesseract/wiki/Data-Files#updated-data-files-for-version-400-september-15-2017).
-- For the older versions of Scanbot SDK **<= 1.41.0** - [Data Files for Version **3.04/3.05**](https://github.com/tesseract-ocr/tesseract/wiki/Data-Files#data-files-for-version-304305).
+- For the latest version of Scanbot SDK **1.50.0 or newer** - [LSTM Data Files for Version **4.00**](https://tesseract-ocr.github.io/tessdoc/Data-Files#data-files-for-version-400-november-29-2016).
+- For the older versions of Scanbot SDK **<= 1.41.0** - [Data Files for Version **3.04/3.05**](https://tesseract-ocr.github.io/tessdoc/Data-Files#data-files-for-version-304305).
 
 Download the files and place them in the assets sub-folder `assets/ocr_blobs/` of your app.
 Example:
+
 - `assets/ocr_blobs/eng.traineddata` // english language file
 - `assets/ocr_blobs/deu.traineddata` // german language file
 - `assets/ocr_blobs/osd.traineddata` // required special data file
