@@ -106,11 +106,10 @@ Since your application will work with high-resolution images it is strongly reco
 
 The Scanbot SDK must be initialized before usage. Add the following code snippets to your `Application` class:
 
-```java
-import io.scanbot.sdk.ScanbotSDKInitializer;
+```kotlin
+import io.scanbot.sdk.ScanbotSDKInitializer
 
-@Override
-public void onCreate() {
+override fun onCreate() {
     new ScanbotSDKInitializer()
       .license(this, LICENSE_KEY) // see below
       .initialize(this);
@@ -126,9 +125,9 @@ Please make sure to use the `ScanbotSDKInitializer` class from the new Java pack
 
 Use the method `license(application, "YOUR_SCANBOT_SDK_LICENSE_KEY")` on initialization of the Scanbot SDK to set your license key:
 
-```java
+```kotlin
 // This is an expired license key. Used only for demo code purposes!
-String LICENSE_KEY =
+const val LICENSE_KEY =
     "MiKudIf/IFGnwk/0ZQAhx58IGEV8/L" +
     "d6dF/F/j2TyLNNb+TCaIsQLOf2+/Ih" +
     "LRRPvRsHESA/b0KFqnxYl4briv3kzQ" +
@@ -143,11 +142,11 @@ String LICENSE_KEY =
     "Dvs0gbD1Lf0w==\nU2NhbmJvdFNESw" +
     "ppby5zY2FuYm90LmV4YW1wbGUuc2Rr" +
     "LmFuZHJvaWQKMTQ3ODA0NDc5OQoyCj" +
-    "I=\n";
+    "I=\n"
 
-new ScanbotSDKInitializer()
+ScanbotSDKInitializer()
         .license(this, LICENSE_KEY)
-        .initialize(this);
+        .initialize(this)
 ```
 
 Please make sure that you have inserted the exact key as it is stated in the license file - with all encoded line breaks `\n`.
@@ -155,18 +154,40 @@ Please make sure that you have inserted the exact key as it is stated in the lic
 
 ## License Checks in Production Apps
 
-⚠️ If your Scanbot SDK license has expired, any call of the Scanbot SDK API will terminate your app. To prevent this you should always check for license expiration during the runtime by calling the method `scanbotSDK.isLicenseValid()`. If this method returns `false`, you should disable any usage of the Scanbot SDK (functions, UI components, etc).
+⚠️ If your Scanbot SDK license has expired, any call to the Scanbot SDK API will return empty results. To prevent this you should always check for license expiration during the runtime via `licenseInfo.isValid`. If this property returns `false`, you should disable any usage of the Scanbot SDK (functions, UI components, etc).
+
+To handle License errors properly the `IScanbotSDKLicenseErrorHandler` might be used. The callback will be triggered if any license error has occurred. Use the following snippet to initialize Scanbot with a callback.
+
+```kotlin
+import io.scanbot.sdk.ScanbotSDK
+
+ScanbotSDKInitializer()
+    .withLogging(true)
+    .license(this, LICENSE_KEY)
+    .licenceErrorHandler(IScanbotSDKLicenseErrorHandler { status, feature ->
+        // Handle license errors here:
+        LoggerProvider.getLogger().d("ExampleApplication", "License status: ${status.name}")
+        if (feature != SdkFeature.NoSdkFeature) {
+            LoggerProvider.getLogger().d("ExampleApplication", "Missing SDK feature in license: ${feature.name}")
+        }
+    })
+    .initialize(this)
+```
 
 **We highly recommend to implement a suitable handling of this case in your app!**
 
 Example code for checking the license status:
 
-```java
-import io.scanbot.sdk.ScanbotSDK;
+```kotlin
+import io.scanbot.sdk.ScanbotSDK
 
-ScanbotSDK scanbotSDK = new ScanbotSDK(activity);
-if (scanbotSDK.isLicenseValid()) {
+// Check the license status:
+val licenseInfo = ScanbotSDK(activity).licenseInfo
+LoggerProvider.getLogger().d("ExampleApplication", "License status: ${licenseInfo.status}")
+LoggerProvider.getLogger().d("ExampleApplication", "License isValid: ${licenseInfo.isValid}")
+
+if (licenseInfo.isValid) {
     // Making your call into ScanbotSDK API is safe now.
-    // e.g. startDocumentScanner() or doSomeScanbotImageOperation()
+    // e.g. start barcode scanner
 }
 ```
