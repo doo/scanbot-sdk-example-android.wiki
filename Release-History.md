@@ -1,9 +1,31 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.56.3**
+The current version of the SDK is **1.60.0**
 
 
 ## Release History and Changelog
+
+### Version 1.60.0 (10 Mar 2020)
+- 🎉 New:
+  * Added new LicenseErrorHandler mechanism for tracking license check events during Scanbot SDK api calls
+  * Added `ImageProcessor` and `Operation` chains mechanism for the image processing
+  * Added Tunes for Image Filters
+  * Added `shutterSoundEnabled` configuration option for `DocumentScannerActivity` and `WorkflowScannerActivity` in RTU UI screens
+  * Added Multiple Objects Detector feature
+  * Added BusinessCardsImageProcessor
+  * Added the filter prediction feature (`FilterPredictor`)
+- 🚀 Improvements:
+  * Updated minimum Android API level to 21 (Android 5.0)
+  * Updated list of third party dependencies (see Libraries.txt)
+  * Updated ProGuard config
+  * Better Error Handling for `android.permission.CAMERA` permission in RTU UI screens
+  * Improved OCR by binarizing image before processing. To disable this, set `OcrSettings.binarize = false` during SDK initialization
+  * `ScanbotBarcodeDetector.decodeWithState()` is now deprecated. Please, use `ScanbotBarcodeDetector.detectFromNv21()` instead. It is also possible to detect barcodes from bitmap and jpeg bytearray
+  * Implemented new ML-based Scanbot Barcode Detector
+  * Removed support of `ScanbotBarcodeDetector.BarcodeDetectorType#GoogleVision` and `ScanbotBarcodeDetector.BarcodeDetectorType#ZXing` detectors
+- 🐞 Bug fixes:
+  * Fixed the live-detection for `ChequeScanner`
+
 
 ### Version 1.56.3 (14 Jan 2020)
 - 🐞 Bug fixes:
