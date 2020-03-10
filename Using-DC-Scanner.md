@@ -19,7 +19,7 @@ Try our [DC Scanner Example Apps](https://github.com/doo/scanbot-sdk-example-and
 
     api "io.scanbot:sdk-package-4:$latestVersion"
 
-It can be used in conjunction with `ScanbotCameraView` or separately. Let's have a look at example with `ScanbotCameraView`.
+It can be used in conjunction with `ScanbotCameraView` or separately. Let's have a look at the example with `ScanbotCameraView`.
 
 ### Step 2 - Prepare the OCR language blob file
 
@@ -72,7 +72,7 @@ new ScanbotSDKInitializer()
         false
     }
 
-`handle` will be triggered every time when `DCScanner` detects document content on the camera preview frame or if license error occured. If `result.value` is not `null` and `result.value.recognitionSuccessful` flag is `true` that shows DC content was successfully recognised. 
+`handle` will be triggered every time when `DCScanner` detects document content on the camera preview frame or if license error occurred. If `result.value` is not `null` and `result.value.recognitionSuccessful` flag is `true` that shows DC content was successfully recognized. 
 
 As a result you will get `DisabilityCertificateRecognizerResultInfo` object that contains all extracted data:
 
