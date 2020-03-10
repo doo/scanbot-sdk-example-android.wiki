@@ -45,5 +45,3 @@ If you want to get a selected polygon from `EditPolygonImageView` just call:
 
     editPolygonView.getPolygon();
 
-
-  
