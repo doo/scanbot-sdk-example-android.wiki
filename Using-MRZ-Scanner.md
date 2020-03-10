@@ -1,6 +1,7 @@
 The Scanbot SDK provides the ability to find and extract [Machine Readable Zone (MRZ)](https://en.wikipedia.org/wiki/Machine-readable_passport) content from ID cards, passports and travel documents.
 
 Depending on the type of document following fields can be extracted:
+
 * document code
 * first name
 * last name
@@ -48,19 +49,38 @@ new ScanbotSDKInitializer()
 
 ### Step 4 - Add result handler for `MRZScannerFrameHandler`
 
+    //java example
     mrzScannerFrameHandler.addResultHandler(new MRZScannerFrameHandler.ResultHandler() {
         @Override
-        public boolean handleResult(MRZRecognitionResult mrzRecognitionResult) {
-            if (mrzRecognitionResult != null && mrzRecognitionResult.recognitionSuccessful) {
-                // MRZ is recognised. Do whatever you want with result.
+        public boolean handle(FrameHandlerResult<? extends MRZRecognitionResult, ? extends SdkLicenseError> result) {
+            if (result instanceof FrameHandlerResult.Success) {
+                MRZRecognitionResult mrzRecognitionResult = (MRZRecognitionResult) ((FrameHandlerResult.Success) result).getValue();
+                if (mrzRecognitionResult != null && mrzRecognitionResult.recognitionSuccessful) {
+                    //to do something with result here
+                }
             }
             return false;
         }
     });
+        
+    //kotlin example
+    mrzScannerFrameHandler.addResultHandler { result ->
+        when (result) {
+            is FrameHandlerResult.Success -> result.value?.let {
+                if (it.recognitionSuccessful) {
+                    //to do someting with result here
+                }
+            }
+            is FrameHandlerResult.Failure -> {
+                //handle license error here
+            }
+        }
+        false
+    }
 
-`handleResult(MRZRecognitionResult mrzRecognitionResult)` will be triggered every time when `MRZScanner` detects MRZ area on the camera preview frame. If `mrzRecognitionResult` is not `null` and `mrzRecognitionResult.recognitionSuccessful` flag is `true` that shows MRZ content was successfully recognized. 
+`handle(FrameHandlerResult<? extends MRZRecognitionResult, ? extends SdkLicenseError> result)` will be triggered every time when `MRZScanner` detects MRZ area on the camera preview frame or license error has occurred.
 
-As a result you will get `MRZRecognitionResult` object which contains all extracted data fields like `result.documentCode`, `result.firstName`, etc.
+When MRZ area is detected you will get `MRZRecognitionResult` object as a result which contains all extracted data fields like `result.documentCode`, `result.firstName`, etc.
 
 You can now run your app and should see a simple camera preview which can scan MRZ data on your document.
 
