@@ -1,6 +1,7 @@
 The Scanbot SDK provides the ability to find and extract content from German **Disability Certificates** (DC / AU-Bescheinigung) forms. 
 
 Following fields can be extracted:
+
 * Checkboxes:
   - Initial Certificate (Erstbescheinigung)
   - Renewed Certificate (Folgebescheinigung)
@@ -46,21 +47,36 @@ new ScanbotSDKInitializer()
 
 ### Step 4 - Add result handler for `DCScannerFrameHandler`
 
+    //java example
     dcScannerFrameHandler.addResultHandler(new DCScannerFrameHandler.ResultHandler() {
-            @Override
-            public boolean handleResult(DisabilityCertificateRecognizerResultInfo resultInfo) {
-                if (resultInfo != null && resultInfo.recognitionSuccessful) {
-                    // DC content is recognised. Do whatever you want with result.
-                }
-                return false;
+        @Override
+        public boolean handle(FrameHandlerResult<? extends DisabilityCertificateRecognizerResultInfo, ? extends SdkLicenseError> result) {
+            if (result instanceof FrameHandlerResult.Success) {
+                DisabilityCertificateRecognizerResultInfo resultInfo = (DisabilityCertificateRecognizerResultInfo) ((FrameHandlerResult.Success) result).getValue();
+                //to do something with result here
             }
+            return false;
+        }
     });
 
-`handleResult(DisabilityCertificateRecognizerResultInfo resultInfo)` will be triggered every time when `DCScanner` detects document content on the camera preview frame. If `resultInfo` is not `null` and `resultInfo.recognitionSuccessful` flag is `true` that shows DC content was successfully recognised. 
+    //kotlin example
+    dcScannerFrameHandler.addResultHandler { result ->
+        when (result) {
+            is FrameHandlerResult.Success -> {
+                // to do something with result here result.value
+            }
+            is FrameHandlerResult.Failure -> {
+                // handle license problem here result.error
+            }
+        }
+        false
+    }
+
+`handle` will be triggered every time when `DCScanner` detects document content on the camera preview frame or if license error occured. If `result.value` is not `null` and `result.value.recognitionSuccessful` flag is `true` that shows DC content was successfully recognised. 
 
 As a result you will get `DisabilityCertificateRecognizerResultInfo` object that contains all extracted data:
+
 * `DisabilityCertificateInfoBox` checkboxes with content types, states and confidence values
 * List of `DateRecord` objects with recognised dates, date types, recognitionConfidenceValues and validationConfidenceValues
 
 That is it! You can start your app and you should see the camera preview which can scan Disability Certificate document.
-
