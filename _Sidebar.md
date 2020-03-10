@@ -12,7 +12,7 @@
     * [[Using MRZ Scanner]]
     * [[Using DC Scanner]]
     * [[Using Barcode Scanner]]
-* [[Document Detection and Image Filters]]
+* [[Document Detection]]
 * [[Creating PDF Documents]]
 * [[Optical Character Recognition]]
 * [[Storage]]
