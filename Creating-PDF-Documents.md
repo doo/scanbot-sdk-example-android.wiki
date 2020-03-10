@@ -24,6 +24,7 @@ File pdfFile = pdfRenderer.renderDocumentFromImages(imageFileUris, PDFPageSize.F
 ```
 
 You can specify one of the following [`PDFPageSize`s](https://scanbotsdk.github.io/documentation/android/api/io.scanbot.sdk/io/scanbot/sdk/process/PDFPageSize.html) as output size:
+
 - `A4`: The page has the aspect ratio of the image, but is fitted into A4 size. Whether portrait or landscape depends on the images aspect ratio.
 - `FIXED_A4`: The page has A4 size. The image is fitted and centered within the page. Whether portrait or landscape depends on the images aspect ratio.
 - `US_LETTER`: The page has the aspect ratio of the image, but is fitted into US letter size. Whether portrait or landscape depends on the images aspect ratio.
