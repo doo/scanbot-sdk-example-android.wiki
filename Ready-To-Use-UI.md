@@ -53,4 +53,4 @@ For more details about the RTU UI Components please check our Example App `ready
 - https://github.com/doo/scanbot-sdk-example-android/tree/master/ready-to-use-ui-demo
 
 and Java API Docs: 
-- https://scanbotsdk.github.io/documentation/android/api/io.scanbot.sdk/
+- https://scanbotsdk.github.io/documentation/android/api/
