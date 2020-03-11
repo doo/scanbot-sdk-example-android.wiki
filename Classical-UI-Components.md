@@ -63,5 +63,4 @@ For more details about these components please check our Example Apps
 - https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo
 
 and Java API Docs: 
-- [API Docs (net.doo.snap, io.scanbot)](https://scanbotsdk.github.io/documentation/android/api/net.doo.snap/)
-- [API Docs (io.scanbot.sdk)](https://scanbotsdk.github.io/documentation/android/api/io.scanbot.sdk/)
+- https://scanbotsdk.github.io/documentation/android/api/
