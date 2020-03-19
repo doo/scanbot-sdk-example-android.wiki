@@ -16,6 +16,7 @@
 * [[Creating PDF Documents]]
 * [[Optical Character Recognition]]
 * [[Storage]]
+* [[Image processing and Filters]]
 * [[ProGuard]]
 * [[License handling]]
 * [[Pitfalls and issues]]
