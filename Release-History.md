@@ -2,6 +2,7 @@
 
 The current version of the SDK is **1.60.0**
 
+👉**PLEASE UPDATE YOUR PROGUARD RULES OR YOUR APP WILL CRASH!** New Proguard Rules are here https://github.com/doo/scanbot-sdk-example-android/wiki/ProGuard 
 
 ## Release History and Changelog
 
