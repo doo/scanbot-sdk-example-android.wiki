@@ -1,4 +1,4 @@
-The [`ImageProcessor`](https://scanbotsdk.github.io/documentation/android/api/net.doo.snap/io/scanbot/sdk/process/ImageProcessor.html) class applies a chain of operations to the input image. The operations are applied according to the given order and applied step-by-step.
+The [`ImageProcessor`](https://scanbotsdk.github.io/documentation/android/api/io/scanbot/sdk/process/ImageProcessor.html) class applies a chain of operations to the input image. The operations are applied according to the given order and applied step-by-step.
 
 To get use of `ImageProcessor` features for Page objects, use a `PageProcessor` instance. An example of this approach may be found [here](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/adjustable-filters)
 
