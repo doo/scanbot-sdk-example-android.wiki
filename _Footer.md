@@ -1,1 +1,1 @@
-© 2018 doo GmbH. All rights reserved. https://scanbot.io/sdk
+© 2018 doo GmbH. All rights reserved. https://scanbot.io
