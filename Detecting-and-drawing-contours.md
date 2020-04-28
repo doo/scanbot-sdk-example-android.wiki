@@ -1,4 +1,4 @@
-After you have set up the `ScanbotCameraView` the next logical step would be to start using contour detection and draw the results on screen.
+After you have set up the `ScanbotCameraView` the next logical step would be to start using contour detection and draw the results on the screen.
 
 #### Some background
 
@@ -8,17 +8,20 @@ After you have set up the `ScanbotCameraView` the next logical step would be to 
 
 To start contour detection, you have to attach the `ContourDetectorFrameHandler` to the preview buffer:
 
+```
+    ContourDetector detector = new ScanbotSDK(context).contourDetector();
     ScanbotCameraView cameraView = (ScanbotCameraView) findViewById(R.id.cameraView);
 
-    ContourDetectorFrameHandler frameHandler = new ContourDetectorFrameHandler((Context) this);
+    ContourDetectorFrameHandler frameHandler = new ContourDetectorFrameHandler((Context) this, detector);
     cameraView.getPreviewBuffer().addFrameHandler(frameHandler);
-
+```
 or even shorter
-
-    ContourDetectorFrameHandler frameHandler = ContourDetectorFrameHandler.attach(cameraView);
+    ContourDetector detector = new ScanbotSDK(context).contourDetector();
+    ContourDetectorFrameHandler frameHandler = ContourDetectorFrameHandler.attach(cameraView, detector);
 
 At his point, the contour detection becomes active. Now all we have to do is wait for the results:
 
+```
 	 //Java example
     frameHandler.addResultHandler(new ContourDetectorFrameHandler.ResultHandler() {
 
@@ -34,7 +37,9 @@ At his point, the contour detection becomes active. Now all we have to do is wai
             return false
         }
     });
-    
+```
+
+```
     //Kotlin example 
     frameHandler.addResultHandler(ContourDetectorFrameHandler.ResultHandler { result ->
         when (result) {
@@ -48,14 +53,16 @@ At his point, the contour detection becomes active. Now all we have to do is wai
         }
         false
     })
-
+```
 #### Contour detection parameters
 
 You can easily control the contour detection sensitivity by modifying the optional parameters in `ContourDetectorFrameHandler`:
-
-    ContourDetectorFrameHandler frameHandler = ContourDetectorFrameHandler.attach(cameraView);
+```
+    ContourDetector detector = new ScanbotSDK(context).contourDetector();
+    ContourDetectorFrameHandler frameHandler = ContourDetectorFrameHandler.attach(cameraView, detector);
     frameHandler.setAcceptedAngleScore(75);
     frameHandler.setAcceptedSizeScore(80);
+```
 
 `setAcceptedAngleScore(Double acceptedAngleScore)` - set the minimum score in percent (0 - 100) of the perspective distortion to accept a detected document. The default value is 75.0. You can set lower values to accept more perspective distortion.
 
@@ -69,6 +76,7 @@ Warning: Lower values result in low resolution document images.
 
 To draw the detected contour use `PolygonView`. First, add it as a sub-view of `ScanbotCameraView`:
 
+```
     <net.doo.snap.camera.ScanbotCameraView
         android:id="@+id/cameraView"
         android:layout_width="match_parent"
@@ -83,11 +91,14 @@ To draw the detected contour use `PolygonView`. First, add it as a sub-view of `
             app:polygonFillColor="#00ff00"/>
 
     </net.doo.snap.camera.ScanbotCameraView>
+```
 
 Second, `PolygonView` should receive callbacks from `ContourDetectorFrameHandler`:
 
+```
     PolygonView polygonView = (PolygonView) findViewById(R.id.polygonView);
     frameHandler.addResultHandler(polygonView);
+```
 
 Done. If you are starting the app, the polygon will be drawn on the screen.
 
