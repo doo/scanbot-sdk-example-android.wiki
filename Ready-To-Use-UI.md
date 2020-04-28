@@ -5,6 +5,7 @@ The **Ready-To-Use UI** (RTU UI) is a set of easy to integrate and customize hig
 - MRZ Scanner - `MRZScannerActivity`
 - Barcode and QR-Code Scanner - `BarcodeScannerActivity`
 - European Health Insurance Card Scanner - `HealthInsuranceCardScannerActivity`
+- Multiple Objects Detector - `MultipleObjectsDetectorActivity`
 - Customizable Workflow Scanner - `WorkflowScannerActivity`
 
 The design and behavior of these ready-to-use Activities are based on our long years of experience as well as the feedback from our SDK customers.

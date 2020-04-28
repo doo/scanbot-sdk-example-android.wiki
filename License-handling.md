@@ -64,4 +64,12 @@ From version 1.60.0 we have removed the app termination mechanism on license err
 `licenseInfo.expirationDate` - return `Date` of license key expiration or null if license is not valid
 
 ## Updating the license in production apps
-To renew an expired license or extend a valid license with new Scanbot SDK features, you will have to update your app in the Play Store. The expiration date and the feature list of a license are an encrypted data part of the license key string. Which means a renewal or extension of a license will cause a new license key string to be generated.
+**Please also note:**
+To renew an expired license or extend a valid license with new Scanbot SDK features, you will have to reinitialize Scanbot SDK with the new updated license string.
+
+    val licenseInfo = ScanbotSDKInitializer()
+        .license(this, "YOUR_UPDATED_LICENSE_STRING")
+        ...
+        .initialize(this)
+
+The expiration date and the feature list of a license are an encrypted data part of the license key string. Which means a renewal or extension of a license will cause a new license key string to be generated.

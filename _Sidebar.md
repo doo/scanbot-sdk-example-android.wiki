@@ -13,6 +13,7 @@
     * [[Using DC Scanner]]
     * [[Using Barcode Scanner]]
     * [[Using EHIC Scanner]]
+    * [[Using Multiple Objects Detector]]
 * [[Document Detection]]
 * [[Image processing and Filters]]
 * [[Creating PDF Documents]]

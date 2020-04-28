@@ -20,7 +20,7 @@ public void onPictureTaken(byte[] image, int imageOrientation) {
     }
 
     // Run document contour detection on original image:
-    ContourDetector detector = new ContourDetector();
+    ContourDetector detector = new ScanbotSDK(context).contourDetector();
     detector.detect(originalBitmap);
     // And crop by detected polygon to get the final document image:
     Bitmap documentImage = detector.processImageAndRelease(originalBitmap, detector.getPolygonF(), ContourDetector.IMAGE_FILTER_NONE);
