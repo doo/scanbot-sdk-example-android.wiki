@@ -1,12 +1,31 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.60.0**
+The current version of the SDK is **1.61.0**
 
-👉**PLEASE UPDATE YOUR PROGUARD RULES OR YOUR APP WILL CRASH!** New Proguard Rules are here https://github.com/doo/scanbot-sdk-example-android/wiki/ProGuard 
+👉**PLEASE UPDATE YOUR PROGUARD RULES OR YOUR APP WILL CRASH!** New Proguard Rules are here https://github.com/doo/scanbot-sdk-example-android/wiki/ProGuard
 
 ## Release History and Changelog
 
-### Version 1.60.0 (10 Mar 2020)
+### Version 1.61.0 (28 Apr 2020)
+- 🎉 New:
+  * Added RTU UI for Multiple Objects Detector
+  * Size for Scanbot SDK Package 1 is significantly decreased
+  * Added ML-based Contour Detector (new Gradle dependecy and a flag in 'ScanbotSDKInitializer')
+  * Constructor ContourDetector() is now deprecated, use `ScanbotSDK.contourDetector()` instead
+  * Breaking changes for ContourDetectorFrameHandler.attach. Now it requires `ContourDetector` instance
+  * Added ability to detect barcode on RGBA byte array
+  * Added GSON library for JSON serialization/deserialization (instead of Moshi)
+- 🚀 Improvements:
+  * Updated ProGuard rules
+  * Upgraded Tesseract to the version 4.1
+  * Optimized behaviour of the live contour detection. Nicer and faster.
+  * Added flag to force autofocus before the capturing in `AutoSnappingController`
+  * Added validation types (`HealthInsuranceCardRecognizer::ValidationType`) for `HealthInsuranceCardRecognizer`
+  * Improved performance of the disability certificate scanner (`DCScanner`)
+  * Decreased size of the SDK Package 1
+
+
+### Version 1.60.0 (11 Mar 2020)
 - 🎉 New:
   * Added new LicenseErrorHandler mechanism for tracking license check events during Scanbot SDK api calls
   * Added `ImageProcessor` and `Operation` chains mechanism for the image processing
@@ -75,9 +94,9 @@ The current version of the SDK is **1.60.0**
 ### Version 1.53.0 (15 Aug 2019)
 - 🎉 New:
   * Added a new image filter `LOW_LIGHT_BINARIZATION_2`.
-  * New recognizer for the European Health Insurance Cards (EHIC). 
-    Provides live detection and data extraction of all fields on the back of the card. 
-    Available as **Classical SDK Components** (`HealthInsuranceCardScanner`, `HealthInsuranceCardScannerFrameHandler`) as well as the **Ready-To-Use UI Component** (`HealthInsuranceCardScannerActivity`). 
+  * New recognizer for the European Health Insurance Cards (EHIC).
+    Provides live detection and data extraction of all fields on the back of the card.
+    Available as **Classical SDK Components** (`HealthInsuranceCardScanner`, `HealthInsuranceCardScannerFrameHandler`) as well as the **Ready-To-Use UI Component** (`HealthInsuranceCardScannerActivity`).
     See our updated example apps on GitHub for easy integration.
   * New QR- & Barcode Scanner as **beta** feature which provides:
     - better detection and extraction of 1D and 2D barcodes, especially Data Matrix and PDF 417 codes
