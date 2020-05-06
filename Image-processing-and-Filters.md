@@ -15,7 +15,7 @@ To crop the document image from the original image based on detected polygon use
 
 ```kotlin
 detectionResult = contourDetector.detect(originalBitmap)
-val documentBitmap = imageProcessor.process(originalBitmap, listOf(CropOperation(detectionResult.polygonF)))
+val documentBitmap = imageProcessor.process(originalBitmap, listOf(CropOperation(contourDetector.polygonF)))
 ```
 
 The parameters are:
