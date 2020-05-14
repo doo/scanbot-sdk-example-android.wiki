@@ -12,6 +12,7 @@ The current version of the SDK is **1.61.0**
   * Size for Scanbot SDK Package 1 is significantly decreased
   * Added ML-based Contour Detector (new Gradle dependecy and a flag in 'ScanbotSDKInitializer')
   * Constructor ContourDetector() is now deprecated, use `ScanbotSDK.contourDetector()` instead
+  * Using a DC Scanner now requires a call to `ScanbotSDKInitializer.prepareDcBlobs`
   * Breaking changes for ContourDetectorFrameHandler.attach. Now it requires `ContourDetector` instance
   * Added ability to detect barcode on RGBA byte array
   * Added GSON library for JSON serialization/deserialization (instead of Moshi)
