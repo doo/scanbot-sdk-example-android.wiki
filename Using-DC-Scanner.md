@@ -29,7 +29,7 @@ In order to use the DC Recognizer you need to prepare the English OCR language f
 Place the `eng.traineddata` file in the assets sub-folder `assets/ocr_blobs/` of your app. 
 
 
-Then on initialization of the SDK call the `prepareOCRLanguagesBlobs(true)` method. Also the usage of the DC Scanner requires a call to `ScanbotSDKInitializer.prepareDcBlobs(true)`:
+Then on initialization of the SDK call the `prepareOCRLanguagesBlobs(true)` method. Also the usage of the DC Scanner requires a call to `prepareDcBlobs(true)`:
 
 ```
 import io.scanbot.sdk.ScanbotSDKInitializer;
