@@ -21,7 +21,8 @@ The current version of the SDK is **1.61.0**
   * Upgraded Tesseract to the version 4.1
   * Optimized behaviour of the live contour detection. Nicer and faster.
   * Added flag to force autofocus before the capturing in `AutoSnappingController`
-  * Added validation types (`HealthInsuranceCardRecognizer::ValidationType`) for `HealthInsuranceCardRecognizer`
+  * European Health Insurance Card (EHIC) Scanner: Automatic country detection and support for Austrian cards
+  * European Health Insurance Card (EHIC) Scanner: Added validation types (`HealthInsuranceCardRecognizer::ValidationType`) for `HealthInsuranceCardRecognizer`
   * Improved performance of the disability certificate scanner (`DCScanner`)
   * Decreased size of the SDK Package 1
 
