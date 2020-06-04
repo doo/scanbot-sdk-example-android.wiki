@@ -18,6 +18,11 @@ Regardless of the `DetectionResult`, you can acquire the detected boundaries as 
 User can select which technology of the document detection will be used. There are two options: Edge-based and ML-based. The Edge based technology detects all the edges on the picture and then predicts which of those edges may form the document.
 The ML-based approach finds a document using computer-vision technologies. It might be much faster for Live-detection than the Edge-based approach.
 
+The ML-base approach also requires an additional Gradle dependency.
+```groovy
+implementation "io.scanbot:sdk-ml-docdetector:$scanbotSdkVersion"
+```
+
 To select the type of the Document Detection technology, use the following snippet during the SDK-initialization. The Edge-based approach will be used by default.
 
 ```kotlin
