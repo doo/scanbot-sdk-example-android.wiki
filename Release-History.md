@@ -6,6 +6,10 @@ The current version of the SDK is **1.61.0**
 
 ## Release History and Changelog
 
+### Version 1.61.1 (8 Jun 2020)
+- 🚀 Improvements:
+  * The behavior of Detect/Reset buttons on the `CroppingActivity` was improved
+
 ### Version 1.61.0 (28 Apr 2020)
 - 🎉 New:
   * Added RTU UI for Multiple Objects Detector
