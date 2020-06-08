@@ -6,13 +6,16 @@ The current version of the SDK is **1.61.0**
 
 ## Release History and Changelog
 
+### Version 1.61.1 (8 Jun 2020)
+- 🚀 Improvements:
+  * The behavior of Detect/Reset buttons on the `CroppingActivity` was improved
+
 ### Version 1.61.0 (28 Apr 2020)
 - 🎉 New:
   * Added RTU UI for Multiple Objects Detector
   * Size for Scanbot SDK Package 1 is significantly decreased
   * Added ML-based Contour Detector (new Gradle dependecy and a flag in 'ScanbotSDKInitializer')
   * Constructor ContourDetector() is now deprecated, use `ScanbotSDK.contourDetector()` instead
-  * Using a DC Scanner now requires a call to `ScanbotSDKInitializer.prepareDcBlobs(true)`
   * Breaking changes for ContourDetectorFrameHandler.attach. Now it requires `ContourDetector` instance
   * Added ability to detect barcode on RGBA byte array
   * Added GSON library for JSON serialization/deserialization (instead of Moshi)
@@ -21,8 +24,7 @@ The current version of the SDK is **1.61.0**
   * Upgraded Tesseract to the version 4.1
   * Optimized behaviour of the live contour detection. Nicer and faster.
   * Added flag to force autofocus before the capturing in `AutoSnappingController`
-  * European Health Insurance Card (EHIC) Scanner: Automatic country detection and support for Austrian cards
-  * European Health Insurance Card (EHIC) Scanner: Added validation types (`HealthInsuranceCardRecognizer::ValidationType`) for `HealthInsuranceCardRecognizer`
+  * Added validation types (`HealthInsuranceCardRecognizer::ValidationType`) for `HealthInsuranceCardRecognizer`
   * Improved performance of the disability certificate scanner (`DCScanner`)
   * Decreased size of the SDK Package 1
 
