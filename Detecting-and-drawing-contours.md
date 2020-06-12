@@ -77,12 +77,12 @@ Warning: Lower values result in low resolution document images.
 To draw the detected contour use `PolygonView`. First, add it as a sub-view of `ScanbotCameraView`:
 
 ```
-    <net.doo.snap.camera.ScanbotCameraView
+    <io.scanbot.sdk.camera.ScanbotCameraView
         android:id="@+id/cameraView"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <net.doo.snap.ui.PolygonView
+        <io.scanbot.sdk.ui.PolygonView
             android:id="@+id/polygonView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -90,7 +90,7 @@ To draw the detected contour use `PolygonView`. First, add it as a sub-view of `
             app:polygonStrokeColor="#ffffff"
             app:polygonFillColor="#00ff00"/>
 
-    </net.doo.snap.camera.ScanbotCameraView>
+    </io.scanbot.sdk.camera.ScanbotCameraView>
 ```
 
 Second, `PolygonView` should receive callbacks from `ContourDetectorFrameHandler`:
