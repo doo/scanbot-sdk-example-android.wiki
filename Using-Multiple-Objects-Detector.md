@@ -19,13 +19,13 @@ It can be used both in conjunction with `ScanbotCameraView` (live detection, e.g
 ### Step 2 - Add `ScanbotCameraView` and `MultiplePolygonsView` to layout
 
 ```xml
-<net.doo.snap.camera.ScanbotCameraView
+<io.scanbot.sdk.camera.ScanbotCameraView
         android:id="@+id/camera_view"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         >
 
-    <net.doo.snap.ui.MultiplePolygonsView
+    <io.scanbot.sdk.ui.multipleobjects.MultiplePolygonsView
             android:id="@+id/polygon_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -33,7 +33,7 @@ It can be used both in conjunction with `ScanbotCameraView` (live detection, e.g
             app:polygonStrokeColor="#ff80cbc4"
             app:polygonStrokeWidth="8dp"
             />
-</net.doo.snap.camera.ScanbotCameraView>
+</io.scanbot.sdk.camera.ScanbotCameraView>
 ```
 
 ### Step 3 - get `MultipleObjectsDetector` instance from `ScanbotSDK` and attach it to `ScanbotCameraView`
