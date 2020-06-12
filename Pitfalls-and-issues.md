@@ -1,11 +1,11 @@
-> I'm getting the error `Java.Lang.UnsatisfiedLinkError: No implementation found for long net.doo.snap.lib.detector.ContourDetector.ctor() (tried Java_net_doo_snap_lib_detector_ContourDetector_ctor and Java_net_doo_snap_lib_detector_ContourDetector_ctor__) occurred`
+> I'm getting the error `Java.Lang.UnsatisfiedLinkError: No implementation found for long io.scanbot.sdk.core.contourdetector.ContourDetector.ctor() (tried Java_net_doo_snap_lib_detector_ContourDetector_ctor and Java_net_doo_snap_lib_detector_ContourDetector_ctor__) occurred`
 
 Solution: Please adjust the [Android ABI settings](Getting-started#abi-settings) of your project. 
 Then clean & rebuild the project, remove the debug app from the device and reinstall it.
 
 ***
 
-> I'm getting the error: `android.view.InflateException: Binary XML file line #8: Binary XML file line #8: Error inflating class net.doo.snap.camera.ScanbotCameraView`
+> I'm getting the error: `android.view.InflateException: Binary XML file line #8: Binary XML file line #8: Error inflating class io.scanbot.sdk.camera.ScanbotCameraView`
 
 Solution: You have to [initialize the Scanbot SDK](Getting-started#initialize-sdk) before you can use any UI components like `ScanbotCameraView` or other SDK functions.  
 
