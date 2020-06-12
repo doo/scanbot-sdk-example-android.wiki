@@ -100,7 +100,7 @@ The "Finder Overlay" view could have any margins, size, background or even child
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <net.doo.snap.camera.ScanbotCameraView
+        <io.scanbot.sdk.camera.ScanbotCameraView
             android:id="@+id/camera"
             android:layout_width="match_parent"
             android:layout_height="match_parent"/>
