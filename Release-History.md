@@ -1,14 +1,73 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.61.0**
+The current version of the SDK is **1.70.0**
 
 👉**PLEASE UPDATE YOUR PROGUARD RULES OR YOUR APP WILL CRASH!** New Proguard Rules are here https://github.com/doo/scanbot-sdk-example-android/wiki/ProGuard
 
 ## Release History and Changelog
 
+### Version 1.70.0 (12 Jun 2020)
+- 🎉 New:
+  * Added ability to scan multiple barcodes in a row with the new RTU UI Component `BatchBarcodeScannerActivity`
+  * Added `AdaptiveFinderOverlayView`, which automatically adjusts to the document format
+  * Added ability to process jpeg- and nv21-encoded ByteArray for `ImageProcessor`
+  * Added overloaded methods that accept single `Operation` for `ImageProcessor`
+  * (BETA) New `ScanbotCameraXView` with CameraX-based implementation of `ScanbotCameraView`
+  * If after update you get an error, that `Invoke-customs are only supported starting with Android O (--min-api 26)`, then at the end of the `android` block, right after `buildTypes`, add the following snippet to your build.gradle file:
+```kotlin
+        compileOptions {
+            sourceCompatibility JavaVersion.VERSION_1_8
+            targetCompatibility JavaVersion.VERSION_1_8
+        }
+```
+
+- 🐞 Bug fixes:
+  * Fixed mapping of rare language codes by RFC4646 tags like "zh-Hans", "zh-Hant", "az-Cyrl", etc.
+
+- 🚀 Improvements:
+  * Updated ProGuard rules
+  * FINDER_WIDTH and FINDER_HEIGHT params in configurations for `BarcodeScannerActivity` and `MrzScannerActivity` were replaced with FINDER_ASPECT_RATIO
+  * If OCR blobs have been updated in assets, they will be fetched automatically on `ScanbotSDKInitializer.initialize()`
+  * `ImageProcessor.process()` is now deprecated, use `processBitmap()` instead
+  * Update to Language class to make ability of setup languages by iso1, iso3, and tesseract codes.
+  * Now it is possible to detach `AutoSnappingController` after usuage to avoid memory leaks when reusing a `ContourDetectorFrameHandler`
+
+- ⚠️ Moved classes:
+  * Moved document processing classes from `net.doo.snap.process` package to `io.scanbot.sdk.docprocessing`
+  * Moved `net.doo.snap.ui.MultiplePolygonsView` to `io.scanbot.sdk.ui.multipleobjects.MultiplePolygonsView`
+  * Moved OCR feature classes from `net.doo.snap.process` package to `io.scanbot.sdk.ocr.process`
+  * Moved `net.doo.snap.process.util.DocumentDraft` to `io.scanbot.sdk.entity.DocumentDraft`
+  * Moved `net.doo.snap.ui.EditPolygonImageView` to `io.scanbot.sdk.ui.EditPolygonImageView`
+  * Moved `net.doo.snap.ui.MagnifierView` to `io.scanbot.sdk.ui.MagnifierView`
+  * Moved `net.doo.snap.ui.PolygonView` to `io.scanbot.sdk.ui.PolygonView`
+  * Moved `net.doo.snap.camera.AutoSnappingController.AutoSnappingCallback` to `io.scanbot.camera.BaseAutoSnappingController.AutoSnappingCallback`
+
+- ⚠️ Renamed packages:
+  * Renamed `net.doo.snap.lib.detector` package to `io.scanbot.sdk.core.contourdetector`
+  * Renamed `net.doo.snap.payformscanner` package to `io.scanbot.sdk.payformscanner`
+  * Renamed `io.scanbot.payformscanner.model` to `io.scanbot.sdk.core.payformscanner.model`
+  * Renamed `net.doo.snap.mrzscanner` package to `io.scanbot.sdk.mrzscanner`
+  * Renamed `net.doo.snap.dcscanner` package to `io.scanbot.sdk.dcscanner`
+  * Renamed `net.doo.snap.chequescanner` package to `io.scanbot.sdk.chequescanner`
+  * Renamed `net.doo.snap.intelligence` package to `io.scanbot.sdk.ocr.intelligence`
+  * Renamed `net.doo.snap.entity` to `io.scanbot.sdk.entity`
+  * Renamed `net.doo.snap.persistence` tp `io.scanbot.sdk.persistence`
+  * Renamed `net.doo.snap.blob` to `io.scanbot.sdk.blob`
+  * Renamed `net.doo.snap.util` to `io.scanbot.sdk.util`
+  * Renamed `net.doo.snap.intelligence` to `io.scanbot.sdk.intelligence`
+  * Renamed `net.doo.snap.camera` to `io.scanbot.sdk.camera`
+  * Renamed `io.scanbot.barcodescanner.model.BarCodeScannerDocumentFormat` to `io.scanbot.barcodescanner.model.BarCodeFormattedResult`
+  * Renamed `io.scanbot.sdk.entity.Page` to `io.scanbot.sdk.entity.PageEntity`
+
+- ⚠️ Removed classes:
+  * Removed deprecated classes `net.doo.snap.ScanbotSDK` and `net.doo.snap.ScanbotSDKInitializer`. Please use the equivalent classes from the package `io.scanbot.sdk.*.`
+  * Removed deprecated methods in package `io.scanbot.sdk.core.contourdetector.ContourDetector`
+
+
 ### Version 1.61.1 (8 Jun 2020)
 - 🚀 Improvements:
   * The behavior of Detect/Reset buttons on the `CroppingActivity` was improved
+
 
 ### Version 1.61.0 (28 Apr 2020)
 - 🎉 New:
