@@ -21,13 +21,12 @@ Try our [DC Scanner Example Apps](https://github.com/doo/scanbot-sdk-example-and
 
 It can be used in conjunction with `ScanbotCameraView` or separately. Let's have a look at the example with `ScanbotCameraView`.
 
-### Step 2 - Prepare the OCR language blob file
+### Step 2 - Prepare the OCR language blob file and DC Blobs
 
 The DC Recognizer is based on the OCR Feature of Scanbot SDK. Please check the [[Optical-Character-Recognition]] docs for more details.
 
 In order to use the DC Recognizer you need to prepare the English OCR language file.
 Place the `eng.traineddata` file in the assets sub-folder `assets/ocr_blobs/` of your app. 
-
 
 Then on initialization of the SDK call the `prepareOCRLanguagesBlobs(true)` method. Also the usage of the DC Scanner requires a call to `prepareDcBlobs(true)`:
 
@@ -74,7 +73,7 @@ new ScanbotSDKInitializer()
         false
     }
 
-`handle` will be triggered every time when `DCScanner` detects document content on the camera preview frame or if license error occurred. If `result.value` is not `null` and `result.value.recognitionSuccessful` flag is `true` that shows DC content was successfully recognized. 
+`handle` will be triggered every time when `DCScanner` detects document content on the camera preview frame or if license error occurred. If `result.value` is not `null` and `result.value.recognitionSuccessful` flag is `true` that shows DC content was successfully recognised.
 
 As a result you will get `DisabilityCertificateRecognizerResultInfo` object that contains all extracted data:
 
@@ -82,3 +81,4 @@ As a result you will get `DisabilityCertificateRecognizerResultInfo` object that
 * List of `DateRecord` objects with recognised dates, date types, recognitionConfidenceValues and validationConfidenceValues
 
 That is it! You can start your app and you should see the camera preview which can scan Disability Certificate document.
+
