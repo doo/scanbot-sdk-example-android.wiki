@@ -73,15 +73,18 @@ You have to add this ProGuard rules for all Scanbot SDK Packages
 ## v1.61.1
 You have to add this ProGuard rules for all Scanbot SDK Packages:
 
+You have to add this ProGuard rules for all Scanbot SDK Packages:
+
 ```
 -ignorewarnings
 
+-keep public class net.doo.snap.ui.** { *; }
 -keep public class io.scanbot.sdk.ui.** { *; }
 
 -keep public class io.scanbot.sap.SapManager { *; }
 
--keeppackagenames io.scanbot.sdk.core.contourdetector.**
--keep public class io.scanbot.sdk.core.contourdetector.**{ *; }
+-keeppackagenames net.doo.snap.lib.detector.**
+-keep public class net.doo.snap.lib.detector.**{ *; }
 
 -keeppackagenames com.googlecode.tesseract.android.**
 -keep public class com.googlecode.tesseract.android.**{ *; }
