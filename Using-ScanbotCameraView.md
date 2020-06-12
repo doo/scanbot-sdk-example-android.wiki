@@ -10,7 +10,7 @@ First: Add this permission to the AndroidManifest.xml
 
 Second: Add it to your layout, which is as simple as:
 
-    <net.doo.snap.camera.ScanbotCameraView
+    <io.scanbot.sdk.camera.ScanbotCameraView
             android:id="@+id/camera"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
