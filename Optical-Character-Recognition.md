@@ -87,7 +87,7 @@ OpticalCharacterRecognizer ocrRecognizer = new ScanbotSDK(this).ocrRecognizer();
 You can OCR on arbitrary image files (JPG or PNG) provided as file URIs:
 ```
 import io.scanbot.sdk.process.PDFPageSize;
-import net.doo.snap.entity.Language;
+import io.scanbot.sdk.entity.Language;
 
 List<android.net.Uri> imageFileUris = ...;  // ["file:///some/path/file1.jpg", "file:///some/path/file2.jpg", ...]
 Set<Language> languages = new HashSet<>();
@@ -105,7 +105,7 @@ If you are using our **RTU UI Components**, you can use the corresponding method
 ```
 import io.scanbot.sdk.persistence.Page;
 import io.scanbot.sdk.process.PDFPageSize;
-import net.doo.snap.entity.Language;
+import io.scanbot.sdk.entity.Language;
 
 List<Page> pages = ...; // e.g. snap some pages via RTU UI DocumentScannerActivity
 Set<Language> languages = new HashSet<>();
@@ -135,4 +135,5 @@ List<OcrResultBlock> lines = result.lines;
 List<OcrResultBlock> words = result.words;
 ```
 
-See the API reference of the [`OcrResult`](https://scanbotsdk.github.io/documentation/android/api/net/doo/snap/process/OcrResult.html) class for more details.
+See the API reference of the [`OcrResult`](https://scanbotsdk.github.io/documentation/android/api/io/scanbot/sdk/ocr/process/OcrResult.html) class for more details.
+
