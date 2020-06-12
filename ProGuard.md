@@ -71,10 +71,6 @@ You have to add this ProGuard rules for all Scanbot SDK Packages
 ```
 
 ## v1.61.1
-You have to add this ProGuard rules for all Scanbot SDK Packages:
-
-You have to add this ProGuard rules for all Scanbot SDK Packages:
-
 ```
 -ignorewarnings
 
