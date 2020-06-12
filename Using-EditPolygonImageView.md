@@ -5,7 +5,7 @@
 First: Add it to your layout:
 
 ```
-    <net.doo.snap.ui.EditPolygonImageView
+    <io.scanbot.sdk.ui.EditPolygonImageView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:edgeColor="#00cea6"
@@ -31,10 +31,10 @@ Second: `EditPolygonImageView` supports the magnetic lines feature. For that you
 
     editPolygonView.setLines(detector.getHorizontalLines(), detector.getVerticalLines());
 
-Third: `EditPolygonImageView` supports the magnifying lens feature. To enable it, you should add `net.doo.snap.ui.MagnifierView` to your custom layout.
+Third: `EditPolygonImageView` supports the magnifying lens feature. To enable it, you should add `io.scanbot.sdk.ui.MagnifierView` to your custom layout.
 
 ```
-    <net.doo.snap.ui.MagnifierView
+    <io.scanbot.sdk.ui.MagnifierView
             android:id="@+id/magnifier"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
