@@ -1,6 +1,6 @@
 You have to add this ProGuard rules for all Scanbot SDK Packages 
 
-## v1.70.0
+## v1.70.x
 ```
 -ignorewarnings
 
