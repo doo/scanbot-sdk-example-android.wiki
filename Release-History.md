@@ -1,10 +1,16 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.70.0**
+The current version of the SDK is **1.70.1**
 
 👉**PLEASE UPDATE YOUR PROGUARD RULES OR YOUR APP WILL CRASH!** New Proguard Rules are here https://github.com/doo/scanbot-sdk-example-android/wiki/ProGuard
 
 ## Release History and Changelog
+
+### Version 1.70.1 (17 Jun 2020)
+- 🐞 Bug fixes:
+  * Fixed nullability for return values for `ChequeRecognizer`, `ContourDetector` and `MRZRecognizer`
+  * Fixed possible crash in `EditPolygonView`. If you are using this classical component, it is highly recommended to update from 1.70.0
+
 
 ### Version 1.70.0 (12 Jun 2020)
 - 🎉 New:
