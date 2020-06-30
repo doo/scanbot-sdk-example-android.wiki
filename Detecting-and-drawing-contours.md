@@ -97,7 +97,7 @@ Second, `PolygonView` should receive callbacks from `ContourDetectorFrameHandler
 
 ```
     PolygonView polygonView = (PolygonView) findViewById(R.id.polygonView);
-    frameHandler.addResultHandler(polygonView);
+    frameHandler.addResultHandler(polygonView.contourDetectorResultHandler);
 ```
 
 Done. If you are starting the app, the polygon will be drawn on the screen.

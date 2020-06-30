@@ -7,7 +7,7 @@ It is easy: just attach `AutoSnappingController` to the camera like in the follo
 ```
         ContourDetector detector = new ScanbotSDK(context).contourDetector();
         ContourDetectorFrameHandler contourDetectorFrameHandler = ContourDetectorFrameHandler.attach(cameraView, detector);
-        contourDetectorFrameHandler.addResultHandler(polygonView); // optional
+        contourDetectorFrameHandler.addResultHandler(polygonView.contourDetectorResultHandler); // optional
         AutoSnappingController.attach(cameraView, contourDetectorFrameHandler);
 ```
 
