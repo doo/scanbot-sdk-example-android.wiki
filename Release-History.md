@@ -6,6 +6,11 @@ The current version of the SDK is **1.70.1**
 
 ## Release History and Changelog
 
+### Version 1.70.2 (8 Jul 2020)
+- 🎉 New:
+  * Beta: Blurriness estimator `BlurEstimator`
+  * Added new barcode format `BarcodeFormat.MSI_PLESSEY`
+
 ### Version 1.70.1 (17 Jun 2020)
 - 🐞 Bug fixes:
   * Fixed nullability for return values for `ChequeRecognizer`, `ContourDetector` and `MRZRecognizer`
