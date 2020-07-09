@@ -14,6 +14,7 @@
     * [[Using Barcode Scanner]]
     * [[Using EHIC Scanner]]
     * [[Using Multiple Objects Detector]]
+    * [[Using Blur Estimator]]
 * [[Document Detection]]
 * [[Image processing and Filters]]
 * [[Creating PDF Documents]]
