@@ -10,7 +10,7 @@ To start using Blur Estimator, first add the dependency for Scanbot SDK:
 implementation("io.scanbot:sdk-package-4:$project.ext.scanbotSdkVersion")
 ```
 
-Then, setup SDK initialization as described in [Getting started](Getting-started.md#initialize-sdk) part.
+Then, setup SDK initialization as described in [Getting started](Getting-started#initialize-sdk) part.
 
 In addition to that, you need to set `ScanbotSDKInitializer` flag for pre-fetching blobs for blur detector:
 
