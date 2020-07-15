@@ -2,26 +2,24 @@ To further improve the user experience, you might want to automatically take a p
 
 #### How to use it?
 
-It is easy: just attach `AutoSnappingController` to the camera like in the following example:
+It is easy: just attach `DocumentAutoSnappingController` to the camera like in the following example:
 
-```
-        ContourDetector detector = new ScanbotSDK(context).contourDetector();
-        ContourDetectorFrameHandler contourDetectorFrameHandler = ContourDetectorFrameHandler.attach(cameraView, detector);
-        contourDetectorFrameHandler.addResultHandler(polygonView.contourDetectorResultHandler); // optional
-        AutoSnappingController.attach(cameraView, contourDetectorFrameHandler);
+```kotlin
+        val contourDetector = ScanbotSDK(context).contourDetector()
+        val contourDetectorFrameHandler = ContourDetectorFrameHandler.attach(cameraView, contourDetector)
+        val autoSnappingController = DocumentAutoSnappingController.attach(cameraView, contourDetectorFrameHandler)
 ```
 
 And you're done. Now the camera will automatically take photos when the underlying conditions are perfect.
 
 #### Sensitivity
 
-You can control auto-snapping speed by setting `sensitivity` parameter in `AutoSnappingController`. 
+You can control auto-snapping speed by setting `sensitivity` parameter in `DocumentAutoSnappingController`.
 
-```
-        autoSnappingController.setSensitivity(1f);
+```kotlin
+        autoSnappingController.setSensitivity(1f)
 ```
 
 That is: the more sensitive it is the faster it shoots. Sensitivity must be within [0..1] range. A value of 1.0 triggers automatic capturing immediately, a value of 0.0 delays the automatic by 3 seconds.
 
 The default value is 0.66 (1 sec)
-
