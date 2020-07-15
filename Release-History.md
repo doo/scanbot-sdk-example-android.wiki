@@ -1,15 +1,31 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.70.2**
+The current version of the SDK is **1.70.3**
 
 👉**PLEASE UPDATE YOUR PROGUARD RULES OR YOUR APP WILL CRASH!** New Proguard Rules are here https://github.com/doo/scanbot-sdk-example-android/wiki/ProGuard
 
 ## Release History and Changelog
 
+
+### Version 1.70.3 (15 Jul 2020)
+- 🚀 Improvements:
+  * Improved barcode detection model
+  * Improved handling of ink spread issues with Code128 barcodes
+  * Improved barcode and QR code live detection especially for very dense codes
+  * Refactor `io.scanbot.sdk.entity.PageEntity` for internal purposes. Use `io.scanbot.sdk.persistence.Page` instead for all classes available from Scanbot SDK.
+  * Refactor auto-snapping components, renamed `AutoSnappingController` to `DocumentAutoSnappingController`. See [autosnapping documentation](https://github.com/doo/scanbot-sdk-example-android/wiki/Autosnapping)
+
+- Removed classes:
+  * Removed deprecated `io.scanbot.sdk.ocr.process.TextRecognition` from `ScanbotSDK` instance
+  * Removed deprecated `io.scanbot.sdk.docprocessing.DocumentProcessor` from `ScanbotSDK` instance as deprecated
+  * Removed deprecated `io.scanbot.sdk.docprocessing.draft.DraftExtractor` from `ScanbotSDK` instance as deprecated
+
+
 ### Version 1.70.2 (8 Jul 2020)
 - 🎉 New:
   * Beta: Blurriness estimator `BlurEstimator`
   * Added new barcode format `BarcodeFormat.MSI_PLESSEY`
+
 
 ### Version 1.70.1 (17 Jun 2020)
 - 🐞 Bug fixes:
