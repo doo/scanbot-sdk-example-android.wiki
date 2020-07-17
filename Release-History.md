@@ -1,11 +1,14 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.70.3**
+The current version of the SDK is **1.70.4**
 
 👉**PLEASE UPDATE YOUR PROGUARD RULES OR YOUR APP WILL CRASH!** New Proguard Rules are here https://github.com/doo/scanbot-sdk-example-android/wiki/ProGuard
 
 ## Release History and Changelog
 
+### Version 1.70.4 (17 Jul 2020)
+- 🐞 Bug fixes:
+  * Fixed animation bug in `AdaptiveFinderOverlayView`
 
 ### Version 1.70.3 (15 Jul 2020)
 - 🚀 Improvements:
