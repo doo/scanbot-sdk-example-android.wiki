@@ -14,8 +14,8 @@ You have to add this ProGuard rules for all Scanbot SDK Packages
 -keeppackagenames com.googlecode.tesseract.android.**
 -keep public class com.googlecode.tesseract.android.**{ *; }
 
--keeppackagenames io.scanbot.payformscanner.**
--keep public class io.scanbot.payformscanner.**{ *; }
+-keeppackagenames io.scanbot.sdk.core.payformscanner.**
+-keep public class io.scanbot.sdk.core.payformscanner.**{ *; }
 
 -keeppackagenames io.scanbot.mrzscanner.**
 -keep public class io.scanbot.mrzscanner.**{ *; }
