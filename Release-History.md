@@ -91,7 +91,7 @@ The current version of the SDK is **1.70.4**
 
 - ⚠️ Removed classes:
   * Removed deprecated classes `net.doo.snap.ScanbotSDK` and `net.doo.snap.ScanbotSDKInitializer`. Please use the equivalent classes from the package `io.scanbot.sdk.*.`
-  * Removed deprecated methods in package `io.scanbot.sdk.core.contourdetector.ContourDetector`
+  * Removed deprecated methods in `io.scanbot.sdk.core.contourdetector.ContourDetector`
 
 
 ### Version 1.61.1 (8 Jun 2020)
