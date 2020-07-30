@@ -15,6 +15,7 @@
     * [[Using EHIC Scanner]]
     * [[Using Multiple Objects Detector]]
     * [[Using Blur Estimator]]
+    * [[Using ID Card Scanner]]
 * [[Document Detection]]
 * [[Image processing and Filters]]
 * [[Creating PDF Documents]]
