@@ -35,11 +35,11 @@ To prepare OCR traineddata files call `.prepareOCRLanguagesBlobs(true)` in `Scan
 
 ## Preparing the pages
 
-The OCR engine works with prepared optimized images. More specifically, it takes an image from a page which is stored as `Page.ImageType.OPTIMIZED`. By default, `PageFactory` does not provide this image for you, so it is up to you to pre-process the image and save it.
+The OCR engine works with prepared optimized images. More specifically, it takes an image from a page which is stored as `PageEntity.ImageType.OPTIMIZED`. By default, `PageFactory` does not provide this image for you, so it is up to you to pre-process the image and save it.
 
 Typically it is done like this:
 
-    File imageFile = pageStoreStrategy.getImageFile(page.getId(), Page.ImageType.ORIGINAL);
+    File imageFile = pageStoreStrategy.getImageFile(page.getId(), PageEntity.ImageType.ORIGINAL);
 
     Bitmap result = contourDetector.processImageF(
                     imageFile.getPath(),
@@ -47,11 +47,11 @@ Typically it is done like this:
                     ContourDetector.IMAGE_FILTER_NONE
     );
 
-    File optimizedFile = pageStoreStrategy.getImageFile(page.getId(), Page.ImageType.OPTIMIZED);
+    File optimizedFile = pageStoreStrategy.getImageFile(page.getId(), PageEntity.ImageType.OPTIMIZED);
 
     result.compress(Bitmap.CompressFormat.JPEG, 80, new FileOutputStream(optimizedFile));
 
-Or you can use `PageFactory#buildPage(Bitmap image)` and `PageFactory#buildPage(byte[] image)` methods, which stores original input image bitmap or byte array as `Page.ImageType.OPTIMIZED` image file and returns prepared `Page`.
+Or you can use `PageFactory#buildPage(Bitmap image)` and `PageFactory#buildPage(byte[] image)` methods, which stores original input image bitmap or byte array as `PageEntity.ImageType.OPTIMIZED` image file and returns prepared `Page`.
 
 ## Recognizing text
 
@@ -67,7 +67,7 @@ To perform recognition with a composed PDF use:
     scanbotSDK.ocrRecognizer().recognizeTextWithPdfFromPages(
         pages: List<io.scanbot.sdk.persistence.Page>, 
         pageSize: io.scanbot.sdk.process.PDFPageSize, 
-        languages: Set<net.doo.snap.entity.Language>): net.doo.snap.process.OcrResult
+        languages: Set<io.scanbot.sdk.entity.Language>): io.scanbot.sdk.ocr.process.OcrResult
         
 Where:
 
@@ -75,13 +75,13 @@ Where:
 * `pageSize` specifies the desired page size (media box size) for PDF rendering operations.
 * `languages ` to perform recognition with. 
 
-It returns the `OcrResult` which consists of recognized text and a composed PDF. `net.doo.snap.process.OcrResult` contains `Document` object - `ocrResult.sandwichedPdfDocument` and generated sandwiched PDF file `ocrResult.sandwichedPdfDocumentFile`.
+It returns the `OcrResult` which consists of recognized text and a composed PDF. `io.scanbot.sdk.ocr.process.OcrResult` contains `Document` object - `ocrResult.sandwichedPdfDocument` and generated sandwiched PDF file `ocrResult.sandwichedPdfDocumentFile`.
 
 To get the recognized text only, use:
 
     scanbotSDK.ocrRecognizer().recognizeTextFromPages(
         pages: List<io.scanbot.sdk.persistence.Page>, 
-        languages: Set<net.doo.snap.entity.Language>): net.doo.snap.process.OcrResult
+        languages: Set<io.scanbot.sdk.entity.Language>): io.scanbot.sdk.ocr.process.OcrResult
 
 To get the recognized text for all pages call:
 
