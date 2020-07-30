@@ -19,6 +19,8 @@ It can be used both in conjunction with `ScanbotCameraView` (e.g. live detection
 
 ### Step 2 - Add desired blobs prefetching to SDK config
 
+Add OCR training data file (.traineddata) for the German language to the `assets`. See [Optical Caracter Recognition](https://github.com/doo/scanbot-sdk-example-android/wiki/Optical-Character-Recognition).
+
 Add calls for `.prepareOCRLanguagesBlobs(true)` and `.prepareIdCardScannerBlobs(true)` methods for ScanbotSDKInitializer.
 
 ```kotlin
