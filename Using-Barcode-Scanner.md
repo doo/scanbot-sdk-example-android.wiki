@@ -17,7 +17,7 @@ Following data parsers are currently supported:
 - Boarding pass data from PDF-417 barcodes. See BoardingPassDocument.
 - Parser for German Medical Certificates (aka. Disability Certificate or AU-Bescheinigung) coded in a PDF-417 barcode. See DEMedicalPlanDocument.
 - Data from PDF-417 barcodes on ID Cards. See IDCardPDF417Document.
-Parse and extract data from XML of Data Matrix barcodes on Medical Plans (German Medikationsplan). See SEPADocument.
+- Parse and extract data from XML of Data Matrix barcodes on Medical Plans (German Medikationsplan). See SEPADocument.
 - Data parser of QR-Code values printed on SEPA pay forms. See SEPADocument.
 - vCard data from a QR-Code (e.g. on business cards). See VCardDocument.
 
