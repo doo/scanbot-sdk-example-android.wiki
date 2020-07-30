@@ -1,14 +1,24 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.70.4**
+The current version of the SDK is **1.71.0**
 
 👉**PLEASE UPDATE YOUR PROGUARD RULES OR YOUR APP WILL CRASH!** New Proguard Rules are here https://github.com/doo/scanbot-sdk-example-android/wiki/ProGuard
 
 ## Release History and Changelog
 
+### Version 1.71.0 (30 Jul 2020)
+- 🎉 New:
+  * Introduce `IdCardScanner` that can scan ID Card of supported types, crop detected card and recognize fields data. See [[Using ID Card Scanner]]
+  * `setTopBarBackgroundColor()` for RTU UI components works now with status bar too
+
+- 🐞 Bug fixes:
+  * Removed outdated field `EditPolygonImageView.DEFAULT_POLYGON`
+
+
 ### Version 1.70.4 (17 Jul 2020)
 - 🐞 Bug fixes:
   * Fixed animation bug in `AdaptiveFinderOverlayView`
+
 
 ### Version 1.70.3 (15 Jul 2020)
 - 🚀 Improvements:
