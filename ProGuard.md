@@ -44,6 +44,9 @@ You have to add this ProGuard rules for all Scanbot SDK Packages
 -keeppackagenames io.scanbot.multipleobjectsscanner.**
 -keep public class io.scanbot.multipleobjectsscanner.**{ *; }
 
+-keeppackagenames io.scanbot.idcardscanner.**
+-keep public class io.scanbot.idcardscanner.**{ *; }
+
 # Gson
 # Gson uses generic type information stored in a class file when working with fields. Proguard
 # removes such information by default, so configure it to keep all of it.
