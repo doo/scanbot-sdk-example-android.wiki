@@ -6,7 +6,7 @@ For example:
   * `ScanbotCameraView`
   * `PolygonView`
   * `ShutterButton`
-  * `AutoSnappingController`
+  * `DocumentAutoSnappingController`
   * `ContourDetectorFrameHandler`
   * `ContourDetector`
   * `FinderOverlayView`
@@ -48,6 +48,11 @@ For example:
   * `ScanbotCameraView`
   * `HealthInsuranceCardScannerFrameHandler`
   * `HealthInsuranceCardScanner`
+
+- ID Card Scanning
+  * `ScanbotCameraView`
+  * `IdCardScannerFrameHandler`
+  * `IdCardScanner`
 
 - PDF Files Creation
   * `PDFRenderer`
