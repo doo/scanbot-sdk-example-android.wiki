@@ -35,23 +35,15 @@ To prepare OCR traineddata files call `.prepareOCRLanguagesBlobs(true)` in `Scan
 
 ## Preparing the pages
 
-The OCR engine works with prepared optimized images. More specifically, it takes an image from a page which is stored as `PageEntity.ImageType.OPTIMIZED`. By default, `PageFactory` does not provide this image for you, so it is up to you to pre-process the image and save it.
+The OCR engine works with prepared optimized images. More specifically, it takes an image from a page which is stored as `PageFileType.DOCUMENT`.You need to pre-process page before OCR operation..
 
 Typically it is done like this:
 
-    File imageFile = pageStoreStrategy.getImageFile(page.getId(), PageEntity.ImageType.ORIGINAL);
+  val pages = pages.map {
+       ScanbotSDK(context).pageProcessor().applyFilterTunes(it, imageFilterType, tunes, filterOrder)
+   }
 
-    Bitmap result = contourDetector.processImageF(
-                    imageFile.getPath(),
-                    polygon,
-                    ContourDetector.IMAGE_FILTER_NONE
-    );
-
-    File optimizedFile = pageStoreStrategy.getImageFile(page.getId(), PageEntity.ImageType.OPTIMIZED);
-
-    result.compress(Bitmap.CompressFormat.JPEG, 80, new FileOutputStream(optimizedFile));
-
-Or you can use `PageFactory#buildPage(Bitmap image)` and `PageFactory#buildPage(byte[] image)` methods, which stores original input image bitmap or byte array as `PageEntity.ImageType.OPTIMIZED` image file and returns prepared `Page`.
+Or you can use `PageFileStorage#add(image: ByteArray)` and `PagefileStorage#add(image: Bitmap)` methods, which stores original input image bitmap or byte array as `PageFileType.DOCUMENT` image file and returns prepared `Page`.
 
 ## Recognizing text
 

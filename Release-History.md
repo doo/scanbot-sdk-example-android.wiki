@@ -32,6 +32,7 @@ The current version of the SDK is **1.71.0**
   * Removed deprecated `io.scanbot.sdk.ocr.process.TextRecognition` from `ScanbotSDK` instance
   * Removed deprecated `io.scanbot.sdk.docprocessing.DocumentProcessor` from `ScanbotSDK` instance as deprecated
   * Removed deprecated `io.scanbot.sdk.docprocessing.draft.DraftExtractor` from `ScanbotSDK` instance as deprecated
+  * Removed deprecated `io.scanbot.sdk.persistence.PageFactory` from `ScanbotSDK` instance as deprecated
 
 
 ### Version 1.70.2 (8 Jul 2020)
