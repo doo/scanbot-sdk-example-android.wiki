@@ -10,6 +10,7 @@ The current version of the SDK is **1.71.0**
 - 🎉 New:
   * Introduce `IdCardScanner` that can scan ID Card of supported types, crop detected card and recognize fields data. See [[Using ID Card Scanner]]
   * `setTopBarBackgroundColor()` for RTU UI components works now with status bar too
+  * New fields `patientInfoFields` and `dcFormType` are available in the result of the DC certificate scanning
 
 - 🐞 Bug fixes:
   * Removed outdated field `EditPolygonImageView.DEFAULT_POLYGON`
