@@ -6,6 +6,19 @@ The current version of the SDK is **1.71.0**
 
 ## Release History and Changelog
 
+### Version 1.72.0 (11 Aug 2020)
+- 🎉 New:
+  * New RTU UI screen `IdCardScannerActivity` for the convenient use of the `IdCardScanner`
+
+- 🚀 Improvements:
+  * Optimized camera view initialization
+
+- 🐞 Bug fixes:
+  * Fixed a crash in `DocumentAutoSnappingController` when there is a problem with a license
+  * Fixed a crash for barcodes with non-string raw data
+  * Binary raw data for barcodes now filled correctly in `BarcodeItem.rawBytes`
+
+
 ### Version 1.71.0 (30 Jul 2020)
 - 🎉 New:
   * Introduce `IdCardScanner` that can scan ID Card of supported types, crop detected card and recognize fields data. See [[Using ID Card Scanner]]
@@ -103,7 +116,7 @@ The current version of the SDK is **1.71.0**
 
 - ⚠️ Removed classes:
   * Removed deprecated classes `net.doo.snap.ScanbotSDK` and `net.doo.snap.ScanbotSDKInitializer`. Please use the equivalent classes from the package `io.scanbot.sdk.*.`
-  * Removed deprecated methods in `io.scanbot.sdk.core.contourdetector.ContourDetector`
+  * Removed deprecated methods in package `io.scanbot.sdk.core.contourdetector.ContourDetector`
 
 
 ### Version 1.61.1 (8 Jun 2020)
