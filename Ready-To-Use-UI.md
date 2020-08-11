@@ -4,8 +4,10 @@ The **Ready-To-Use UI** (RTU UI) is a set of easy to integrate and customize hig
 - Cropping - `CroppingActivity`
 - MRZ Scanner - `MRZScannerActivity`
 - Barcode and QR-Code Scanner - `BarcodeScannerActivity`
+- Multiple Barcode and QR-Code Scanner - `BatchBarcodeScannerActivity`
 - European Health Insurance Card Scanner - `HealthInsuranceCardScannerActivity`
 - Multiple Objects Detector - `MultipleObjectsDetectorActivity`
+- Id Card Scanner - `IdCardScannerActivity`
 - Customizable Workflow Scanner - `WorkflowScannerActivity`
 
 The design and behavior of these ready-to-use Activities are based on our long years of experience as well as the feedback from our SDK customers.
@@ -30,6 +32,7 @@ The RTU UI components are distributed as a separate package. Add it as dependenc
 
 Get the latest `$scanbotSdkVersion` from the [[Release History]].
 
+
 ### Initialize SDK with RTU UI
 
 In order to use the RTU UI components you have to initialize the Scanbot SDK using the new `ScanbotSDKInitializer` class from the new Java package `io.scanbot.sdk`.
@@ -48,6 +51,8 @@ override fun onCreate() {
 }
 ```
 
+It is still required to enable all the needed components for the screen being used. For example, for using MRZ scanner it is vital to make a call `prepareMRZBlobs(true)`.
+
 ## Examples and Java Docs
 
 For more details about the RTU UI Components please check our Example App `ready-to-use-ui-demo`:
@@ -55,3 +60,4 @@ For more details about the RTU UI Components please check our Example App `ready
 
 and Java API Docs: 
 - https://scanbotsdk.github.io/documentation/android/api/
+
