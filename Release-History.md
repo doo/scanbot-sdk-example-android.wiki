@@ -6,6 +6,11 @@ The current version of the SDK is **1.72.0**
 
 ## Release History and Changelog
 
+### Version 1.72.1 (13 Aug 2020)
+- 🐞 Bug fixes:
+  * Fixed a crash during the initialization process on some devices with Android 5.1 and less
+
+
 ### Version 1.72.0 (11 Aug 2020)
 - 🎉 New:
   * New RTU UI screen `IdCardScannerActivity` for the convenient use of the `IdCardScanner`
