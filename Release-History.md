@@ -1,10 +1,19 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.72.0**
+The current version of the SDK is **1.72.2**
 
 👉**PLEASE UPDATE YOUR PROGUARD RULES OR YOUR APP WILL CRASH!** New Proguard Rules are here https://github.com/doo/scanbot-sdk-example-android/wiki/ProGuard
 
 ## Release History and Changelog
+
+### Version 1.72.2 (19 Aug 2020)
+- 🎉 New:
+  * Now it is possible to parse a string with MRZ data with `MRZScanner` and get `MRZRecognitionResult` from it
+- 🐞 Bug fixes:
+  * Fixed overlapping buttons on `CroppingActivity`
+  * Fixed wrongly displayed toast before the camera permission was granted on `IdCardScannerActivity`
+  * Fixed hanging `CameraView` after pausing if the orientation was not locked
+
 
 ### Version 1.72.1 (13 Aug 2020)
 - 🐞 Bug fixes:
