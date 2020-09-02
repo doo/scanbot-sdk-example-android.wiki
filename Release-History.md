@@ -6,6 +6,11 @@ The current version of the SDK is **1.72.2**
 
 ## Release History and Changelog
 
+### Version 1.72.3 (2 Sep 2020)
+- 🐞 Bug fixes:
+  * MRZ: Fixed wrong check digit type in passports for the DocumentNumber field
+
+
 ### Version 1.72.2 (19 Aug 2020)
 - 🎉 New:
   * Now it is possible to parse a string with MRZ data with `MRZScanner` and get `MRZRecognitionResult` from it
