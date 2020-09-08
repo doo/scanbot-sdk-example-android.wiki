@@ -1,10 +1,23 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.72.3**
+The current version of the SDK is **1.73.0**
 
 👉**PLEASE UPDATE YOUR PROGUARD RULES OR YOUR APP WILL CRASH!** New Proguard Rules are here https://github.com/doo/scanbot-sdk-example-android/wiki/ProGuard
 
 ## Release History and Changelog
+
+### Version 1.73.0 (8 Sep 2020)
+- 🎉 New:
+  * Massive performance and UX optimizations in the Document Scanner
+  * Introduce Data Scanner SDK - a versatile OCR solution with validation rules for scanning short pieces of text, numbers and codes, like card or form fields. See [[Using Data Scanner SDK]]
+  * Added an ability to scan NFC tags in passports using `NfcPassportScannerActivity`
+  * Added delayAfterFocusCompleteMs property to camera to handle bad autofocus for some devices.
+  * Added SAM callbacks support for FrameHandler callbacks
+- 🐞 Bug fixes:
+  * Fixed the use of `setAutoSnappingSensitivity` which was ignored in previous versions
+- 🚙 Under the hood:
+  * Upgraded some libs to latest versions: OpenCV 4.4.0, Kotlin Standard Library 1.4, added OpenJPEG 2.3.1
+
 
 ### Version 1.72.3 (2 Sep 2020)
 - 🐞 Bug fixes:
