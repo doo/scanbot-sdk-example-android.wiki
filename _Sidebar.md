@@ -16,6 +16,7 @@
     * [[Using Multiple Objects Detector]]
     * [[Using Blur Estimator]]
     * [[Using ID Card Scanner]]
+    * [[Using Data Scanner SDK]]
 * [[Document Detection]]
 * [[Image processing and Filters]]
 * [[Creating PDF Documents]]
