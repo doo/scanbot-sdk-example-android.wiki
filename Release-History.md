@@ -1,8 +1,13 @@
-The current version of the SDK is **1.73.1**
+The current version of the SDK is **1.73.2**
 
 👉**PLEASE UPDATE YOUR PROGUARD RULES OR YOUR APP WILL CRASH!** New Proguard Rules are here https://github.com/doo/scanbot-sdk-example-android/wiki/ProGuard
 
 ## Release History and Changelog
+
+### Version 1.73.2 (29 Sep 2020)
+- 🚀 Improvements:
+  * Added a view with a hint for `CroppingActivity` component. See `hintTitle` and `hintTitleColor` properties in `CroppingConfiguration`
+
 
 ### Version 1.73.1 (16 Sep 2020)
 - 🚀 Improvements:
