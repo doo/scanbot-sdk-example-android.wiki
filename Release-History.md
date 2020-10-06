@@ -1,8 +1,35 @@
-The current version of the SDK is **1.73.2**
+## What is the latest version of the Scanbot SDK for Android?
+
+The current version of the SDK is **1.74.0**
 
 👉**PLEASE UPDATE YOUR PROGUARD RULES OR YOUR APP WILL CRASH!** New Proguard Rules are here https://github.com/doo/scanbot-sdk-example-android/wiki/ProGuard
 
 ## Release History and Changelog
+
+### Version 1.74.0 (6 Oct 2020)
+- 🎉 New:
+  * Introduce `TextDataScannerActivity` RTU UI for the convenient use of our new Data Scanner SDK.
+  * Optical pinch-to-zoom feature for the `CameraView` and the digital zoom feature (see `ZoomFinderOverlayView`)
+  * Consumer proguard rules are now integrated into the library
+  * New animations during the document detection and page snapping.
+  * Snapped `Page`s in RTU `DocumentScannerActivity` and `WorkflowScannerActivity` are stored in the temp directory `draft_snapping_pages` in the internal (or custom if specified) SDK directory. If the scanning session is canceled all draft pages will be removed automatically. If the user will finish scanning successfully all snapped pages will be moved to the default pages directory automatically. If the application was terminated during the snapping session you can clean all draft pages with `Cleaner#cleanUpAllDraftPagesData()`.
+  * New parameter `ocrResolutionLimit` in the configuration for `GenericTextRecgonizer` which allows to increase the performance of the recognition.
+  * New `ImageFilterType.ML_BASED_BINARIZATION` (for low-contrast documents with heavy shadows) and new ML-Based implementation of the `ImageFilterType.BACKGROUND_CLEAN` (a filter to remove a noise on the background). The usage of those filters requires setting the initialization property to `ScanbotSDKInitializer.imageProcessorType(ImageProcessor.ML_BASED)` and a new gradle dependency
+  * `IdCardScanner` now has an `orientation` parameter for the `scanBitmap` method
+  * `IdCardScanner` now has an `acceptedSharpnessScore` parameter to filter out blurry images. IdCardScannerFrameHandler now requires an id card scanner which has this value set to > 0. **It will crash if the value is not set**
+  * `IdCardScannerFrameHandler` now has a `shouldRecognize` parameter to specify if it should recognize fields values or just return a status
+  * New `IdCardAutoSnappingController` to automate the process of taking pictures of ID cards and passports
+  * PolygonView size methods now work with Int values and are marked with @Px annotation
+  * RTU UI NFC Passport scanner component now has `setPassportPhotoSaveCallback` method in configuration that accepts custom callback's `Class` to save passport photo in a secure way. See [example](https://github.com/doo/scanbot-sdk-example-android/blob/master/ready-to-use-ui-demo/rtu_ui_components/src/main/java/io/scanbot/example/MainActivity.kt)
+  * `FormattedBarcodeDataMapper`'s `DEFAULT` implementation was removed. `null` is new default value for `BatchBarcodeScannerActivity.newIntent` method instead. See [example](https://github.com/doo/scanbot-sdk-example-android/blob/master/ready-to-use-ui-demo/rtu_ui_components/src/main/java/io/scanbot/example/MainActivity.kt)
+- 🚀 Improvements:
+  * Optimized performance of the image processing for simple operations (Rotation, Crop, Resize)
+  * Faster saving of the snapped pages
+  * Better recognition of ID cards with stickers with an updated address
+  * Increased camera preview start speed
+- 🐞 Bug fixes:
+  * `MRZRecognitionResult` parsed from a string now always has a confidence value 1.0
+
 
 ### Version 1.73.2 (29 Sep 2020)
 - 🚀 Improvements:
