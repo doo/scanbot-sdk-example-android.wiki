@@ -45,11 +45,12 @@ Add calls for `.prepareOCRLanguagesBlobs(true)` and `.prepareIdCardScannerBlobs(
         android:layout_height="match_parent" />
 ```
 
-### Step 4 - get `IdCardScanner` instance from `ScanbotSDK` and attach it to `ScanbotCameraView`
+### Step 4 - get `IdCardScanner` instance from `ScanbotSDK`, set the needed blurriness acceptance score and attach it to `ScanbotCameraView`
 
 ```kotlin
 val scanbotSdk = ScanbotSDK(this)
 val idCardScanner = scanbotSdk.idCardScanner()
+idCardScanner.acceptedSharpnessScore = 80f
 val idCardScannerFrameHandler = IdCardScannerFrameHandler.attach(cameraView, idCardScanner)
 ```
 
