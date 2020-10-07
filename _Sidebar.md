@@ -3,6 +3,7 @@
     * [[Workflows]]
 * [[Classical UI Components]]
     * [[Using ScanbotCameraView]]
+        * [[Visual snap guidance]]
         * [[Detecting and drawing contours]]
         * [[Autosnapping]]
         * [[Handling contour detection results]]
