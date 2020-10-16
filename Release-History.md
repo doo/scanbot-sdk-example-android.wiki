@@ -1,10 +1,15 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.74.1**
+The current version of the SDK is **1.74.2**
 
 👉**PLEASE UPDATE YOUR PROGUARD RULES OR YOUR APP WILL CRASH!** New Proguard Rules are here https://github.com/doo/scanbot-sdk-example-android/wiki/ProGuard
 
 ## Release History and Changelog
+
+### Version 1.74.2 (16 Oct 2020)
+- 🐞 Bug fixes:
+  * Make `IdCardTextFieldResult` fields from `IdCardScannerActivity` public
+
 
 ### Version 1.74.1 (15 Oct 2020)
 - 🚀 Improvements:
