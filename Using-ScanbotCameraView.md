@@ -115,6 +115,8 @@ Example for the `takePicture` event, handling in the `onPictureTaken(..)` method
         });
     }
 
+### Auto Focus Troubleshooting
+If there is a case, when camera snap document(barcode, etc) when auto focus is not ended properly, consider checking `delayAfterFocusComplete` property for camera view, to make camera wait some time before snap after core component notified that auto focues was ended.
 
 ### Orientation Lock
 By default the `ScanbotCameraView` will create pictures with orientation based on the current device orientation. It is important to understand that the orientation of the taken picture is independent of the locked orientation mode of the `Activity`!

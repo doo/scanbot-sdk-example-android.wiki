@@ -89,31 +89,4 @@ You can now run your app and should see a simple camera preview which can scan M
 
 In addition it is recommended to add a "Finder Overlay". This feature allows to predefine a MRZ area over the `ScanbotCameraView` screen. By using this overlay the MRZ scanner can skip the time-consuming step "Search for MRZ area" and perform the recognition directly in the specified "Finder Overlay" area. By using this approach the MRZ scanner recognizes and extracts the MRZ content much faster.
 
-To use the "Finder Overlay" on your screen you can add any `View` with ID `android:id="@id/finder_overlay"` to the `ScanbotCameraView` parent view. 
-
-The parent view should not have any paddings. `ScanbotCameraView` should have `android:layout_width="match_parent"` and `android:layout_height="match_parent"` layout parameters and no paddings or margins.
-
-The "Finder Overlay" view could have any margins, size, background or even child views, but it should always be **over the camera preview frame**, otherwise it will throw an `IllegalStateException`.
-
-    <RelativeLayout 
-        android:id="@+id/parent_layout"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
-        <io.scanbot.sdk.camera.ScanbotCameraView
-            android:id="@+id/camera"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"/>
-
-        <View
-            android:id="@id/finder_overlay"
-            android:layout_width="match_parent"
-            android:layout_height="100dp"
-            android:layout_centerInParent="true"
-            android:layout_marginLeft="20dp"
-            android:layout_marginRight="20dp"
-            android:background="@drawable/mrz_finder_bg"/>
-
-    </RelativeLayout>   
-
-That's it!
+Details about applying finder view logic in layout and in code can be found [here](visual-snap-guidance#option-2-finderoverlayview---ready-to-use-solution).
