@@ -1,10 +1,21 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.74.2**
-
-👉**PLEASE UPDATE YOUR PROGUARD RULES OR YOUR APP WILL CRASH!** New Proguard Rules are here https://github.com/doo/scanbot-sdk-example-android/wiki/ProGuard
+The current version of the SDK is **1.75.0**
 
 ## Release History and Changelog
+
+### Version 1.75.0 (29 Oct 2020)
+- 🎉 New:
+  * Added `FinderPictureCallback` that automatically crops the visible `FinderOverlayView` zone and fix an orientation of the snapped image
+- 🚀 Improvements:
+  * Changed `PictureCallback` implementation - it is an abstract class that implements `BasePictureCallback` interface
+  * Improved recognition of barcodes when scanning matrix barcodes from a short distance
+- 🐞 Bug fixes:
+  * Fix possible crash in `SimpleOcrPerformer` when no text data detected on the image
+  * Added the "force fetch" mechanism for `ScanbotBarcodeDetector` ML blobs.
+- 🚙 Under the hood:
+  * Update compile SDK of the library to 29
+
 
 ### Version 1.74.2 (16 Oct 2020)
 - 🐞 Bug fixes:
