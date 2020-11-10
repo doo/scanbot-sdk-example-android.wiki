@@ -1,8 +1,16 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.75.1**
+The current version of the SDK is **1.75.2**
 
 ## Release History and Changelog
+
+### Version 1.75.2 (10 Nov 2020)
+- 🐞 Bug fixes:
+  * Fixed bug when `BatchBarcodeScannerActivity` was picking only the first barcode on each processed frame
+  * Fixed rendering of the PDF without OCR for PNG storage format
+- 🚙 Under the hood:
+  * Removed Android PDF Writer library in order to use native Android SDK solution.
+
 
 ### Version 1.75.1 (30 Oct 2020)
 - 🐞 Bug fixes:
