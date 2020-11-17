@@ -6,14 +6,14 @@ The current version of the SDK is **1.75.3**
 
 ### Version 1.75.3 (17 Nov 2020)
 - 🐞 Bug fixes:
-  * Fixed bug when RTU UI screens might lose their configuration or crash after going to a paused state
+  * Fixed a bug when RTU UI screens might lose their configuration or crash after going to a paused state
 - 🚙 Under the hood:
   * Dagger library was updated to 2.25.2
 
 
 ### Version 1.75.2 (10 Nov 2020)
 - 🐞 Bug fixes:
-  * Fixed bug when `BatchBarcodeScannerActivity` was picking only the first barcode on each processed frame
+  * Fixed a bug when `BatchBarcodeScannerActivity` was picking only the first barcode on each processed frame
   * Fixed rendering of the PDF without OCR for PNG storage format
 - 🚙 Under the hood:
   * Removed Android PDF Writer library in order to use native Android SDK solution.
