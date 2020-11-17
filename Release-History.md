@@ -1,8 +1,15 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.75.2**
+The current version of the SDK is **1.75.3**
 
 ## Release History and Changelog
+
+### Version 1.75.3 (17 Nov 2020)
+- 🐞 Bug fixes:
+  * Fixed bug when RTU UI screens might lose their configuration or crash after going to a paused state
+- 🚙 Under the hood:
+  * Dagger library was updated to 2.25.2
+
 
 ### Version 1.75.2 (10 Nov 2020)
 - 🐞 Bug fixes:
