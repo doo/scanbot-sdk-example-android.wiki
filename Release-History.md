@@ -1,8 +1,13 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.75.4**
+The current version of the SDK is **1.75.5**
 
 ## Release History and Changelog
+
+### Version 1.75.5 (19 Nov 2020)
+- 🎉 New:
+  *  New configuration parameter `UseButtonsAllCaps` for all the RTU UI screens which controls whether buttons should use ALL CAPS
+
 
 ### Version 1.75.4 (18 Nov 2020)
 - 🐞 Bug fixes:
