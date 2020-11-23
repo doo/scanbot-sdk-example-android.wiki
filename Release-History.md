@@ -8,9 +8,10 @@ The current version of the SDK is **1.76.0**
 - 🚀 Improvements:
   * Huge improvements in detection of barcodes of PDF417 type
   * `ScanbotBarcodeDetector` ML blobs are packaged into the native library - that reduces the size of the installed application
-  * Extracted `ScanbotBarcodeDetector` ML blobs to the optional library `io.scanbot:sdk-barcode-assets:$latestSdkVersion`. Add it to your dependecies to use `ScanbotBarcodeDetector`.
-  ⚠️ `ScanbotSDKInitializer#prepareBarcodeScannerBlobs(prepareBlobs: Boolean)` method is deprecated and removed from the API.
-
+- ⚠️ Breaking changes:
+  - Barcode Scanner:
+    * The ML blobs are now available as a separated library `io.scanbot:sdk-barcode-assets:$latestSdkVersion`. Please make sure to add it to your dependencies to be able to use `ScanbotBarcodeDetector`.
+    * The obsolete method `ScanbotSDKInitializer#prepareBarcodeScannerBlobs(prepareBlobs: Boolean)` was removed from the SDK API.
 
 ### Version 1.75.5 (19 Nov 2020)
 - 🎉 New:
