@@ -4,6 +4,14 @@ The current version of the SDK is **1.75.5**
 
 ## Release History and Changelog
 
+### Version 1.76.0 (23 Nov 2020)
+- 🚀 Improvements:
+  * Huge improvements in detection of barcodes of PDF417 type
+  * `ScanbotBarcodeDetector` ML blobs are packaged into the native library - that reduces the size of the installed application
+  * Extracted `ScanbotBarcodeDetector` ML blobs to the optional library `io.scanbot:sdk-barcode-assets:$latestSdkVersion`. Add it to your dependecies to use `ScanbotBarcodeDetector`.
+  ⚠️ `ScanbotSDKInitializer#prepareBarcodeScannerBlobs(prepareBlobs: Boolean)` method is deprecated and removed from the API.
+
+
 ### Version 1.75.5 (19 Nov 2020)
 - 🎉 New:
   *  New configuration parameter `UseButtonsAllCaps` for all the RTU UI screens which controls whether buttons should use ALL CAPS
