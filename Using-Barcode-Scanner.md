@@ -17,7 +17,7 @@ Following data parsers are currently supported:
 - Boarding pass data from PDF-417 barcodes. See BoardingPassDocument.
 - Parser for German Medical Certificates (aka. Disability Certificate or AU-Bescheinigung) coded in a PDF-417 barcode. See DEMedicalPlanDocument.
 - Data from PDF-417 barcodes on ID Cards. See IDCardPDF417Document.
-- Parse and extract data from XML of Data Matrix barcodes on Medical Plans (German Medikationsplan). See SEPADocument.
+- Parse and extract data from XML of Data Matrix barcodes on Medical Plans (German Medikationsplan).
 - Data parser of QR-Code values printed on SEPA pay forms. See SEPADocument.
 - vCard data from a QR-Code (e.g. on business cards). See VCardDocument.
 
@@ -36,6 +36,14 @@ Since Android 6.0 (API level 23) you also have to implement a suitable permissio
 For more details please see the Android docs ["Request App Permissions"](https://developer.android.com/training/permissions/requesting)
 as well as our basic [example implementation](https://github.com/doo/scanbot-sdk-example-android/blob/master/classical-components-demo/camera-view/src/main/java/io/scanbot/example/MainActivity.java).
 
+### Add Barcode Scanner Feature as a Dependency
+
+`ScanbotBarcodeDetector` is available with the SDK Package 1. You have to add the following dependencies for it:
+
+```
+api "io.scanbot:sdk-package-1:$latestSdkVersion"
+api "io.scanbot:sdk-barcode-assets:$latestSdkVersion"
+```
 
 ### Initialize the SDK
 
@@ -51,11 +59,13 @@ class ExampleApplication : Application() {
 
         // Initialize the Scanbot Scanner SDK:
         ScanbotSDKInitializer()
-             .prepareBarcodeScannerBlobs(true)
              .initialize(this)
     }
 }
 ```
+
+⚠️ `ScanbotSDKInitializer#prepareBarcodeScannerBlobs(true)` is deprecated and removed from the API. All Barcode Scanner assets will be prepared automatically if the appropriate assets dependency is added.
+
 <a name="rtuUi"></a>
 ### Ready To Use UI Components
 
