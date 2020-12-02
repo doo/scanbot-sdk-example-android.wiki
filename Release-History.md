@@ -1,8 +1,15 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.76.0**
+The current version of the SDK is **1.76.1**
 
 ## Release History and Changelog
+
+### Version 1.76.1 (02 Dec 2020)
+- 🎉 New:
+  * `BarcodeScannerActivity` and `BatchBarcodeScannerActivity` now support a possibility to set a timeout via `setAutoCancelTimeout` method in seconds. You will get `CANCELLATION_REASON_TIMEOUT` = true as an extra for `RESULT_CANCELED` in activity result in that case
+- 🚀 Improvements:
+  * Better recognition of rotated and damaged PDF417 codes
+
 
 ### Version 1.76.0 (23 Nov 2020)
 - 🚀 Improvements:
