@@ -149,6 +149,11 @@ ScanbotSDKInitializer()
         .initialize(this)
 ```
 
+You can request a free 30-day SDK trial license key [on our website](https://scanbot.io/en/sdk/demo/trial).
+
+The Scanbot SDK license key is bound to the `applicationId`, which can be found in the app-level `build.gradle` file of your app.
+Please note that the `applicationId` is the actual and relevant ID of an app. The "package" in the `AndroidManifest.xml` as well the Java package are **NOT relevant** (also see the Android documentation https://developer.android.com/studio/build/application-id.html).
+
 Please make sure that you have inserted the exact key as it is stated in the license file - with all encoded line breaks `\n`.
 
 
