@@ -1,8 +1,17 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.76.1**
+The current version of the SDK is **1.76.2**
 
 ## Release History and Changelog
+
+### Version 1.76.2 (04 Dec 2020)
+- 🐞 Bug fixes:
+  * Fixed a bug with the size of generated PDF documents being too big
+  * Fixed a crash in `PageProcessor.rotate()` method when there is no UNFILTERED_DOCUMENT image
+  * Some redundant logs were cut out
+- 🚙 Under the hood:
+  * Return to the usage of crl.android.pdfwriter:apwlibrary library for the PDF processing. Now PNG images saved into PDF as JPG with 100% compression
+
 
 ### Version 1.76.1 (02 Dec 2020)
 - 🎉 New:
@@ -19,6 +28,7 @@ The current version of the SDK is **1.76.1**
   - Barcode Scanner:
     * The ML blobs are now available as a separated library `io.scanbot:sdk-barcode-assets:$latestSdkVersion`. Please make sure to add it to your dependencies to be able to use `ScanbotBarcodeDetector`.
     * The obsolete method `ScanbotSDKInitializer#prepareBarcodeScannerBlobs(prepareBlobs: Boolean)` was removed from the SDK API.
+
 
 ### Version 1.75.5 (19 Nov 2020)
 - 🎉 New:
