@@ -15,9 +15,10 @@ Following fields can be extracted:
 Try our [DC Scanner Example Apps](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/dc-scanner) or check the following step by step integration instructions.
 
 ### Step 1 - Add DC Feature as Dependency
-`DCScanner` is available with the SDK Package 4. You have to add the following dependency for it:
+`DCScanner` is available with the SDK Package 4. You have to add the following dependencies for it:
 
-    api "io.scanbot:sdk-package-4:$latestVersion"
+    implementation "io.scanbot:sdk-package-4:$latestVersion"
+    implementation "io.scanbot:sdk-barcode-assets:$latestVersion"
 
 It can be used in conjunction with `ScanbotCameraView` or separately. Let's have a look at the example with `ScanbotCameraView`.
 
