@@ -11,7 +11,7 @@ Note the following limitations though:
 * the parent view should not have any paddings. `ScanbotCameraView` should have `android:layout_width="match_parent"` and `android:layout_height="match_parent"` layout parameters and no paddings or margins;
 * the "Finder Overlay" view could have any margins, size, background or even child views, but it should always be **over the camera preview frame**, otherwise it will throw an `IllegalStateException`.
 
-Not only this will direct user's scanning process but also the `FrameHandler`, attached to given `ScanbotCameraView` will receive non-null `FrameHandler.Frame.finderRect` object that will represent frame area within view finder's bounds. That can later be used, for example, for other SDK components that accept finder rect.
+Not only this will direct user's scanning process but also the `FrameHandler`, attached to given `ScanbotCameraView` will recieve non-null `FrameHandler.Frame.finderRect` object that will represent frame area within view finder's bounds. That can later be used, for example, for other SDK components that accept finder rect.
 
 ### Option 1: bare `android.view.View` (full customization)
 

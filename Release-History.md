@@ -4,6 +4,26 @@ The current version of the SDK is **1.76.3**
 
 ## Release History and Changelog
 
+### Version 1.77.0 (17 Dec 2020)
+- 🎉 New:
+  * `OpticalCharacterRecognizer` now has a `recognizeTextFromBitmap` method which allows to run OCR process on a bitmap
+  * Added Front Facing Camera support (BETA). Call `setCameraModule(CameraModule.FRONT)` in `ScanbotCameraView` or `ScanbotCameraXView` to enable it.
+  * Added `CAMERA_MODULE` configuration parameter for RTU screens
+  * Added `setDetectorType` configuration parameter for barcode scanner and related RTU UI screens. It allows to disable model-based detection which might be helpful to increase the perfomance in some cases
+- 🚀 Improvements:
+  * Enhance `PageFileStorage` class with overloaded `removeAll(pageIds: List<String>)` method: deletes all files for pages with given IDs
+  * Improved detection of ITF barcodes
+- 🐞 Bug fixes:
+  * The flash button on RTU UI screens is not shown anymore on devices without a flash light
+  * Fixed not working live detection on some devices with non-standard camera frame resolution
+- ⚠️ Breaking changes:
+  * `io.scanbot.tiffwriter` package path is now changed to `io.scanbot.sdk.tiff`
+  *  In TIFFWriter class `binarize` - option was replaced with `binarizationFilter: ImageFilterType` option which accepts only binarization filters
+  * Changed package name `io.scanbot.sdk.ui.view.camera.configuration.WorkflowScannerConfigurationParams` to `io.scanbot.sdk.ui.view.workflow.configuration.WorkflowScannerConfigurationParams`
+- 🚙 Under the hood:
+  * Updated the version of CWAC Camera library to 0.6.40.
+
+
 ### Version 1.76.3 (07 Dec 2020)
 - 🐞 Bug fixes:
   * Fixed incorrect processing of the text part in DataMatrix barcodes with binary data

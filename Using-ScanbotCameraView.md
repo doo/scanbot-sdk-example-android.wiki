@@ -140,6 +140,30 @@ protected void onCreate(Bundle savedInstanceState) {
 ```
 
 
+### Front Facing Camera
+
+Scanbot SDK provides an ablity to set up a front facing camera as a source of the preview content.
+To enable it user have to set a front facing camera mode with the method `setCameraModule(cameraModule: CameraModule)` in `ScanbotCameraView` or `ScanbotCameraXView`.
+
+```
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    // ...
+
+    cameraView = (ScanbotCameraView) findViewById(R.id.camera);
+    cameraView.setCameraModule(CameraModule.FRONT);
+
+    // ...
+}
+```
+
+`cameraModule: CameraModule` - this parameter defines which camera will be used. By default - `CameraModule.BACK`.
+
+`CameraModule.BACK` - default back facing camera will be used.
+`CameraModule.FRONT` - the default front facing camera will be used. The visual preview on the screen, buffer byte array in all `FrameHandler`s and snapped pictures will be in the origin state.
+`CameraModule.FRONT_MIRRORED` - the default front facing camera will be used. The visual preview on the screen and buffer byte array in all `FrameHandler`s will be mirrored, but snapped pictures will be in the origin state.
+
+
 ### Advanced: Preview Size and Picture Size
 
 By default the `ScanbotCameraView` selects the best available picture size (resolution of the taken picture) and a suitable preview size (preview frames).
