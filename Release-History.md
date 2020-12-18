@@ -1,6 +1,6 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.76.3**
+The current version of the SDK is **1.77.0**
 
 ## Release History and Changelog
 
@@ -9,7 +9,7 @@ The current version of the SDK is **1.76.3**
   * `OpticalCharacterRecognizer` now has a `recognizeTextFromBitmap` method which allows to run OCR process on a bitmap
   * Added Front Facing Camera support (BETA). Call `setCameraModule(CameraModule.FRONT)` in `ScanbotCameraView` or `ScanbotCameraXView` to enable it.
   * Added `CAMERA_MODULE` configuration parameter for RTU screens
-  * Added `setDetectorType` configuration parameter for barcode scanner and related RTU UI screens. It allows to disable model-based detection which might be helpful to increase the perfomance in some cases
+  * Added `setDetectorType` configuration parameter for barcode scanner and related RTU UI screens. It allows to disable model-based detection which might be helpful to increase the performance in some cases
 - 🚀 Improvements:
   * Enhance `PageFileStorage` class with overloaded `removeAll(pageIds: List<String>)` method: deletes all files for pages with given IDs
   * Improved detection of ITF barcodes
