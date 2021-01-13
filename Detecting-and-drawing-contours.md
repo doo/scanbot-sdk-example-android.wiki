@@ -8,7 +8,7 @@ After you have set up the `ScanbotCameraView` the next logical step would be to 
 
 To start contour detection, you have to attach the `ContourDetectorFrameHandler` to the preview buffer:
 
-```
+```java
     ContourDetector detector = new ScanbotSDK(context).contourDetector();
     ScanbotCameraView cameraView = (ScanbotCameraView) findViewById(R.id.cameraView);
 
@@ -16,13 +16,15 @@ To start contour detection, you have to attach the `ContourDetectorFrameHandler`
     cameraView.getPreviewBuffer().addFrameHandler(frameHandler);
 ```
 or even shorter
+```java
     ContourDetector detector = new ScanbotSDK(context).contourDetector();
     ContourDetectorFrameHandler frameHandler = ContourDetectorFrameHandler.attach(cameraView, detector);
+```
 
 At his point, the contour detection becomes active. Now all we have to do is wait for the results:
 
-```
-	 //Java example
+```java
+    // Java example
     frameHandler.addResultHandler(new ContourDetectorFrameHandler.ResultHandler() {
 
         @Override
@@ -39,7 +41,7 @@ At his point, the contour detection becomes active. Now all we have to do is wai
     });
 ```
 
-```
+```kotlin
     //Kotlin example 
     frameHandler.addResultHandler(ContourDetectorFrameHandler.ResultHandler { result ->
         when (result) {
@@ -57,7 +59,7 @@ At his point, the contour detection becomes active. Now all we have to do is wai
 #### Contour detection parameters
 
 You can easily control the contour detection sensitivity by modifying the optional parameters in `ContourDetectorFrameHandler`:
-```
+```java
     ContourDetector detector = new ScanbotSDK(context).contourDetector();
     ContourDetectorFrameHandler frameHandler = ContourDetectorFrameHandler.attach(cameraView, detector);
     frameHandler.setAcceptedAngleScore(75);
@@ -76,7 +78,7 @@ Warning: Lower values result in low resolution document images.
 
 To draw the detected contour use `PolygonView`. First, add it as a sub-view of `ScanbotCameraView`:
 
-```
+```xml
     <io.scanbot.sdk.camera.ScanbotCameraView
         android:id="@+id/cameraView"
         android:layout_width="match_parent"
@@ -95,7 +97,7 @@ To draw the detected contour use `PolygonView`. First, add it as a sub-view of `
 
 Second, `PolygonView` should receive callbacks from `ContourDetectorFrameHandler`:
 
-```
+```java
     PolygonView polygonView = (PolygonView) findViewById(R.id.polygonView);
     frameHandler.addResultHandler(polygonView.contourDetectorResultHandler);
 ```
