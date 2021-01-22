@@ -1,33 +1,36 @@
 You can handle the contour detection results using `ContourDetectorFrameHandler#addResultHandler`. It might be useful if you want to guide your user through the snapping process by, for instance, displaying respective icons and status messages.
 
-    //Java example
-    contourDetectoFrameHandler.addResultHandler(new ContourDetectorFrameHandler.ResultHandler() {
+Java example:  
+```java
+contourDetectoFrameHandler.addResultHandler(new ContourDetectorFrameHandler.ResultHandler() {
 
-        @Override
-        public boolean handle(@NotNull FrameHandlerResult<? extends ContourDetectorFrameHandler.DetectedFrame, ? extends SdkLicenseError> result) {
-            if (result instanceof FrameHandlerResult.Success) {
-                final ContourDetectorFrameHandler.DetectedFrame detectedFrame = (ContourDetectorFrameHandler.DetectedFrame) ((FrameHandlerResult.Success) result).getValue();
-                //handle result here
-            } else {
-                //there a license probleh here so you need to handle it
-            }
-          
-           return false
+    @Override
+    public boolean handle(@NotNull FrameHandlerResult<? extends ContourDetectorFrameHandler.DetectedFrame, ? extends SdkLicenseError> result) {
+        if (result instanceof FrameHandlerResult.Success) {
+            final ContourDetectorFrameHandler.DetectedFrame detectedFrame = (ContourDetectorFrameHandler.DetectedFrame) ((FrameHandlerResult.Success) result).getValue();
+            //handle result here
+        } else {
+            //there a license probleh here so you need to handle it
         }
-    });
+        return false
+    }
+});
+```
     
-    //Kotlin example 
-    contourDetectoFrameHandler.addResultHandler(ContourDetectorFrameHandler.ResultHandler { result ->
-        when (result) {
-            is FrameHandlerResult.Success -> {
-                // to do something with result here result.value.detectionResult        
-            }
-            is FrameHandlerResult.Failure -> {  
-               //there a license probleh here so you need to handle it
-            }
+Kotlin example  
+```kotlin
+contourDetectoFrameHandler.addResultHandler(ContourDetectorFrameHandler.ResultHandler { result ->
+    when (result) {
+        is FrameHandlerResult.Success -> {
+            // to do something with result here result.value.detectionResult        
         }
-        false
-    })
+        is FrameHandlerResult.Failure -> {  
+           //there a license probleh here so you need to handle it
+        }
+    }
+    false
+})
+```
 
 **Warning:** this callback is coming from the worker thread. You need to move execution to the main thread before updating the UI.
 
