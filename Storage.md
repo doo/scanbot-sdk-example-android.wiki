@@ -35,3 +35,51 @@ new ScanbotSDKInitializer()
 
 - you have implemented a suitable storage permissions request handling
 - the storage directory is available (e.g. unmounted SD card).
+
+## Enable the page storage encryption
+By default the image files encryption is disabled.
+
+Scanbot SDK provides the ability to encrypt all stored images in the SDK app folder.
+
+To do that you have to follow the next steps:
+1. Add Scanbot SDK Crypto Persistence library to your app dependencies
+
+```
+implementation("io.scanbot:sdk-crypto-persistence:VERSION")
+```
+
+2. Enable files encryption in `ScanbotSDKInitializer`
+
+```
+ScanbotSDKInitializer()
+        .useFileEncryption(true)
+        .initialize(this)
+```
+
+And that's it!
+
+Default Encryptor implementation uses AndroidX Crypto solution under the hood.
+More info you can find here: https://developer.android.com/topic/security/data
+The files encryptor uses `AES256_GCM_HKDF_4KB` file encryption scheme. More info is here: https://developer.android.com/reference/kotlin/androidx/security/crypto/EncryptedFile.FileEncryptionScheme
+⚠️ **Warning:** there are few limitations of encryption libraries usage:
+- `security-crypto` and `security-identity-credential` AndroidX libraries are still in development and have an Alpha version
+- Version 1.1.0-alpha02 of the Security library is supported on devices that run Android 7.0 (API level 24) and higher.
+
+Also, Scanbot SDK provides custom AES based encryption solution `io.scanbot.sdk.persistence.fileio.AESEncryptedFileIOProcessor`.
+To enable it you have to set it in SDK initializer in `useFileEncryption()` method:
+
+```
+.useFileEncryption(true, AESEncryptedImageFileIOProcessor("any_user_password", AESEncryptedFileIOProcessor.AESEncrypterMode.AES256))
+```
+
+⚠️ **Warning:** `AESEncryptedFileIOProcessor` doesn't save the password in any secure storage between app sessions, so you have to implement this by yourself and reuse it for SDK initialization.
+
+Scanbot SDK allows to set up a completely custom encryption implementation.
+To do that you have to implement `io.scanbot.sdk.persistence.fileio.FileIOProcessor` interface and pass it to the `useFileEncryption(true, your_file_io_processor)` method.
+
+An instance of `FileIOProcessor` will be available during app session and user can use it to read and copy decrypted image and pdf files and `Bitmap`s.
+For example:
+```
+val scanbotSDK = ScanbotSDK(context)
+val decryptedImageBitmap: Bitmap = scanbotSDK.fileIOProcessor().readImage(source: File, options: BitmapFactory.Options? = null)
+```

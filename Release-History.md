@@ -1,8 +1,24 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.77.2**
+The current version of the SDK is **1.78.0**
 
 ## Release History and Changelog
+
+### Version 1.78.0 (01 Feb 2021)
+- 🎉 New:
+  * Implemented an encrypted storage for the page images and generated PDF documents
+- 🚀 Improvements:
+  * `ScanbotPDFRenderer.renderDocumentFromImages()` doesn't create a Page under the hood and doesn't create copies of the images during the PDF rendering process anymore.
+- 🐞 Bug fixes:
+  * Fix CameraX view bug with contour detector mirroring in the landscape for the front facing camera
+- ⚠️ Breaking changes:
+  * Changed behavior of EditPolygonImageView when it mutated the given list of the polygon points. Now it works with a copy of the list.
+  * As `ScanbotPDFRenderer.renderDocumentFromImages()` doesn't compress images under the hood, the result PDF file might become bigger. Make sure to compress images before passing them to `ScanbotPDFRenderer`
+  * Added additional parameter in method `renderDocumentFromImages(imageFileUris: List<Uri>, sourceFilesEncrypted: Boolean = false, pageSize: PDFPageSize): File?` in `PDFRenderer` class for support of encrypted source images.
+  * Added additional parameter in methods `recognizeTextFromUris(imageFileUris: List<Uri>, sourceFilesEncrypted: Boolean = false, languages: Set<Language>): OcrResult` ans `recognizeTextWithPdfFromUris(imageFileUris: List<Uri>, sourceFilesEncrypted: Boolean = false, pageSize: PDFPageSize, languages: Set<Language>): OcrResult` in `OpticalCharacterRecognizer` class for support of encrypted source images.
+- 🚙 Under the hood:
+  * Updated the version of Android PDF Writer library to 1.0.9.
+
 
 ### Version 1.77.2 (14 Jan 2021)
 - 🐞 Bug fixes:

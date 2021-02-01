@@ -80,6 +80,15 @@ import io.scanbot.sdk.ocr.OpticalCharacterRecognizer;
 OpticalCharacterRecognizer ocrRecognizer = new ScanbotSDK(this).ocrRecognizer();
 ```
 
+To achieve a better OCR quality you can enable an additional image binarization in `OcrSettings`.
+```
+new ScanbotSDKInitializer()
+      .useOcrSettings(OcrSettings.Builder().binarizeImage(true).build())
+      ...
+      .initialize(this);
+```
+⚠️ Note: currently the binarization option for `OcrSettings` is not supported for the case with enabled file storage encryption.
+
 
 ## Step 4 - Run OCR
 
@@ -94,10 +103,10 @@ Set<Language> languages = new HashSet<>();
 languages.add(Language.ENG);
 
 // with PDF as result:
-OcrResult result = ocrRecognizer.recognizeTextWithPdfFromUris(imageFileUris, PDFPageSize.FIXED_A4, languages);
+OcrResult result = ocrRecognizer.recognizeTextWithPdfFromUris(imageFileUris, false, PDFPageSize.FIXED_A4, languages);
 
 // without PDF:
-OcrResult result = ocrRecognizer.recognizeTextFromUris(imageFileUris, languages);
+OcrResult result = ocrRecognizer.recognizeTextFromUris(imageFileUris, false, languages);
 ```
 
 ### On RTU UI `Page` objects

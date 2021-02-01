@@ -20,7 +20,7 @@ Please note: The PDF Renderer uses the **document image** (cropped image) of a `
 Or alternatively create a PDF file from arbitrary image files (JPG or PNG) provided as file URIs:
 ```
 List<android.net.Uri> imageFileUris = ...;  // ["file:///some/path/file1.jpg", "file:///some/path/file2.jpg", ...]
-File pdfFile = pdfRenderer.renderDocumentFromImages(imageFileUris, PDFPageSize.FIXED_A4);
+File pdfFile = pdfRenderer.renderDocumentFromImages(imageFileUris, false, PDFPageSize.FIXED_A4);
 ```
 
 You can specify one of the following [`PDFPageSize`](https://scanbotsdk.github.io/documentation/android/api/io/scanbot/sdk/process/PDFPageSize.html) as output size:
