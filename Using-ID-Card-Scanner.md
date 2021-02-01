@@ -4,7 +4,7 @@ Each field is represented by `IdScanResult.Field` class, holding field's type, c
 
 Currently only one card type is supported - German ID card.
 
-Try our [ID Card Scanner Example App](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/idcard-scanner) or check the following step by step integration instructions.
+Try our [ID Card Scanner Example For Live Detection](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/idcard-scanner-livedetection), [ID Card Scanner Example For Auto Snapping](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/idcard-scanner-autosnapping) or check the following step by step integration instructions.
 
 ### Step 1 - Add ID Card Scanner Feature as a Dependency
 
@@ -63,7 +63,7 @@ idCardScannerFrameHandler.addResultHandler(object : IdCardScannerFrameHandler.Re
     private var successCounter = 0
     
     override fun handle(result: FrameHandlerResult<IdScanResult, SdkLicenseError>): Boolean {
-        val isSuccess = result.value.status == Success
+        val isSuccess = result is Success
         when {
             isSuccess && successCounter >= 2 -> {
                 // NOTE: 'handle' method runs in background thread - don't forget to switch to main before touching any Views
@@ -72,6 +72,7 @@ idCardScannerFrameHandler.addResultHandler(object : IdCardScannerFrameHandler.Re
             isSuccess -> successCounter++
             else -> successCounter = 0
         }
+        return false
     }
 })
 ```
