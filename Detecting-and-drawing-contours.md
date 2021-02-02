@@ -31,9 +31,9 @@ At his point, the contour detection becomes active. Now all we have to do is wai
         public boolean handle(@NotNull FrameHandlerResult<? extends ContourDetectorFrameHandler.DetectedFrame, ? extends SdkLicenseError> result) {
             if (result instanceof FrameHandlerResult.Success) {
                 final ContourDetectorFrameHandler.DetectedFrame detectedFrame = (ContourDetectorFrameHandler.DetectedFrame) ((FrameHandlerResult.Success) result).getValue();
-                //handle result here
+                // handle result here
             } else {
-                //there a license probleh here so you need to handle it
+                // there is a license problem that needs to be handled
             }
           
             return false
@@ -46,12 +46,12 @@ At his point, the contour detection becomes active. Now all we have to do is wai
     frameHandler.addResultHandler(ContourDetectorFrameHandler.ResultHandler { result ->
         when (result) {
             is FrameHandlerResult.Success -> {
-                // to do something with result here result.value.detectionResult
+                // handle result here result.value.detectionResult
                 
             }
             is FrameHandlerResult.Failure -> {  
-                //there a license probleh here so you need to handle it
-			  }
+                // there is a license problem that needs to be handled
+	    }
         }
         false
     })
