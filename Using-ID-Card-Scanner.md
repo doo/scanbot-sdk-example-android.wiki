@@ -21,7 +21,7 @@ It can be used both in conjunction with `ScanbotCameraView` (e.g. live detection
 
 Add OCR training data file (.traineddata) for the German language to the `assets`. See [Optical Character Recognition](https://github.com/doo/scanbot-sdk-example-android/wiki/Optical-Character-Recognition).
 
-Add calls for `.prepareOCRLanguagesBlobs(true)` and `.prepareIdCardScannerBlobs(true)` methods for ScanbotSDKInitializer.
+Add a call to `.prepareOCRLanguagesBlobs(true)` methods for ScanbotSDKInitializer.
 
 ```kotlin
     override fun onCreate() {
@@ -31,7 +31,6 @@ Add calls for `.prepareOCRLanguagesBlobs(true)` and `.prepareIdCardScannerBlobs(
                 .license(this, licenseKey)
                 // TODO: other configuration calls
                 .prepareOCRLanguagesBlobs(true)
-                .prepareIdCardScannerBlobs(true)
                 .initialize(this)
     }
 ```
