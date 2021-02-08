@@ -1,8 +1,21 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.78.0**
+The current version of the SDK is **1.79.0**
 
 ## Release History and Changelog
+
+### Version 1.79.0 (08 Feb 2021)
+- 🎉 New:
+  * `IdScanResult` from `IdCardScanner` now has additional `mrzFields` and `mrzCheckDigits` which are extracted automatically if the MRZ was detected on the document
+- 🚀 Improvements:
+  * Massive improvements in the quality of the `IdCardScanner`
+- 🐞 Bug fixes:
+  * `MRZScanner` now recognizes `KindOfDocument`, `PINCode`, `LanguageCode`, `VersionNumber` fields correctly. Previously they were detected as `Unknown`
+- ⚠️ Breaking changes:
+  * A call to `.prepareIdCardScannerBlobs(true)` method in `ScanbotSDKInitializer` was removed. Now it is not needed to prepare the blobs for the usage of `IdCardScanner` and only requires a gradle dependency
+- 🚙 Under the hood:
+  * Updated the version of CWAC Camera library to 0.6.41.
+
 
 ### Version 1.78.0 (01 Feb 2021)
 - 🎉 New:
