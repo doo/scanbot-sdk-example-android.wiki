@@ -1,8 +1,20 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.79.0**
+The current version of the SDK is **1.80.0**
 
 ## Release History and Changelog
+
+### Version 1.80.0 (22 Feb 2021)
+  * Implemented an encrypted storage for the generated TIFF documents
+  * Added support of parsing of Swiss QR codes in Barcode scanner
+- 🚀 Improvements:
+  * Optimized a generation of sandwiched PDFs with OCR content and a text recognition for source URIs as an input
+- ⚠️ Breaking changes:
+  * Added additional parameter in methods `writeTIFFFromFiles(sourceFiles: List<File>, sourceFilesEncrypted: Boolean, targetFile: File, parameters: TIFFImageWriterParameters): Boolean` in `TIFFWriter` class for support of encrypted source images.
+  * As `OpticalCharacterRecognizer#recognizeTextWithPdfFromUris()` doesn't compress input images under the hood, the result PDF file might become bigger. Make sure to compress images before passing them to `OpticalCharacterRecognizer`
+- 🚙 Under the hood:
+  * Optimized delay handling between camera frames in `BarcodeDetectorFrameHandler`
+
 
 ### Version 1.79.0 (08 Feb 2021)
 - 🎉 New:
@@ -95,9 +107,7 @@ The current version of the SDK is **1.79.0**
   - Barcode Scanner:
     * The ML blobs are now available as a separated library `io.scanbot:sdk-barcode-assets:$latestSdkVersion`. Please make sure to add it to your dependencies to be able to use `ScanbotBarcodeDetector`.
     * The obsolete method `ScanbotSDKInitializer#prepareBarcodeScannerBlobs(prepareBlobs: Boolean)` was removed from the SDK API.
-  - DC Scanner:
-    * DC scanner uses barcode scanner under the hood, so it is also needed to add a dependency on `io.scanbot:sdk-barcode-assets:$latestSdkVersion`
-
+    
 
 ### Version 1.75.5 (19 Nov 2020)
 - 🎉 New:
@@ -118,7 +128,7 @@ The current version of the SDK is **1.79.0**
 
 ### Version 1.75.2 (10 Nov 2020)
 - 🐞 Bug fixes:
-  * Fixed a bug when `BatchBarcodeScannerActivity` was picking only the first barcode on each processed frame
+  * Fixed a bug when `BatchBarcodeScannerActivity` was picking only the first barcode on each scanned frame
   * Fixed rendering of the PDF without OCR for PNG storage format
 - 🚙 Under the hood:
   * Removed Android PDF Writer library in order to use native Android SDK solution.
