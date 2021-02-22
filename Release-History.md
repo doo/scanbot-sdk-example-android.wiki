@@ -106,8 +106,10 @@ The current version of the SDK is **1.80.0**
 - ⚠️ Breaking changes:
   - Barcode Scanner:
     * The ML blobs are now available as a separated library `io.scanbot:sdk-barcode-assets:$latestSdkVersion`. Please make sure to add it to your dependencies to be able to use `ScanbotBarcodeDetector`.
-    * The obsolete method `ScanbotSDKInitializer#prepareBarcodeScannerBlobs(prepareBlobs: Boolean)` was removed from the SDK API.
-    
+    * The obsolete method `ScanbotSDKInitializer#prepareBarcodeScannerBlobs(prepareBlobs: Boolean)` was removed from the SDK API.   
+  - DC Scanner:	
+    * DC scanner uses barcode scanner under the hood, so it is also needed to add a dependency on `io.scanbot:sdk-barcode-assets:$latestSdkVersion`	
+
 
 ### Version 1.75.5 (19 Nov 2020)
 - 🎉 New:
