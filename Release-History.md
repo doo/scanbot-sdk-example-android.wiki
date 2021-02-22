@@ -5,6 +5,7 @@ The current version of the SDK is **1.80.0**
 ## Release History and Changelog
 
 ### Version 1.80.0 (22 Feb 2021)
+- 🎉 New:
   * Implemented an encrypted storage for the generated TIFF documents
   * Added support of parsing of Swiss QR codes in Barcode scanner
 - 🚀 Improvements:
