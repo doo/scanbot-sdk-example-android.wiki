@@ -83,7 +83,7 @@ genericTextScanner.setValidator("######", object : GenericTextRecognizer.Generic
        })
 
 // CUSTOM CLEANER FUNCTION.
-// If the string which is needed to scan is not clearly separated from other parts of the text
+// If the string you intend on scanning is not clearly separated from other parts of the text
 // then enable this setting. This will only work with 'pattern' variable from the validator:
 genericTextScanner.matchSubstringForPattern = true
 
@@ -102,9 +102,9 @@ genericTextScanner.supportedLanguages = setOf(Language.ENG, Language.DEU)
 // Set which symbols are supported by recognizer
 genericTextScanner.allowedSymbols = setOf('a', 'b', 'c')
 
-// Those parameters allow to customize the performance and quality of recognition. The default values mean that
-// that to return a result from the recognizer it is required that 2 of 3 latest scanned frames contain
-// the same reconized result
+// These parameters allow customizing the performance and quality of recognition. The default values mean that
+// to return a result from the recognizer it is required that 2 of the 3 latest scanned frames contain
+// the same recognized result
 genericTextScanner.minimumNumberOfRequiredFramesWithEqualRecognitionResult // (default is 2)
 genericTextScanner.maximumNumberOfAccumulatedFrames // (default is 3)
 
