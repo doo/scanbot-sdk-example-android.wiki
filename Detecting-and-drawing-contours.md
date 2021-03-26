@@ -2,7 +2,7 @@ After you have set up the `ScanbotCameraView` the next logical step would be to 
 
 #### Some background
 
-`ScanbotCameraView` has a method `getPreviewBuffer()` which allows you to register for preview frames from the camera. While you can implement your own smart features, the Scanbot SDK comes with built-in `ContourDetectorFrameHandler` which performs contour detection and the outputs results to listeners.
+`ScanbotCameraView` has a method `getPreviewBuffer()` which allows you to register for preview frames from the camera. While you can implement your own smart features, the Scanbot SDK comes with built-in `ContourDetectorFrameHandler` which performs contour detection and then outputs results to listeners.
 
 #### Contour detection
 
@@ -21,37 +21,36 @@ or even shorter
     ContourDetectorFrameHandler frameHandler = ContourDetectorFrameHandler.attach(cameraView, detector);
 ```
 
-At his point, the contour detection becomes active. Now all we have to do is wait for the results:
+At this point, the contour detection becomes active. Now all we have to do is wait for the results:
 
 ```java
-    // Java example
+    //Java example
     frameHandler.addResultHandler(new ContourDetectorFrameHandler.ResultHandler() {
 
         @Override
         public boolean handle(@NotNull FrameHandlerResult<? extends ContourDetectorFrameHandler.DetectedFrame, ? extends SdkLicenseError> result) {
             if (result instanceof FrameHandlerResult.Success) {
                 final ContourDetectorFrameHandler.DetectedFrame detectedFrame = (ContourDetectorFrameHandler.DetectedFrame) ((FrameHandlerResult.Success) result).getValue();
-                // handle result here
+                //handle result here
             } else {
-                // there is a license problem that needs to be handled
+                //there is a license problem that needs to be handled
             }
-          
+
             return false
         }
     });
 ```
 
 ```kotlin
-    //Kotlin example 
+    //Kotlin example
     frameHandler.addResultHandler(ContourDetectorFrameHandler.ResultHandler { result ->
         when (result) {
             is FrameHandlerResult.Success -> {
-                // handle result here result.value.detectionResult
-                
+                //handle result here result.value.detectionResult
             }
             is FrameHandlerResult.Failure -> {  
-                // there is a license problem that needs to be handled
-	    }
+                //there is a license problem that needs to be handled
+            }
         }
         false
     })
@@ -66,13 +65,13 @@ You can easily control the contour detection sensitivity by modifying the option
     frameHandler.setAcceptedSizeScore(80);
 ```
 
-`setAcceptedAngleScore(Double acceptedAngleScore)` - set the minimum score in percent (0 - 100) of the perspective distortion to accept a detected document. The default value is 75.0. You can set lower values to accept more perspective distortion.
+`setAcceptedAngleScore(Double acceptedAngleScore)` - set the minimum score in percentage (0 - 100) of the perspective distortion to accept a detected document. The default value is 75.0. You can set lower values to accept more perspective distortion.
 
-Warning: Lower values result document images which are blurred more.
+Warning: Lower values result in document images which are more blurred.
 
-`setAcceptedSizeScore(Double acceptedSizeScore)` - set the minimum size in percent (0 - 100) of the screen size to accept a detected document. It is sufficient that either the height or the width match the score. The default value is 80.0.
+`setAcceptedSizeScore(Double acceptedSizeScore)` - set the minimum size in percentage (0 - 100) of the screen size to accept a detected document. It is sufficient that either the height or the width match the score. The default value is 80.0.
 
-Warning: Lower values result in low resolution document images.
+Warning: Lower values result in lower resolution document images.
 
 #### Drawing detected contour
 
@@ -101,8 +100,6 @@ Second, `PolygonView` should receive callbacks from `ContourDetectorFrameHandler
     PolygonView polygonView = (PolygonView) findViewById(R.id.polygonView);
     frameHandler.addResultHandler(polygonView.contourDetectorResultHandler);
 ```
-
-Done. If you are starting the app, the polygon will be drawn on the screen.
 
 #### Customizing drawn polygon
 
