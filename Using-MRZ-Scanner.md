@@ -1,6 +1,6 @@
 The Scanbot SDK provides the ability to find and extract [Machine Readable Zone (MRZ)](https://en.wikipedia.org/wiki/Machine-readable_passport) content from ID cards, passports and travel documents.
 
-Depending on the type of document following fields can be extracted:
+Depending on the type of document, the following fields can be extracted:
 
 * document code
 * first name
@@ -16,15 +16,15 @@ Depending on the type of document following fields can be extracted:
 * discreet issuing state or organization
 * valid check digits count
 * check digits count
-* travel document type.
+* travel document type
 
 
 Try our [MRZ Scanner Example Apps](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/mrz-scanner) or check the following step by step integration instructions.
 
-### Step 1 - Add MRZ Feature as Dependency
-`MRZScanner` is available with the SDK Package 3. You have to add the following dependency for it:
+### Step 1 - Add MRZ Feature as a Dependency
+`MRZScanner` is available with the SDK Package 2. You have to add the following dependency for it:
 ```
-api "io.scanbot:sdk-package-3:$latestVersion"
+api "io.scanbot:sdk-package-2:$latestVersion"
 ```
 
 MRZ Scanner can be used in conjunction with `ScanbotCameraView` or separately. Let's have a look at an example with `ScanbotCameraView`.
@@ -62,13 +62,13 @@ new ScanbotSDKInitializer()
             return false;
         }
     });
-        
+
     //kotlin example
     mrzScannerFrameHandler.addResultHandler { result ->
         when (result) {
             is FrameHandlerResult.Success -> result.value?.let {
                 if (it.recognitionSuccessful) {
-                    //to do someting with result here
+                    //to do something with result here
                 }
             }
             is FrameHandlerResult.Failure -> {
@@ -78,15 +78,15 @@ new ScanbotSDKInitializer()
         false
     }
 
-`handle(FrameHandlerResult<? extends MRZRecognitionResult, ? extends SdkLicenseError> result)` will be triggered every time when `MRZScanner` detects MRZ area on the camera preview frame or license error has occurred.
+`handle(FrameHandlerResult<? extends MRZRecognitionResult, ? extends SdkLicenseError> result)` will be triggered every time `MRZScanner` detects an MRZ area in the camera preview frame or if a license error has occurred.
 
-When MRZ area is detected you will get `MRZRecognitionResult` object as a result which contains all extracted data fields like `result.documentCode`, `result.firstName`, etc.
+When an MRZ area is detected you will get an `MRZRecognitionResult` object as a result which contains all extracted data fields like `result.documentCode`, `result.firstName`, etc.
 
-You can now run your app and should see a simple camera preview which can scan MRZ data on your document.
+You can now run your app and should see a simple camera preview that can scan MRZ data from your document.
 
 
 ### Adding a Finder Overlay
 
-In addition it is recommended to add a "Finder Overlay". This feature allows to predefine a MRZ area over the `ScanbotCameraView` screen. By using this overlay the MRZ scanner can skip the time-consuming step "Search for MRZ area" and perform the recognition directly in the specified "Finder Overlay" area. By using this approach the MRZ scanner recognizes and extracts the MRZ content much faster.
+In addition, it is recommended to add a "Finder Overlay". This feature allows you to predefine an MRZ area over the `ScanbotCameraView` screen. By using this overlay the MRZ scanner can skip the time-consuming step "Search for MRZ area" and perform the recognition directly in the specified "Finder Overlay" area. By using this approach the MRZ scanner recognizes and extracts the MRZ content much faster.
 
-Details about applying finder view logic in layout and in code can be found [here](visual-snap-guidance#option-2-finderoverlayview---ready-to-use-solution).
+Details about applying finder view logic in the layout and in the code can be found [here](visual-snap-guidance#option-2-finderoverlayview---ready-to-use-solution).
