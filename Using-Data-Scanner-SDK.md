@@ -5,10 +5,10 @@ Try our [Data Scanner SDK App](https://github.com/doo/scanbot-sdk-example-androi
 
 ### Step 1 - Add Data Scanner SDK as a Dependency
 
-`Data Scanner SDK` is available with the SDK Package 4. You have to add the following dependencies for it:
+`Data Scanner SDK` is available with the SDK Package 2. You have to add the following dependencies for it:
 
 ```
-api "io.scanbot:sdk-package-4:$latestSdkVersion"
+api "io.scanbot:sdk-package-2:$latestSdkVersion"
 api "io.scanbot:sdk-generictext-assets:$latestSdkVersion"
 ```
 
@@ -18,7 +18,7 @@ It can be conveniently used in conjunction with `ScanbotCameraView` (e.g. live d
 
 Add OCR training data file (.traineddata) for the desired language to the `assets`. See [Optical Character Recognition](https://github.com/doo/scanbot-sdk-example-android/wiki/Optical-Character-Recognition).
 
-Add calls for `.prepareOCRLanguagesBlobs(true)` and `.prepareGenericTextRecognizerBlobs(true)` methods for ScanbotSDKInitializer.
+Add a call of `.prepareOCRLanguagesBlobs(true)` method in ScanbotSDKInitializer.
 
 ```kotlin
     override fun onCreate() {
@@ -28,7 +28,6 @@ Add calls for `.prepareOCRLanguagesBlobs(true)` and `.prepareGenericTextRecogniz
                 .license(this, licenseKey)
                 // TODO: other configuration calls
                 .prepareOCRLanguagesBlobs(true)
-                .prepareGenericTextRecognizerBlobs(true)
                 .initialize(this)
     }
 ```
