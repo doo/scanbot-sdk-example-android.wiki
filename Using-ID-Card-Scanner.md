@@ -1,6 +1,6 @@
-The Scanbot SDK provides the ability to scan ID Card of supported types, crop detected card and recognize fields data.
-As a result of scanning, the user gets the `IdScanResult` class instance, which contains cropped card image and list of fields data.
-Each field is represented by `IdScanResult.Field` class, holding field's type, cropped visual source, recognized text and confidence level value.
+The Scanbot SDK provides the ability to scan ID Cards of supported types, crop detected card and recognize fields data.
+As a result of scanning, the user gets the `IdScanResult` class instance, which contains a cropped card image and a list of fields data.
+Each field is represented by the `IdScanResult.Field` class, holding field's type, cropped visual source, recognized text and confidence level value.
 
 Currently only one card type is supported - German ID card.
 
@@ -55,12 +55,12 @@ val idCardScannerFrameHandler = IdCardScannerFrameHandler.attach(cameraView, idC
 
 ### Step 5 - Add result handler for `IdCardScannerFrameHandler`:
 
-Add frame handler which, for example, observes consecutive successful recognition statuses and shows toast whenever two or more of such statuses received.
+Add frame handler which, for example, observes consecutive successful recognition statuses and shows toast whenever two or more such statuses are received.
 
 ```kotlin
 idCardScannerFrameHandler.addResultHandler(object : IdCardScannerFrameHandler.ResultHandler {
     private var successCounter = 0
-    
+
     override fun handle(result: FrameHandlerResult<IdScanResult, SdkLicenseError>): Boolean {
         val isSuccess = result is Success
         when {
@@ -78,7 +78,7 @@ idCardScannerFrameHandler.addResultHandler(object : IdCardScannerFrameHandler.Re
 
 ### Step 6 - Pass snapped picture to `IdCardScanner`, process results
 
-First, decode image `ByteArray`, obtained from camera's callback, taking into account image orientation:
+First, decode image `ByteArray` obtained from camera's callback, taking into account image orientation:
 
 ```kotlin
 override fun onPictureTaken(image: ByteArray, imageOrientation: Int) {
@@ -96,7 +96,7 @@ Alternatively, `ImageProcessor` can be used for utilizing image orientation:
 val resultBitmap = imageProcessor.process(bitmap, listOf(RotateOperation(imageOrientation)))
 ```
 
-Next, we perform scan:
+Next, we perform a scan:
 
 ```kotlin
 val idCardScanResults = idCardScanner.scanBitmap(resultBitmap)

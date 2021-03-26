@@ -1,6 +1,6 @@
 #### Getting started
 
-`EditPolygonImageView` is available with the SDK Package 1. To get started with it, you have to undertake a few steps.
+`EditPolygonImageView` is available with the SDK Package 1. To get started, you have to undertake a few steps.
 
 First: Add it to your layout:
 
@@ -15,10 +15,10 @@ First: Add it to your layout:
             app:magneticLineTreshold="10dp" />
 ```
 
-Custom parameters `app:editPolygonHandleSize` and `app:magneticLineTreshold` are optional. 
+Custom parameters `app:editPolygonHandleSize` and `app:magneticLineTreshold` are optional.
 
-Default polygon for `EditPolygonImageView` could be received from `ContourDetector`.
-`ContourDetector` always contains the latest detected contours information like lines and polygons. And after the first 
+Default polygon for `EditPolygonImageView` can be received from `ContourDetector`.
+`ContourDetector` always contains the latest detected contours information like lines and polygons. After the first
 detection you can set the latest detected contour to `EditPolygonImageView`.
 
 ```
@@ -27,7 +27,7 @@ detection you can set the latest detected contour to `EditPolygonImageView`.
     editPolygonView.setPolygon(detector.getPolygonF());
 ```
 
-Second: `EditPolygonImageView` supports the magnetic lines feature. For that you have to set the detected horizontal and vertical lines:
+Second: `EditPolygonImageView` supports the magnetic lines feature. For this you have to set the detected horizontal and vertical lines:
 
     editPolygonView.setLines(detector.getHorizontalLines(), detector.getVerticalLines());
 
@@ -43,7 +43,7 @@ Third: `EditPolygonImageView` supports the magnifying lens feature. To enable it
             app:magnifierMargin="16dp" />
 ```
 
-**Important** - you should set up the `MagnifierView` every time when editPolygonView is set with a new image:
+**Important** - you should set up the `MagnifierView` every time editPolygonView is set with a new image:
 
 ```
     magnifierView.setupMagnifier(editPolygonView);
@@ -54,4 +54,3 @@ If you want to get a selected polygon from `EditPolygonImageView` just call:
 ```
     editPolygonView.getPolygon();
 ```
-  

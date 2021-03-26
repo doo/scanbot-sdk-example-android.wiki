@@ -1,7 +1,7 @@
 ## v1.74.0+
-**Since Scanbot SDK version 1.74.0 consumer ProGuard rules are integrated into the library and automatically applied to customer's modules.**
+**Since Scanbot SDK version 1.74.0 consumer ProGuard rules are integrated into the library and automatically applied to customers' modules.**
 
-If you are using the older Scanbot SDK version you have to add this ProGuard rules for all Scanbot SDK Packages 
+If you are using an older Scanbot SDK version you have to add these ProGuard rules for all Scanbot SDK Packages
 
 ## v1.73.x
 ```
@@ -59,7 +59,7 @@ If you are using the older Scanbot SDK version you have to add this ProGuard rul
 
 # Gson
 # Gson uses generic type information stored in a class file when working with fields. Proguard
-# removes such information by default, so configure it to keep all of it.
+# removes such information by default, so configure it to keep all this information.
 -keepattributes Signature
 
 # For using GSON @Expose annotation

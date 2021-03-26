@@ -1,6 +1,6 @@
 ## License checks in production apps
 **Please note:**
-From version 1.60.0 we have removed the app termination mechanism on license error and have added special callback that helps to handle Scanbot SDK license status.
+From version 1.60.0 we have removed the app termination mechanism on license error and have added a special callback that helps to handle the Scanbot SDK license status.
 
 ```kotlin
     val licenseInfo = ScanbotSDKInitializer()
@@ -44,8 +44,8 @@ From version 1.60.0 we have removed the app termination mechanism on license err
         })
         .initialize(this)
 ```
-        
-`licenseInfo` - new object that represent license information. It is also available from `ScanbotSDK(context).licenseInfo`
+
+`licenseInfo` - new object that represents license information. It is also available from `ScanbotSDK(context).licenseInfo`
 
 `licenseInfo.status` - enum for current license status:
 
@@ -61,7 +61,7 @@ From version 1.60.0 we have removed the app termination mechanism on license err
     }
 ```
 
-`licenseInfo.expirationDate` - return `Date` of license key expiration or null if license is not valid
+`licenseInfo.expirationDate` - returns `Date` of license key expiration or null if license is not valid
 
 ## Updating the license in production apps
 **Please also note:**
@@ -72,4 +72,4 @@ To renew an expired license or extend a valid license with new Scanbot SDK featu
         ...
         .initialize(this)
 
-The expiration date and the feature list of a license are an encrypted data part of the license key string. Which means a renewal or extension of a license will cause a new license key string to be generated.
+The expiration date and the feature list of a license are contained in an encrypted data part of the license key string. This means a renewal or extension of a license will cause a new license key string to be generated.

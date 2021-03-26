@@ -1,26 +1,26 @@
 The Scanbot SDK provides the ability to scan and extract content from SEPA pay forms.
 
-Following fields are supported:
+The following fields are supported:
 
 - IBAN
-- BIC 
-- Transfer Amount 
+- BIC
+- Transfer Amount
 - Reference Number
 - Sender IBAN / Name
 
 Try our [PayForm Scanner Example App](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/payform-scanner) or check the following step by step integration instructions.
 
-### Step 1 - Add PayForm Scanner Feature as Dependency
+### Step 1 - Add PayForm Scanner Feature as a Dependency
 
 `PayFormScanner` is available with the SDK Package 3. You have to add the following dependency for it:
 
     api "io.scanbot:sdk-package-3:$latestVersion"
 
-It can be used in conjunction with `ScanbotCameraView` or separately. Let's have a look at example with `ScanbotCameraView`.
+It can be used in conjunction with `ScanbotCameraView` or separately. Let's have a look at an example with `ScanbotCameraView`.
 
 
 ### Step 2 - Prepare the OCR language blobs and PayForm specific blob files
-The PayForm Scanner is based on the OCR Feature of Scanbot SDK. Please check the [[Optical Character Recognition]] docs for more details.
+The PayForm Scanner is based on the OCR feature of Scanbot SDK. Please check the [[Optical Character Recognition]] docs for more details.
 
 In order to use the PayForm Scanner you need to prepare the German and English OCR language files as well as some internal PayForm Recognizer specific blob files. Place the `deu.traineddata` and `eng.traineddata` files in the assets sub-folder `assets/ocr_blobs/` of your app.
 
@@ -54,12 +54,12 @@ new ScanbotSDKInitializer()
                     // to do something with result
                 }
             } else {
-                // you have got an license error
+                // you have got a license error
             }
             return false;
         }
     });
-        
+
     //kotlin example
     payFormScannerFrameHandler.addResultHandler { result ->
         when (result) {
@@ -75,7 +75,5 @@ new ScanbotSDKInitializer()
 
         false
     }
-        
-`handle` will be triggered every time when `PayFormScanner` detects a pay form on the camera preview frame or license error has occurred. After the pay form detection you have to call `payFormScanner.recognizeForm(byte[] previewFrame, int width, int height, int orientation)`. As a result, you will get `List<RecognizedField> fields`. It is a list of recognized pay form fields (IBAN, BIC, etc.). 
 
-That is it! You can start your app and you should see the camera preview which can scan SEPA pay forms.
+`handle` will be triggered every time `PayFormScanner` detects a pay form in the camera preview frame or if a license error has occurred. After the pay form detection you have to call `payFormScanner.recognizeForm(byte[] previewFrame, int width, int height, int orientation)`. As a result, you will get `List<RecognizedField> fields`, which is a list of recognized pay form fields (IBAN, BIC, etc).

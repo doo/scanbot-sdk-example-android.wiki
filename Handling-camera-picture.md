@@ -1,6 +1,6 @@
 ## `PictureCallback`
 
-Once a picture has been taken, whether automatically by the autosnapping feature or manually by user, you have to handle the image data by implementing the method `abstract fun onPictureTaken(image: ByteArray, imageOrientation: Int)` of the `PictureCallback` class.
+Once a picture has been taken, whether automatically by the Auto Snapping feature or manually by the user, you have to handle the image data by implementing the method `abstract fun onPictureTaken(image: ByteArray, imageOrientation: Int)` of the `PictureCallback` class.
 In this method you receive the image byte array of the original picture data and the image orientation value.
 
 It is important to understand that this image data represents the **original picture** and not the cropped document image.
@@ -51,11 +51,11 @@ You have to handle this value accordingly and rotate the original image. See the
 
 ## `FinderPictureCallback`
 
-The user has an ability to use an "advanced" version of `PictureCallback` - `FinderPictureCallback`, that binds `FinderOverlayView` feature, `ImageProcessor` and the camera snapping mechanism.
-This callback automatically crops a part of the snapped image which is visible in the Finder view and rotates the cropped image according to `imageOrientation` value.
+The user has an ability to use an "advanced" version of `PictureCallback` - `FinderPictureCallback`, that binds the `FinderOverlayView` feature, `ImageProcessor` and the camera snapping mechanism.
+This callback automatically crops a part of the snapped image which is visible in the Finder view and rotates the cropped image according to the `imageOrientation` value.
 
-To instatiate `FinderPictureCallback` user has to pass an instance of `ImageProcessor` to the `FinderPictureCallback`'s constuctor.
-As a result, the user will get an image in a `Bitmap` format in `abstract fun onPictureTaken(image: Bitmap?)` method of the `FinderPictureCallback`.
+To instantiate `FinderPictureCallback` the user has to pass an instance of `ImageProcessor` to the `FinderPictureCallback`'s constuctor.
+As a result, the user will get an image in a `Bitmap` format in the `abstract fun onPictureTaken(image: Bitmap?)` method of the `FinderPictureCallback`.
 
 ```
 ScanbotSDK scanbotSDK = new ScanbotSDK(this);

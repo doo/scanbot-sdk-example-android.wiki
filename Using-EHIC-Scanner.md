@@ -1,6 +1,6 @@
-The Scanbot SDK provides the ability to scan and extract content from German-issued European health insurance cards (EHIC), a.k.a. elektronische Gesundheitskarten (eGK).
+The Scanbot SDK provides the ability to scan and extract content from German-issued European Health Insurance Cards (EHIC), a.k.a. elektronische Gesundheitskarten (eGK).
 
-Following fields are supported:
+The following fields are supported:
 
 - `SURNAME`,
 - `GIVEN_NAME`,
@@ -14,7 +14,7 @@ Following fields are supported:
 
 Try our [EHIC Scanner Example App](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/ehic-scanner) or check the following step by step integration instructions.
 
-### Step 1 - Add EHIC Scanner Feature as Dependency
+### Step 1 - Add EHIC Scanner Feature as a Dependency
 
 `HealthInsuranceCardScanner` is available with the SDK Package 3. You have to add the following dependency for it:
 
@@ -22,11 +22,11 @@ Try our [EHIC Scanner Example App](https://github.com/doo/scanbot-sdk-example-an
 api "io.scanbot:sdk-package-3:$latestVersion"
 ```
 
-It can be used in conjunction with `ScanbotCameraView` or separately. Let's have a look at example with `ScanbotCameraView`.
+It can be used in conjunction with `ScanbotCameraView` or separately. Let's have a look at an example with `ScanbotCameraView`.
 
 
-### Step 2 - Prepare the OCR language blobs 
-The EHIC Scanner is based on the OCR Feature of Scanbot SDK. Please check the [[Optical Character Recognition]] docs for more details.
+### Step 2 - Prepare the OCR language blobs
+The EHIC Scanner is based on the OCR feature of Scanbot SDK. Please check the [[Optical Character Recognition]] docs for more details.
 
 In order to use the EHIC Scanner you need to prepare the German and English OCR language files as well as some internal EHIC Recognizer specific blob files. Place the `deu.traineddata` and `eng.traineddata` files in the assets sub-folder `assets/ocr_blobs/` of your app.
 
@@ -50,7 +50,7 @@ val hicScannerFrameHandler = HealthInsuranceCardScannerFrameHandler.attach(camer
 ```
 
 ### Step 4 - Add result handler for `HealthInsuranceCardScannerFrameHandler`:
-    
+
 ```kotlin
 hicScannerFrameHandler.addResultHandler(object : HealthInsuranceCardScannerFrameHandler.ResultHandler {
     override fun handle(result: FrameHandlerResult<HealthInsuranceCardRecognitionResult?, SdkLicenseError>): Boolean {
@@ -70,6 +70,4 @@ hicScannerFrameHandler.addResultHandler(object : HealthInsuranceCardScannerFrame
     }
 })
 ```
-`handle` will be triggered every time when `HealthInsuranceCardScanner` detects health insurance card on the camera preview frame or license error has occurred. You will get `List<HealthInsuranceCardField> fields`. It is a list of recognized EHIC fields. 
-
-That is it! You can start your app and you should see the camera preview which can scan European health insurance cards forms.
+`handle` will be triggered every time `HealthInsuranceCardScanner` detects a health insurance card in the camera preview frame or if a license error has occurred. You will get `List<HealthInsuranceCardField> fields`, which is a list of recognized EHIC fields.

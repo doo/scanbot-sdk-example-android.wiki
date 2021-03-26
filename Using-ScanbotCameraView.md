@@ -1,4 +1,4 @@
-The Android camera API might seem to be very tricky and far from being developer-friendly (in fact, very far). To help you avoid the same issues which we have encountered while developing Scanbot, we created the `ScanbotCameraView`.
+The Android camera API might seem very tricky and far from being developer-friendly (in fact, very far). To help you avoid the same issues which we have encountered while developing Scanbot, we created the `ScanbotCameraView`.
 
 ### Getting Started
 
@@ -35,22 +35,22 @@ Third: Delegate `onResume` and `onPause` methods of your `Activity` (or `Fragmen
 
     }
 
-That is it! You can start your app and you should see the camera preview.
+You can start your app and you should see the camera preview.
 
 
 ### Preview Mode
 
 The `ScanbotCameraView` supports 2 preview modes:
 
-* `CameraPreviewMode.FIT_IN` - in this mode camera preview frames will be downscaled to the layout view size. Full preview frame content will be visible, but unused edges could be appeared in the preview layout.
-* `CameraPreviewMode.FILL_IN` - in this mode camera preview frames fill the layout view. The preview frames may contain additional content on the edges that was not visible in the preview layout.
+* `CameraPreviewMode.FIT_IN` - in this mode camera preview frames will be downscaled to the layout view size. Full preview frame content will be visible, but unused edges might appear in the preview layout.
+* `CameraPreviewMode.FILL_IN` - in this mode camera preview frames fill the layout view. The preview frames may contain additional content on the edges that is not visible in the preview layout.
 
-By default, `ScanbotCameraView` uses `FILL_IN` mode. You can change it using `cameraView.setPreviewMode(CameraPreviewMode mode)` method.
+By default, `ScanbotCameraView` uses `FILL_IN` mode. You can change it using the `cameraView.setPreviewMode(CameraPreviewMode mode)` method.
 
 
 ### Auto-focus Sound and Shutter Sound
 
-You can enable/disable auto-focus event system and shutter sounds using setters in `ScanbotCameraView`.
+You can enable/disable auto-focus sounds and/or shutter sounds using setters in `ScanbotCameraView`.
 
     cameraView.setCameraOpenCallback(new CameraOpenCallback() {
             @Override
@@ -66,17 +66,17 @@ You can enable/disable auto-focus event system and shutter sounds using setters 
                 }, 700);
             }
         });
-    
+
 `cameraView.setShutterSound(boolean enabled)` set the camera shutter sound state. By default - `true`, the camera plays the system-defined camera shutter sound when takePicture() is called.
 
 Note that devices may not always allow disabling the camera shutter sound. If the shutter sound state cannot be set to the desired value, this method will be ignored.
 https://developer.android.com/reference/android/hardware/Camera.html#enableShutterSound(boolean)
 
-Also, it is supported only with Android API 17+. 
+This is only supported with Android API 17 and above.
 
 ### Continuous Focus Mode
 
-For most use cases it is recommended to enable the "Continuous Focus Mode" of the Camera. Use the `continuousFocus()` method of `ScanbotCameraView` for this. It should be called from the main thread and only when camera is opened (CameraOpenCallback):
+For most use cases it is recommended to enable the "Continuous Focus Mode" of the Camera. Use the `continuousFocus()` method of `ScanbotCameraView` for this. It should be called from the main thread and only when the camera is opened (CameraOpenCallback):
 
     cameraView = (ScanbotCameraView) findViewById(R.id.camera);
     cameraView.setCameraOpenCallback(new CameraOpenCallback() {
@@ -93,13 +93,13 @@ For most use cases it is recommended to enable the "Continuous Focus Mode" of th
 
 **Please note:** The Continuous Focus Mode will be automatically disabled
 
-- after the `autoFocus` method call, 
-- after a tap on the `ScanbotCameraView` to perform the autoFocus, 
+- after the `autoFocus` method call,
+- after a tap on the `ScanbotCameraView` to perform auto focus,
 - or after the `takePicture` event.
 
 In these cases you have to call the `continuousFocus()` method again to re-enable the Continuous Focus Mode.
 
-Example for the `takePicture` event, handling in the `onPictureTaken(..)` method:
+Example for the `takePicture` event, handled in the `onPictureTaken(..)` method:
 
     @Override
     public void onPictureTaken(byte[] image, int imageOrientation) {
@@ -116,7 +116,7 @@ Example for the `takePicture` event, handling in the `onPictureTaken(..)` method
     }
 
 ### Auto Focus Troubleshooting
-If there is a case, when camera snap document(barcode, etc) when auto focus is not ended properly, consider checking `delayAfterFocusComplete` property for camera view, to make camera wait some time before snap after core component notified that auto focues was ended.
+If there is a case where the camera snaps a document (barcode, etc) before auto focus has ended properly, consider checking the `delayAfterFocusComplete` property of camera view to make the camera wait before snapping after the core component has been notified that auto focus has ended.
 
 ### Orientation Lock
 By default the `ScanbotCameraView` will create pictures with orientation based on the current device orientation. It is important to understand that the orientation of the taken picture is independent of the locked orientation mode of the `Activity`!
@@ -142,8 +142,8 @@ protected void onCreate(Bundle savedInstanceState) {
 
 ### Front Facing Camera
 
-Scanbot SDK provides an ablity to set up a front facing camera as a source of the preview content.
-To enable it user have to set a front facing camera mode with the method `setCameraModule(cameraModule: CameraModule)` in `ScanbotCameraView` or `ScanbotCameraXView`.
+The Scanbot SDK provides an ability to set up a front facing camera as a source for the preview content.
+To enable it you have to set a front facing camera mode with the method `setCameraModule(cameraModule: CameraModule)` in `ScanbotCameraView` or `ScanbotCameraXView`.
 
 ```
 @Override
@@ -179,7 +179,7 @@ You can change these values using the setter methods of `ScanbotCameraView`:
             List<Camera.Size> supportedPictureSizes = cameraView.getSupportedPictureSizes();
             // For demo purposes we just take the first picture size from the supported list!
             cameraView.setPictureSize(supportedPictureSizes.get(0));
-            
+
             List<Camera.Size> supportedPreviewSizes = cameraView.getSupportedPreviewSizes();
             // For demo purposes we just take the first preview size from the supported list!
             cameraView.setPreviewSize(supportedPreviewSizes.get(0));
@@ -188,5 +188,4 @@ You can change these values using the setter methods of `ScanbotCameraView`:
         }
     });
 
-⚠️ Please take the following into account when changing these values: On most devices the aspect ratio of the camera sensor (camera picture) does not match to the aspect ratio of the display.
-
+⚠️ Please take the following into account when changing these values: On most devices the aspect ratio of the camera sensor (camera picture) does not match the aspect ratio of the display.

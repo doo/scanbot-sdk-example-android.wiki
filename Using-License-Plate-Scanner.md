@@ -1,4 +1,4 @@
-The Scanbot SDK provides the ability to scan car license plates and parse data fields. Scanning is currently limited to common EU license plates (country code on the blue background on the left side).
+The Scanbot SDK provides the ability to scan car license plates and parse data fields. Scanning is currently limited to common EU license plates (country code on blue background on the left side).
 
 As a result of scanning, the user gets the `LicensePlateScanResult` class instance, which contains a cropped image of the recognized license plate area and a list of data fields.
 Fields represent license plate country code, license plate number, raw recognized text, scanning confidence value, etc.
