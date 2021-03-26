@@ -20,6 +20,7 @@ The following data parsers are currently supported:
 - Parse and extract data from XML of Data Matrix barcodes on Medical Plans (German Medikationsplan).
 - Data parser of QR-Code values printed on SEPA pay forms. See SEPADocument.
 - vCard data from a QR-Code (e.g. on business cards). See VCardDocument.
+- Swiss QR data from a QR-Code. See SwissQRDocument.
 
 #### Tuning the Android Manifest
 
@@ -136,8 +137,7 @@ to implement the most common tasks in the Scanbot Scanner SDK.
 
 #### Integration of Classical SDK Components
 
-Use the classes `ScanbotCameraView`, `BarcodeDetectorFrameHandler`, `ScanbotBarcodeDetector`, `BarcodeScannerConfig` and `BarcodeAutoSnappingController`
-to build a custom scanner UI for Barcode and QR-Code scanning.
+Use the classes `ScanbotCameraView`, `BarcodeDetectorFrameHandler`, `ScanbotBarcodeDetector`, `BarcodeScannerConfig` and `BarcodeAutoSnappingController` to build a custom scanner UI for Barcode and QR-Code scanning.
 
 ####  Example of a Custom Activity
 
