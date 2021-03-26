@@ -1,8 +1,39 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.80.1**
+The current version of the SDK is **1.81.0**
 
 ## Release History and Changelog
+
+### Version 1.81.0 (26 Mar 2021)
+- 🎉 New:
+  * Now it is possible to set `ScanbotBarcodeDetector` to scan only the given types of `BarcodeDocumentFormat` and filter out others automatically
+  * Added `minimumTextLength`, `maximumTextLength`, `minimum1DQuietZoneSize` params for `ScanbotBarcodeDetector` as `BarcodeScannerAdditionalConfig` entity.
+  * Added new method `setBarcodeScannerAdditionalConfiguration` for RTU `BarcodeScannerConfiguration` to set the `minimumTextLength`, `maximumTextLength`, `minimum1DQuietZoneSize` params.
+  * Introduce License Plate Scanner providing ability scan license plates on the vehicles and extract country code and plate number from it
+  * `GenericTextRecgonizer` now has different strategies for scanning Documents and LCD's
+  * Added a new configuration option `setAcceptedDocumentTypes(acceptedDocumentTypes: List<IdScanResult.DocumentType>)` in `IdCardScanner`
+  * Added a new configuration option `setAcceptedDocumentTypes(acceptedDocumentTypes: List<IdScanResult.DocumentType>)` in `IdCardScannerConfiguration` for RTU `IdCardScannerActivity`
+  * Added a new configuration option `setSharpnessAcceptanceFactor(sharpnessAcceptanceFactor: Float)` in `IdCardScannerConfiguration` for RTU `IdCardScannerActivity`
+  * Added a new configuration parameter `accessibilityConfiguration` for `DocumentScannerActivity` and `CroppingActivity` allowing to set hints for the screen reader
+- 🚀 Improvements:
+  * ML-based document detection is now used by default which improves the detection quality for most cases
+  * Wrapped general JVM exceptions with specific Scanbot SDK alternatives to enhance crash report readability.
+  * Moved `MRZScanner`, `GenericTextRecognizer`, `MultipleObjectsDetector` and `BusinessCardsImageProcessor` features to the SDK Package 2
+  * Optimized memory consumption of `BarcodeDetector`
+  * `scanbot-sdk-crypto-persistence` library supports min API 21+
+- 🐞 Bug fixes:
+  * Fixed multiple simultaneous detection results on a single ITF barcode
+- ⚠️ Breaking changes:
+  * ML-based document detection is now used by default. Therefore the dependency on `io.scanbot:sdk-ml-docdetector` was added by default as well. You may switch back to the edge-based approach by setting `contourDetectorType` in `ScanbotSDKInitializer` and exclude the module with assets by `exclude group: "io.scanbot", module: "sdk-ml-docdetector"` in build.gradle file. Excluding it may also be helpful to reduce the .apk size (~4MB) if the usage of the document detection mechanism is not planned at all.
+  * `io.scanbot.sdk.ocr.LanguageNotFoundException` moved to package `io.scanbot.sdk.exceptions.ocr.LanguageNotFoundException`
+  * **IMPORTANT!** Classical component `ScanbotBarcodeDetector` is no longer a singleton! You should get your instance from SDK, configure it and use it as needed. Calling `ScanbotSDK(this).barcodeDetector()` elsewhere will return a new instance of this component with default config. Refer to [example implementation](https://github.com/doo/scanbot-sdk-example-android/blob/master/classical-components-demo/barcode-scanner/src/main/java/io/scanbot/example/ui/BarcodeScannerActivity.kt).
+  * Removed a set of methods from `ScanbotBarcodeDetector` and `BarcodeDetectorFrameHandler` - code should be updated to use new `setConfig` and `modifyConfig` methods and `BarcodeScannerConfig` entity.
+  * Now the `prepareGenericTextRecognizerBlobs` call in `ScanbotSDKInitializer` is redundant for the usage of the Data Scanner SDK
+- 🚙 Under the hood:
+  * The models for the ML-based document detector are now included in the .aar library. It may lead to an increase in the size of the .apk file if App Bundle is not used. However, the size of the installed application will decrease
+  * Updated AndroidX Security Crypto library to the version `1.1.0-alpha03`
+  * Removed AndroidX `security-identity-credential` library from dependencies
+
 
 ### Version 1.80.1 (10 Mar 2021)
 - ⚠️ Breaking changes:
