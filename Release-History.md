@@ -22,6 +22,7 @@ The current version of the SDK is **1.81.0**
   * Optimized memory consumption of `BarcodeDetector`
   * `scanbot-sdk-crypto-persistence` library supports min API 21+
 - 🐞 Bug fixes:
+  * Fixed calculation of the visible rectangle for `CameraView`. It solves problems related to the scanning of documents which have borders close to the side of the screen
   * Fixed multiple simultaneous detection results on a single ITF barcode
 - ⚠️ Breaking changes:
   * ML-based document detection is now used by default. Therefore the dependency on `io.scanbot:sdk-ml-docdetector` was added by default as well. You may switch back to the edge-based approach by setting `contourDetectorType` in `ScanbotSDKInitializer` and exclude the module with assets by `exclude group: "io.scanbot", module: "sdk-ml-docdetector"` in build.gradle file. Excluding it may also be helpful to reduce the .apk size (~4MB) if the usage of the document detection mechanism is not planned at all.
@@ -29,6 +30,7 @@ The current version of the SDK is **1.81.0**
   * **IMPORTANT!** Classical component `ScanbotBarcodeDetector` is no longer a singleton! You should get your instance from SDK, configure it and use it as needed. Calling `ScanbotSDK(this).barcodeDetector()` elsewhere will return a new instance of this component with default config. Refer to [example implementation](https://github.com/doo/scanbot-sdk-example-android/blob/master/classical-components-demo/barcode-scanner/src/main/java/io/scanbot/example/ui/BarcodeScannerActivity.kt).
   * Removed a set of methods from `ScanbotBarcodeDetector` and `BarcodeDetectorFrameHandler` - code should be updated to use new `setConfig` and `modifyConfig` methods and `BarcodeScannerConfig` entity.
   * Now the `prepareGenericTextRecognizerBlobs` call in `ScanbotSDKInitializer` is redundant for the usage of the Data Scanner SDK
+  * `CheckableTextView` was removed from the SDK. Consider the usage of `CheckedTextView` from Android SDK instead
 - 🚙 Under the hood:
   * The models for the ML-based document detector are now included in the .aar library. It may lead to an increase in the size of the .apk file if App Bundle is not used. However, the size of the installed application will decrease
   * Updated AndroidX Security Crypto library to the version `1.1.0-alpha03`
