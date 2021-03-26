@@ -1,4 +1,4 @@
-Our **Classical UI Components** allows you to build your custom UI Activities which are very flexible and fully customizable. It is a set of easy to integrate and customize Views, Handlers, Controllers, etc. which can be used in your Activities to implement the most common tasks in Scanbot SDK. 
+Our **Classical UI Components** allows you to build your own flexible and fully customizable UI Activities. These Views, Handlers, Controllers, etc. are easy to integrate and customize and can be used in your Activities to implement the most common tasks from the Scanbot SDK.
 
 For example:
 
@@ -38,13 +38,13 @@ For example:
   * `PayFormScannerFrameHandler`
   * `PayFormScanner`
 
-- Disability Certificates Scanning
+- Disability Certificate Scanning
   * `ScanbotCameraView`
   * `DCScannerFrameHandler`
   * `DCScanner`
   * `ContourDetector`
 
-- European health insurance cards (EHIC) Scanning
+- European Health Insurance Cards (EHIC) Scanning
   * `ScanbotCameraView`
   * `HealthInsuranceCardScannerFrameHandler`
   * `HealthInsuranceCardScanner`
@@ -64,8 +64,8 @@ For example:
 
 ## Examples and Java Docs
 
-For more details about these components please check our Example Apps 
+For more details about these components please check our Example Apps
 - https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo
 
-and Java API Docs: 
+and Java API Docs:
 - https://scanbotsdk.github.io/documentation/android/api/
