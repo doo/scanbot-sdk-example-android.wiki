@@ -18,6 +18,7 @@
     * [[Using Blur Estimator]]
     * [[Using ID Card Scanner]]
     * [[Using Data Scanner SDK]]
+    * [[Using License Plate Scanner]]
 * [[Document Detection]]
 * [[Image processing and Filters]]
 * [[Creating PDF Documents]]
