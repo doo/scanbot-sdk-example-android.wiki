@@ -14,7 +14,7 @@ contourDetectorFrameHandler.addResultHandler(new ContourDetectorFrameHandler.Res
             //there is a license problem that needs to be handled
         }
 
-       return false
+       return false;
     }
 });
 ```
