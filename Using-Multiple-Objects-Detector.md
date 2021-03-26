@@ -7,10 +7,10 @@ Try our [Multiple Objects Detector Example App](https://github.com/doo/scanbot-s
 
 ### Step 1 - Add Multiple Objects Detector Feature as a Dependency
 
-`MultipleObjectsDetector` is available with the SDK Package 4. You have to add the following dependency for it:
+`MultipleObjectsDetector` is available with the SDK Package 2. You have to add the following dependency for it:
 
 ```
-api "io.scanbot:sdk-package-4:$latestVersion"
+api "io.scanbot:sdk-package-2:$latestVersion"
 ```
 
 It can be used both in conjunction with `ScanbotCameraView` (live detection, e.g. for preview) and by itself for detection on a Bitmap.
@@ -52,7 +52,7 @@ multipleObjectsFrameHandler.addResultHandler(polygonView.multipleObjectDetectorH
 
 ### Step 5 - Feed snapped picture to `MultipleObjectsDetector`, process results
 
-First, decode image `ByteArray`, obtained from camera's callback, taking into account image orientation:
+First, decode image `ByteArray` obtained from camera's callback, taking into account image orientation:
 ```kotlin
 override fun onPictureTaken(image: ByteArray, imageOrientation: Int) {
     val bitmap = BitmapFactory.decodeByteArray(image, 0, image.size)
@@ -87,15 +87,13 @@ val detectedObjectsPages: List<Page> = polygons.map { polygon ->
 
 ### Detection params
 
-`MultipleObjectsDetector` allows customization using `MultipleObjectsDetector.Params` class, instance of which should be set via `MultipleObjectsDetector.setParams` method.
-It accepts two values - `minAspectRatio` and `maxAspectRatio`, which together represent range. `MultipleObjectsDetector` will qualify only objects within that range and ignore all others.
+`MultipleObjectsDetector` allows customization using the  `MultipleObjectsDetector.Params` class, instance of which should be set via `MultipleObjectsDetector.setParams` method.
+It accepts two values - `minAspectRatio` and `maxAspectRatio`, which together represent a range. `MultipleObjectsDetector` will qualify only objects within that range and ignore all others.
 ```kotlin
 multipleObjectsDetector.setParams(MultipleObjectsDetector.Params(1.6f, 1.8f))
 ```
 
-The aspect ratio is calculated as `width/height`. This means that we can distinguish between different desired orientations: aspect ratio in a range from 1 (square) to 2 (one side is two times bigger from the other) qualifies landscape-oriented objects, whereas ratio 0,5 .. 1 - portrait-oriented.
+The aspect ratio is calculated as `width/height`. This means that we can distinguish between different desired orientations: aspect ratio in a range from 1 (square) to 2 (one side is twice as long as the other) qualifies as landscape-oriented objects, whereas ratio 0,5 .. 1 qualifies as portrait-oriented objects.
 
-This all can be explained using real-life example. One of business card size standards is 8,9cm X 5,1cm (3.5" x 2"), which makes landscape-aligned card to have 8,9 / 5,1 = 1,745 aspect ratio, and portrait-aligned cards - 5,1 / 8,9 = 0,573.
-Setting `minAspectRatio` and `maxAspectRatio` to 1,6 and 1,9 respectively will allow to detect horizontally-aligned business cards. Using range 0,4 .. 0,7 is for vertically aligned cards, and 0,4 .. 1,9 will allow both and all in-between.
-
-That is it! You can start your app and you should see the camera preview which detects multiple objects on-the-fly.
+This can all be explained using a real-life example. One of the business card size standards is 8,9cm X 5,1cm (3.5" x 2"), which gives landscape-aligned cards an aspect ratio of 8,9 / 5,1 = 1,745, and portrait-aligned cards an aspect ratio of 5,1 / 8,9 = 0,573.
+Setting `minAspectRatio` and `maxAspectRatio` to 1,6 and 1,9 respectively will allow you to detect landscape-aligned business cards. Using range 0,4 .. 0,7 is for portrait-aligned cards, and 0,4 .. 1,9 will allow both and everything in between.
