@@ -1,6 +1,6 @@
 ## Scanbot SDK Dependencies
 
-The Scanbot SDK for Android is distributed through our private Maven repository which you have specify in your **top-level** `build.gradle` file:
+The Scanbot SDK for Android is distributed through our private Maven repository which you have to specify in your **top-level** `build.gradle` file:
 
 ```groovy
 allprojects {
@@ -51,7 +51,7 @@ android {
 
 
 ## ABI Settings
-The Scanbot SDK uses native libraries under the hood and supports following [ABIs](https://developer.android.com/ndk/guides/arch.html): `armeabi-v7a`, `arm64-v8a`, `x86` and `x86_64`.
+The Scanbot SDK uses native libraries under the hood and supports the following [ABIs](https://developer.android.com/ndk/guides/arch.html): `armeabi-v7a`, `arm64-v8a`, `x86` and `x86_64`.
 
 Please check and add/adjust the `abiFilters` configuration in your **module-level** `build.gradle` file accordingly:
 
@@ -99,7 +99,7 @@ Since your application will work with high-resolution images it is strongly reco
 </application>
 ```
 
-👉 We also recommend to check out this article [Managing Bitmap Memory](https://developer.android.com/topic/performance/graphics/manage-memory) of the Android docs.
+👉 We also recommend checking out this article [Managing Bitmap Memory](https://developer.android.com/topic/performance/graphics/manage-memory) of the Android docs.
 
 
 ## Initialize SDK
@@ -152,7 +152,7 @@ ScanbotSDKInitializer()
 You can request a free 30-day SDK trial license key [on our website](https://scanbot.io/en/sdk/demo/trial).
 
 The Scanbot SDK license key is bound to the `applicationId`, which can be found in the app-level `build.gradle` file of your app.
-Please note that the `applicationId` is the actual and relevant ID of an app. The "package" in the `AndroidManifest.xml` as well the Java package are **NOT relevant** (also see the Android documentation https://developer.android.com/studio/build/application-id.html).
+Please note that the `applicationId` is the actual and relevant ID of an app. The "package" in the `AndroidManifest.xml` as well as the Java package are **NOT relevant** (also see the Android documentation https://developer.android.com/studio/build/application-id.html).
 
 Please make sure that you have inserted the exact key as it is stated in the license file - with all encoded line breaks `\n`.
 
@@ -161,7 +161,7 @@ Please make sure that you have inserted the exact key as it is stated in the lic
 
 ⚠️ If your Scanbot SDK license has expired, any call to the Scanbot SDK API will return empty results. To prevent this you should always check for license expiration during the runtime via `licenseInfo.isValid`. If this property returns `false`, you should disable any usage of the Scanbot SDK (functions, UI components, etc).
 
-To handle License errors properly the `IScanbotSDKLicenseErrorHandler` might be used. The callback will be triggered if any license error has occurred. Use the following snippet to initialize Scanbot with a callback.
+To handle License errors properly the `IScanbotSDKLicenseErrorHandler` can be used. The callback will be triggered if any license error has occurred. Use the following snippet to initialize Scanbot with a callback.
 
 ```kotlin
 import io.scanbot.sdk.ScanbotSDK
@@ -179,7 +179,7 @@ ScanbotSDKInitializer()
     .initialize(this)
 ```
 
-**We highly recommend to implement a suitable handling of this case in your app!**
+**We highly recommend implementing a suitable handling of this case in your app!**
 
 Example code for checking the license status:
 
