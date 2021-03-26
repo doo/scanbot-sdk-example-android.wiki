@@ -1,7 +1,7 @@
-The Scanbot SDK provides ability to scan and extract content from barcodes and QR codes.
+The Scanbot SDK provides the ability to scan and extract content from barcodes and QR codes.
 
 ## Integration
-See our Example Apps how to integrate the barcode scanner.
+See our Example Apps on how to integrate the barcode scanner.
 
 - Ready-To-Use UI: [ready-to-use-ui-demo](https://github.com/doo/scanbot-sdk-example-android/tree/master/ready-to-use-ui-demo)
 - Classical UI Components: [barcode-scanner](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/barcode-scanner)
@@ -11,7 +11,7 @@ See our Example Apps how to integrate the barcode scanner.
 
 
 ### Data parsers
-Following data parsers are currently supported:
+The following data parsers are currently supported:
 
 - AAMVA: Parse the AAMVA data format from PDF-417 barcodes on US driver’s licenses. See AAMVADocument.
 - Boarding pass data from PDF-417 barcodes. See BoardingPassDocument.
@@ -47,7 +47,7 @@ api "io.scanbot:sdk-barcode-assets:$latestSdkVersion"
 
 ### Initialize the SDK
 
-The Scanbot Scanner SDK must be initialized before usage. Add the following code snippets to your `Application` class:
+The Scanbot Scanner SDK must be initialized before use. Add the following code snippets to your `Application` class:
 
 ```kotlin
 import io.scanbot.sdk.ScanbotSDKInitializer
@@ -58,8 +58,7 @@ class ExampleApplication : Application() {
         super.onCreate()
 
         // Initialize the Scanbot Scanner SDK:
-        ScanbotSDKInitializer()
-             .initialize(this)
+        ScanbotSDKInitializer().initialize(this)
     }
 }
 ```
@@ -74,15 +73,15 @@ for the most common tasks in Scanbot Scanner SDK:
 
 - Barcode and QR-Code Scanner - `BarcodeScannerActivity`
 
-The design and behavior of these ready-to-use Activities are based on our long years of experience as well as the
+The design and behavior of these ready-to-use Activities are based on our many years of experience as well as the
 feedback from our SDK customers.
 
 #### Customization of RTU UI
 
 - UI: All colors and text resources (localization).
-- Behavior: Enable or disable features like Flash Light, Barcode Filter, Image Snapping.
+- Behavior: Enable or disable features like Flashlight, Barcode Filter, Image Snapping.
 
-Please note: The main idea of the RTU UI is to provide a simple-to-integrate and simple-to-customize Activity components. Due to this idea there are some limitations with the possibilities of customization.
+Please note: The main idea of the RTU UI is to provide simple-to-integrate and simple-to-customize Activity components. Due to this idea there are some limitations with the possibilities of customization.
 If you need more customization options you have to implement custom Activities using our "Classical SDK UI Components".
 
 
@@ -97,7 +96,7 @@ barcodeCameraConfiguration.setFinderLineColor(Color.GREEN)
 barcodeCameraConfiguration.setBarcodeFormatsFilter(...)
 // set further config properties ...
 
-// Create an Intent for the BarcodeScannerActivity with the configuaration and start it:
+// Create an Intent for the BarcodeScannerActivity with the configuration and start it:
 val intent = BarcodeScannerActivity.newIntent(this@MainActivity, barcodeCameraConfiguration)
 startActivityForResult(intent, MY_BARCODE_UI_REQUEST_CODE)
 ```
@@ -127,7 +126,7 @@ Please see this full example implementation in our demo:
 
 Our **Classical SDK Components** allows you to build your custom UI Activities which are very flexible and fully customizable.
 It is a set of easy to integrate and customize Views, Handlers, Controllers, etc. which can be used in your Activities
-to implement the most common tasks in Scanbot Scanner SDK.
+to implement the most common tasks in the Scanbot Scanner SDK.
 
 
 #### Customization
@@ -137,14 +136,14 @@ to implement the most common tasks in Scanbot Scanner SDK.
 
 #### Integration of Classical SDK Components
 
-Use the classes `ScanbotCameraView`, `BarcodeDetectorFrameHandler`, `ScanbotBarcodeDetector`, and `BarcodeAutoSnappingController`
+Use the classes `ScanbotCameraView`, `BarcodeDetectorFrameHandler`, `ScanbotBarcodeDetector`, `BarcodeScannerConfig` and `BarcodeAutoSnappingController`
 to build a custom scanner UI for Barcode and QR-Code scanning.
 
 ####  Example of a Custom Activity
 
 As a final step, you have to connect the `ScanbotCameraView` with `BarcodeDetectorFrameHandler` and `BarcodeAutoSnappingController`.
 The `ScanbotBarcodeDetector` can be used to detect and parse barcodes from still images (`Bitmap`),
-e.g. JPG files from photo library or other sources.
+e.g. JPG files from the photo library or other sources.
 Add result handler for `BarcodeDetectorFrameHandler`:
 
 ```java
@@ -179,5 +178,4 @@ barcodeDetectorFrameHandler.addResultHandler(object : BarcodeDetectorFrameHandle
 ```
 Please see this full example implementation of a fully customizable Activity in our demo:
 
-👉 [MainActivity.kt](https://github.com/doo/scanbot-sdk-example-android/blob/master/classical-components-demo/camera-view/src/main/java/io/scanbot/example/MainActivity.java)
-
+👉 [MainActivity.kt](https://github.com/doo/scanbot-sdk-example-android/blob/master/classical-components-demo/barcode-scanner/src/main/java/io/scanbot/example/ui/MainActivity.kt)
