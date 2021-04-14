@@ -35,7 +35,7 @@ In case you want full control over the look and feel of the view finder - you ca
         android:background="@drawable/finder_view_container_bg" />
 ```
 
-where `@drawable/finder_view_container_bg` is an `xml`-drawable with bounds outline. The result might look like [this](images/visual-snap-guidance_finder_view_outline).
+where `@drawable/finder_view_container_bg` is an `xml`-drawable with bounds outline. The result might look like [this](images/visual-snap-guidance_finder_view_outline.jpg).
 
 ### Option 2: `FinderOverlayView` - ready-to-use solution
 
