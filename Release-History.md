@@ -7,8 +7,8 @@ The current version of the SDK is **1.82.0**
 ### Version 1.82.0 (21 Apr 2021)
 - 🎉 New:
   * Added a new option `setOpticalZoomRange(zoomRange: ZoomRange)` in `IScanbotCameraView`
-  * Added 2 new options `setCameraZoomFactor(zoomFactor: Float)` and `setCameraZoomRange(zoomRange: ZoomRange)` in `BarcodeScannerConfiguration` for `BarcodeScannerActivity` RTU screen
-  * Added `gs1DecodingEnabled` parameter in `BarcodeScannerAdditionalConfig` and `BarcodeScannerAdditionalConfiguration` to allow to disable the decoding of FNC1 characters in CODE128 barcodes
+  * Added two new options `setCameraZoomFactor(zoomFactor: Float)` and `setCameraZoomRange(zoomRange: ZoomRange)` in `BarcodeScannerConfiguration` for `BarcodeScannerActivity` RTU screen
+  * Added `gs1DecodingEnabled` parameter in `BarcodeScannerAdditionalConfig` and `BarcodeScannerAdditionalConfiguration` to disable the decoding of FNC1 characters in CODE128 barcodes
 - 🚀 Improvements:
   * Initialization parameters for `AESEncryptedFileIOProcessor` (`key: SecretKey?`, `initializationVector: ByteArray`, `salt: ByteArray` and `iterationCount: Int`) became public.
 - ⚠️ Breaking changes:
