@@ -1,8 +1,22 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.81.0**
+The current version of the SDK is **1.82.0**
 
 ## Release History and Changelog
+
+### Version 1.82.0 (21 Apr 2021)
+- 🎉 New:
+  * Added a new option `setOpticalZoomRange(zoomRange: ZoomRange)` in `IScanbotCameraView`
+  * Added 2 new options `setCameraZoomFactor(zoomFactor: Float)` and `setCameraZoomRange(zoomRange: ZoomRange)` in `BarcodeScannerConfiguration` for `BarcodeScannerActivity` RTU screen
+  * Added `gs1DecodingEnabled` parameter in `BarcodeScannerAdditionalConfig` and `BarcodeScannerAdditionalConfiguration` to allow to disable the decoding of FNC1 characters in CODE128 barcodes
+- 🚀 Improvements:
+  * Initialization parameters for `AESEncryptedFileIOProcessor` (`key: SecretKey?`, `initializationVector: ByteArray`, `salt: ByteArray` and `iterationCount: Int`) became public.
+- ⚠️ Breaking changes:
+  * Method `setSignificantShakeDelay` in `LicensePlateScannerConfiguration` as well as `significantShakeDelay` field in `TextDataScannerStep` are now of `Long` type
+  * Renamed `ImageFilterType.ML_BASED_BINARIZATION` (filter for low-contrast documents with heavy shadows) to `ImageFilterType.SENSITIVE_BINARIZATION`
+- 🚙 Under the hood:
+  * `FilterPredictor` instance is no longer a singleton. Each time `ScanbotSDK.filterPredictor()` is called a new instance will be created - consider that in your code and stick to using it on a "single instance per screen basis".
+
 
 ### Version 1.81.0 (26 Mar 2021)
 - 🎉 New:
@@ -145,9 +159,9 @@ The current version of the SDK is **1.81.0**
 - ⚠️ Breaking changes:
   - Barcode Scanner:
     * The ML blobs are now available as a separated library `io.scanbot:sdk-barcode-assets:$latestSdkVersion`. Please make sure to add it to your dependencies to be able to use `ScanbotBarcodeDetector`.
-    * The obsolete method `ScanbotSDKInitializer#prepareBarcodeScannerBlobs(prepareBlobs: Boolean)` was removed from the SDK API.   
-  - DC Scanner:	
-    * DC scanner uses barcode scanner under the hood, so it is also needed to add a dependency on `io.scanbot:sdk-barcode-assets:$latestSdkVersion`	
+    * The obsolete method `ScanbotSDKInitializer#prepareBarcodeScannerBlobs(prepareBlobs: Boolean)` was removed from the SDK API.
+  - DC Scanner:
+    * DC scanner uses barcode scanner under the hood, so it is also needed to add a dependency on `io.scanbot:sdk-barcode-assets:$latestSdkVersion`
 
 
 ### Version 1.75.5 (19 Nov 2020)
