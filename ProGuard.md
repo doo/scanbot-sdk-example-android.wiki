@@ -1,9 +1,10 @@
 ## v1.74.0+
 **Since Scanbot SDK version 1.74.0 consumer ProGuard rules are integrated into the library and automatically applied to customers' modules.**
 
-If you are using an older Scanbot SDK version you have to add these ProGuard rules for all Scanbot SDK Packages
+If you are using an older Scanbot SDK version you have to add these ProGuard rules for all Scanbot SDK Packages:
 
-## v1.73.x
+## v1.73.x (or older)
+
 ```
 -ignorewarnings
 

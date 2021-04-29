@@ -1,6 +1,6 @@
 The [`ImageProcessor`](https://scanbotsdk.github.io/documentation/android/api/io/scanbot/sdk/process/ImageProcessor.html) class applies a chain of operations to the input image. The operations are applied according to the given order and applied step-by-step.
 
-To make use of the `ImageProcessor` features for Page objects, use a `PageProcessor` instance. An example of this approach may be found [here](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/adjustable-filters)
+To make use of the `ImageProcessor` features for `Page` objects, use a `PageProcessor` instance. An example of this approach may be found [here](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/adjustable-filters)
 
 ### Supported types of operations:
 * `CropOperation` - crop the image according to a given polygon
@@ -14,7 +14,7 @@ To make use of the `ImageProcessor` features for Page objects, use a `PageProces
 To crop the document image from the original image based on detected polygon, use one of the `detect(..)` methods of the `ContourDetector` and then apply the Crop operation of ImageProcessor:
 
 ```kotlin
-detectionResult = contourDetector.detect(originalBitmap)
+contourDetector.detect(originalBitmap)
 val documentBitmap = imageProcessor.process(originalBitmap, listOf(CropOperation(contourDetector.polygonF)))
 ```
 
@@ -70,20 +70,27 @@ The parameters are:
 The result `documentBitmap` is the result document image.
 
 ### Constants for supported image filters
-* `ImageFilterType.IMAGE_FILTER_NONE` - Do not apply an image filter, keep original colors.
-* `ImageFilterType.IMAGE_FILTER_COLOR_ENHANCED` - Optimizes colors, contrast and brightness.
-* `ImageFilterType.IMAGE_FILTER_GRAY` - Grayscale filter.
-* `ImageFilterType.IMAGE_FILTER_BINARIZED` - Standard binarization filter with contrast optimization. Creates an 8-bit grayscale image with mostly black or white pixels.
-* `ImageFilterType.IMAGE_FILTER_COLOR_DOCUMENT` - MagicColor filter. Fixes white-balance and cleans up the background.
-* `ImageFilterType.IMAGE_FILTER_PURE_BINARIZED` - A filter for binarizing an image. Creates an image with pixel values set to either pure black or pure white.
-* `ImageFilterType.IMAGE_FILTER_BLACK_AND_WHITE` - Black and white filter with background cleaning. Creates an 8-bit grayscale image with mostly black or white pixels.
-* `ImageFilterType.IMAGE_FILTER_BACKGROUND_CLEAN` - Cleans up the background and tries to preserve photos within the image.
-* `ImageFilterType.IMAGE_FILTER_OTSU_BINARIZATION` - A filter for black and white conversion using OTSU binarization.
-* `ImageFilterType.IMAGE_FILTER_DEEP_BINARIZATION` - A filter for black and white conversion primary used for low-contrast documents.
-* `ImageFilterType.IMAGE_FILTER_EDGE_HIGHLIGHT` - A filter that enhances edges in low-contrast documents.
-* `ImageFilterType.IMAGE_FILTER_LOW_LIGHT_BINARIZATION` - Binarization filter primarily intended to use on low-contrast documents with hard shadows.
-* `ImageFilterType.IMAGE_FILTER_LOW_LIGHT_BINARIZATION_2` - Binarization filter primarily intended to use on low-contrast documents with hard shadows.
+* `ImageFilterType.NONE` - Do not apply an image filter, keep original colors.
+* `ImageFilterType.COLOR_ENHANCED` - Optimizes colors, contrast and brightness.
+* `ImageFilterType.GRAYSCALE` - Grayscale filter.
+* `ImageFilterType.BINARIZED` - Standard binarization filter with contrast optimization. Creates an 8-bit grayscale image with mostly black or white pixels.
+* `ImageFilterType.COLOR_DOCUMENT` - MagicColor filter. Fixes white-balance and cleans up the background.
+* `ImageFilterType.PURE_BINARIZED` - A filter for binarizing an image. Creates an image with pixel values set to either pure black or pure white.
+* `ImageFilterType.BLACK_AND_WHITE` - Black and white filter with background cleaning. Creates an 8-bit grayscale image with mostly black or white pixels.
+* `ImageFilterType.BACKGROUND_CLEAN` - Cleans up the background and tries to preserve photos within the image.
+* `ImageFilterType.OTSU_BINARIZATION` - A filter for black and white conversion using OTSU binarization.
+* `ImageFilterType.DEEP_BINARIZATION` - A filter for black and white conversion primary used for low-contrast documents.
+* `ImageFilterType.EDGE_HIGHLIGHT` - A filter that enhances edges in low-contrast documents.
+* `ImageFilterType.LOW_LIGHT_BINARIZATION` - Binarization filter primarily intended to use on low-contrast documents with hard shadows.
+* `ImageFilterType.LOW_LIGHT_BINARIZATION_2` - Binarization filter primarily intended to use on low-contrast documents with hard shadows.
+* `ImageFilterType.SENSITIVE_BINARIZATION` - Binarization filter for poor quality printed papers. See important info about this type below!
 
+### Using `SENSITIVE_BINARIZATION` filter
+
+If you plan to use this filter or add it to the supported list in your app you need to make two additional steps:
+
+- add `implementation "io.scanbot:sdk-ml-imageprocessor-assets:$scanbotSdkVersion"` dependency to your `build.gradle` file
+- make additional call during SDK initialization: `.imageProcessorType(ImageProcessor.Type.ML_BASED)` (see [Initialize SDK](getting-started.md#initialize-sdk) chapter)
 
 ## Adjustable tunes
 
@@ -121,7 +128,6 @@ The result `documentBitmap` is the result document image.
 * `ImageFilterTuneType.CONTRAST_ZERO_BASED`
 * `ImageFilterTuneType.COMBINED_WHITE_BLACK_POINT`
 * `ImageFilterTuneType.COMBINED_SATURATION_ZERO_BASED`
-
 
 ## Chains of operations
 

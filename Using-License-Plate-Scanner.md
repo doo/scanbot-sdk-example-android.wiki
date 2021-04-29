@@ -9,7 +9,7 @@ Try our [License Plate Scanner Example](https://github.com/doo/scanbot-sdk-examp
 
 `LicensePlateScanner` is available with the SDK Package 4. You have to add the following dependencies for it:
 
-```
+```groovy
 api "io.scanbot:sdk-package-4:$latestSdkVersion"
 api "io.scanbot:sdk-licenseplate-assets:$latestSdkVersion"
 ```
@@ -20,27 +20,27 @@ It can only be used in conjunction with `ScanbotCameraView` for live detection w
 
 Add OCR training data file (.traineddata) for the English language to the `assets`. See [Optical Character Recognition](https://github.com/doo/scanbot-sdk-example-android/wiki/Optical-Character-Recognition).
 
-Add a call to `.prepareOCRLanguagesBlobs(true)` method for ScanbotSDKInitializer.
+Add a call to `.prepareOCRLanguagesBlobs(true)` method for ScanbotSDKInitializer in your `Application` class.
 
 ```kotlin
-    override fun onCreate() {
-        super.onCreate()
+override fun onCreate() {
+    super.onCreate()
 
-        ScanbotSDKInitializer()
-                .license(this, licenseKey)
-                // TODO: other configuration calls
-                .prepareOCRLanguagesBlobs(true)
-                .initialize(this)
-    }
+    ScanbotSDKInitializer()
+            .license(this, licenseKey)
+            // TODO: other configuration calls
+            .prepareOCRLanguagesBlobs(true)
+            .initialize(this)
+}
 ```
 
 ### Step 3 - Add `ScanbotCameraView` to layout
 
 ```xml
 <io.scanbot.sdk.camera.ScanbotCameraView
-        android:id="@+id/camera_view"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+    android:id="@+id/camera_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />
 ```
 
 ### Step 4 - get `LicensePlateScanner` instance from `ScanbotSDK`, and attach it to `ScanbotCameraView`
@@ -62,13 +62,13 @@ licensePlateScannerFrameHandler.addResultHandler(LicensePlateScannerFrameHandler
             if (result.value.validationSuccessful) {
                 result.value.rawString
             } else {
-                "License plate not found" data
+                "License plate not found"
             }
         }
         is FrameHandlerResult.Failure -> "Check your setup or license"
     }
 
-	 // NOTE: 'handle' method runs in background thread - don't forget to switch to main before touching any Views
+    // NOTE: 'handle' method runs in background thread - don't forget to switch to main before touching any Views
     runOnUiThread { resultTextView.text = resultText }
 
     false

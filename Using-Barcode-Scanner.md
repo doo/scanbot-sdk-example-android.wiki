@@ -6,9 +6,7 @@ See our Example Apps on how to integrate the barcode scanner.
 - Ready-To-Use UI: [ready-to-use-ui-demo](https://github.com/doo/scanbot-sdk-example-android/tree/master/ready-to-use-ui-demo)
 - Classical UI Components: [barcode-scanner](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/barcode-scanner)
 
-
 💡 You might also be interested in an overview in our blog post [Types of barcodes](https://scanbot.io/blog/types-of-barcodes-and-their-usage/).
-
 
 ### Data parsers
 The following data parsers are currently supported:
@@ -22,7 +20,7 @@ The following data parsers are currently supported:
 - vCard data from a QR-Code (e.g. on business cards). See VCardDocument.
 - Swiss QR data from a QR-Code. See SwissQRDocument.
 
-#### Tuning the Android Manifest
+### Tuning the Android Manifest
 
 #### Camera Permission
 
@@ -35,13 +33,13 @@ Declare that your app needs camera permission by listing the permission `android
 
 Since Android 6.0 (API level 23) you also have to implement a suitable permission requesting and handling **at runtime**.
 For more details please see the Android docs ["Request App Permissions"](https://developer.android.com/training/permissions/requesting)
-as well as our basic [example implementation](https://github.com/doo/scanbot-sdk-example-android/blob/master/classical-components-demo/camera-view/src/main/java/io/scanbot/example/MainActivity.java).
+as well as our basic [example implementation](https://github.com/doo/scanbot-sdk-example-android/blob/master/classical-components-demo/camera-view/src/main/java/io/scanbot/example/MainActivity.kt).
 
 ### Add Barcode Scanner Feature as a Dependency
 
 `ScanbotBarcodeDetector` is available with the SDK Package 1. You have to add the following dependencies for it:
 
-```
+```groovy
 api "io.scanbot:sdk-package-1:$latestSdkVersion"
 api "io.scanbot:sdk-barcode-assets:$latestSdkVersion"
 ```
@@ -108,12 +106,16 @@ startActivityForResult(intent, MY_BARCODE_UI_REQUEST_CODE)
 override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
     ...
     if (requestCode == MY_BARCODE_UI_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-        val barcodeScanningResult = data?.getParcelableExtra<BarcodeScanningResult>(BaseBarcodeScannerActivity.SCANNED_BARCODE_EXTRA)
+        val barcodeScanningResult = data?.getParcelableExtra<BarcodeScanningResult>(BarcodeScannerActivity.SCANNED_BARCODE_EXTRA)
         // handle the result:
         barcodeScanningResult.barcodeItems ...
     }
 }
 ```
+
+#### Additional RTU barcode scanning parameters
+
+Please see chapter [Additional configuration](#additional-configuration) below to see some additional parameters description.
 
 #### Full Example of the RTU UI Activity usage
 
@@ -121,51 +123,33 @@ Please see this full example implementation in our demo:
 
 👉 [MainActivity.kt](https://github.com/doo/scanbot-sdk-example-android/blob/master/ready-to-use-ui-demo/rtu_ui_components/src/main/java/io/scanbot/example/MainActivity.kt)
 
-
 <a name="classicalComponents"></a>
 ### Classical SDK Components
-
 Our **Classical SDK Components** allows you to build your custom UI Activities which are very flexible and fully customizable.
 It is a set of easy to integrate and customize Views, Handlers, Controllers, etc. which can be used in your Activities
 to implement the most common tasks in the Scanbot Scanner SDK.
-
 
 #### Customization
 - UI: Fully customizable
 - Behavior: Fully customizable
 
-
 #### Integration of Classical SDK Components
-
 Use the classes `ScanbotCameraView`, `BarcodeDetectorFrameHandler`, `ScanbotBarcodeDetector`, `BarcodeScannerConfig` and `BarcodeAutoSnappingController` to build a custom scanner UI for Barcode and QR-Code scanning.
 
 ####  Example of a Custom Activity
-
 As a final step, you have to connect the `ScanbotCameraView` with `BarcodeDetectorFrameHandler` and `BarcodeAutoSnappingController`.
 The `ScanbotBarcodeDetector` can be used to detect and parse barcodes from still images (`Bitmap`),
 e.g. JPG files from the photo library or other sources.
 Add result handler for `BarcodeDetectorFrameHandler`:
 
-```java
-barcodeDetectorFrameHandler.addResultHandler(new BarcodeDetectorFrameHandler.ResultHandler() {
-           @Override
-           public boolean handle(FrameHandlerResult<? extends BarcodeScanningResult, ? extends SdkLicenseError> result) {
-               if (result instanceof FrameHandlerResult.Success) {
-                    BarcodeScanningResult detectedBarcodes = (BarcodeScanningResult) ((FrameHandlerResult.Success) result).getValue();
-                    handleSuccess((detectedBarcodes);
-               }
-              return false;
-           }
-       });
-```
-
 ```kotlin
 barcodeDetectorFrameHandler.addResultHandler(object : BarcodeDetectorFrameHandler.ResultHandler {
-    override fun handle(result: FrameHandlerResult<BarcodeScanningResult, SdkLicenseError>): Boolean {
+
+    override fun handle(result: FrameHandlerResult<BarcodeScanningResult?, SdkLicenseError>): Boolean {
         when (result) {
             is FrameHandlerResult.Success -> {
                 val detectedBarcodes = result.value
-                // to do something with result here
+                // do something with result here
             }
             is FrameHandlerResult.Failure -> {
                 // handle license error here
@@ -179,3 +163,45 @@ barcodeDetectorFrameHandler.addResultHandler(object : BarcodeDetectorFrameHandle
 Please see this full example implementation of a fully customizable Activity in our demo:
 
 👉 [MainActivity.kt](https://github.com/doo/scanbot-sdk-example-android/blob/master/classical-components-demo/barcode-scanner/src/main/java/io/scanbot/example/ui/MainActivity.kt)
+
+### Additional configuration
+
+Some peculiar use-cases require special handling. For example, we can configure `ScanbotBarcodeDetector` to scan only barcodes of expected lengths. This might reduce false scans. Such parameters work only for enumerated types of barcodes and, usually, you don't need to modify their default values.
+
+You can specify these parameters via `BarcodeScannerAdditionalConfig` entity as a part of `BarcodeScannerConfig`:
+
+```kotlin
+val barcodeDetector = ScanbotSDK(this).barcodeDetector()
+val additionalConfig = BarcodeScannerAdditionalConfig(
+    minimumTextLength = 0,
+    maximumTextLength = 0,
+    minimum1DQuietZoneSize = 10,
+    gs1DecodingEnabled = true,
+)
+val config = BarcodeScannerConfig(
+	additionalConfig = additionalConfig,
+	// modify other parameters
+	)
+barcodeDetector.setConfig(config)
+```
+
+Alternatively, you can utilize methods `modifyConfig` and `modifyAdditionalConfig` to only edit some of parameters:
+
+```kotlin
+barcodeDetector.modifyConfig {
+    modifyAdditionalConfig {
+        setMinimumTextLength(0)
+        setMaximumTextLength(0)
+        setMinimum1DQuietZoneSize(10)
+        setGs1DecodingEnabled(true)
+    }
+	// modify other parameters
+}
+```
+
+Parameters, currently available in `BarcodeScannerAdditionalConfig` are:
+
+- `minimumTextLength`: minimum required text length of the detected barcode. The default value is 0 (the setting is turned off). Currently works for ITF barcodes only!
+- `maximumTextLength`: maximum text length of the detected barcode. Setting to zero removes the limit. The default value is 0 (the setting is turned off). Currently works for ITF barcodes only!
+- `minimum1DQuietZoneSize`: minimum required quiet zone on the barcode. Measured in modules (the size of a minimal bar on the barcode). The default value is 10. Currently works for ITF barcodes only!
+- `gs1DecodingEnabled`: when set to `true`, the scanner assumes that the barcode can be a GS1 barcode. Turn it off, if you don't want to see decoded FNC1 characters ("]C1" and ASCII char 29). The default is `true`. Currently works for CODE128 barcodes only!

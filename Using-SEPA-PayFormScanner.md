@@ -14,10 +14,11 @@ Try our [PayForm Scanner Example App](https://github.com/doo/scanbot-sdk-example
 
 `PayFormScanner` is available with the SDK Package 3. You have to add the following dependency for it:
 
-    api "io.scanbot:sdk-package-3:$latestVersion"
+```groovy
+api "io.scanbot:sdk-package-3:$latestVersion"
+```
 
 It can be used in conjunction with `ScanbotCameraView` or separately. Let's have a look at an example with `ScanbotCameraView`.
-
 
 ### Step 2 - Prepare the OCR language blobs and PayForm specific blob files
 The PayForm Scanner is based on the OCR feature of Scanbot SDK. Please check the [[Optical Character Recognition]] docs for more details.
@@ -25,55 +26,44 @@ The PayForm Scanner is based on the OCR feature of Scanbot SDK. Please check the
 In order to use the PayForm Scanner you need to prepare the German and English OCR language files as well as some internal PayForm Recognizer specific blob files. Place the `deu.traineddata` and `eng.traineddata` files in the assets sub-folder `assets/ocr_blobs/` of your app.
 
 Then on initialization of the SDK call the `prepareOCRLanguagesBlobs(true)`and the `preparePayFormBlobs(true)` methods:
-```
-import io.scanbot.sdk.ScanbotSDKInitializer;
 
-new ScanbotSDKInitializer()
-      .prepareOCRLanguagesBlobs(true)
-      .preparePayFormBlobs(true)
-      ...
-      .initialize(this);
+```kotlin
+import io.scanbot.sdk.ScanbotSDKInitializer
+
+	...
+	
+	ScanbotSDKInitializer()
+	    .prepareOCRLanguagesBlobs(true)
+	    .preparePayFormBlobs(true)
+	    ...
+	    .initialize(this)
 ```
 
 ### Step 3 - Get `PayFormScanner` instance from `ScanbotSDK` and attach it to `ScanbotCameraView`
 
-    ScanbotSDK scanbotSDK = new ScanbotSDK(this);
-    final PayFormScanner payFormScanner = scanbotSDK.payFormScanner();
-    PayFormScannerFrameHandler payFormScannerFrameHandler = PayFormScannerFrameHandler.attach(cameraView, payFormScanner);
+```kotlin
+val scanbotSDK = ScanbotSDK(this)
+val payFormScanner: PayFormScanner = scanbotSDK.payFormScanner()
+val payFormScannerFrameHandler: PayFormScannerFrameHandler = PayFormScannerFrameHandler.attach(cameraView, payFormScanner)
+```
 
 ### Step 4 - Add result handler for `PayFormScannerFrameHandler`:
-    //java example
-    payFormScannerFrameHandler.addResultHandler(new PayFormScannerFrameHandler.ResultHandler() {
-        @Override
-        public boolean handle(FrameHandlerResult<? extends DetectionResult, ? extends SdkLicenseError> result) {
-            if (result instanceof FrameHandlerResult.Success) {
-                DetectionResult detectionResult = (DetectionResult) ((FrameHandlerResult.Success) result).getValue();
-                if (detectionResult != null
-                        && detectionResult.form != null
-                        && detectionResult.form.isValid()) {
-                    // to do something with result
-                }
-            } else {
-                // you have got a license error
-            }
-            return false;
-        }
-    });
 
-    //kotlin example
-    payFormScannerFrameHandler.addResultHandler { result ->
-        when (result) {
-            is FrameHandlerResult.Success -> {
-                val detectionResult = result.value
-                if (detectionResult?.form != null && detectionResult.form.isValid) {
-                    // to do something with result here
-                }
+```kotlin
+payFormScannerFrameHandler.addResultHandler { result ->
+    when (result) {
+        is FrameHandlerResult.Success -> {
+            val detectionResult = result.value
+            if (detectionResult.form != null && detectionResult.form!!.isValid) {
+                // to do something with result here
             }
-            is FrameHandlerResult.Failure -> {
-            } // handle license error here
         }
-
-        false
+        is FrameHandlerResult.Failure -> {
+        } // handle license error here
     }
 
-`handle` will be triggered every time `PayFormScanner` detects a pay form in the camera preview frame or if a license error has occurred. After the pay form detection you have to call `payFormScanner.recognizeForm(byte[] previewFrame, int width, int height, int orientation)`. As a result, you will get `List<RecognizedField> fields`, which is a list of recognized pay form fields (IBAN, BIC, etc).
+    false
+}
+```
+
+`handle` will be triggered every time `PayFormScanner` detects a pay form in the camera preview frame or if a license error has occurred. After the pay form detection you have to call `payFormScanner.recognizeForm(previewFrame: ByteArray, width: Int, height: Int, orientation: Int)`. As a result, you will get `List<RecognizedField> fields`, which is a list of recognized pay form fields (IBAN, BIC, etc).

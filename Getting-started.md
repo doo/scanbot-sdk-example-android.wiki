@@ -21,13 +21,13 @@ allprojects {
 
 Afterwards, you can add a dependency to your project:
 
-For [Package I](https://scanbot.io/en/sdk.html#packages) features:
+For [Package I](https://scanbot.io/en/sdk/scanner-sdk/document-scanner-sdk#packages) features:
 
 ```groovy
 implementation "io.scanbot:sdk-package-1:$scanbotSdkVersion"
 ```
 
-Or alternative for [Package II](https://scanbot.io/en/sdk.html#packages) features:
+Or alternative for [Package II](https://scanbot.io/en/sdk/scanner-sdk/document-scanner-sdk#packages) features:
 
 ```groovy
 implementation "io.scanbot:sdk-package-2:$scanbotSdkVersion"
@@ -110,11 +110,11 @@ The Scanbot SDK must be initialized before usage. Add the following code snippet
 import io.scanbot.sdk.ScanbotSDKInitializer
 
 override fun onCreate() {
-    new ScanbotSDKInitializer()
-      .license(this, LICENSE_KEY) // see below
-      .initialize(this);
+    super.onCreate()
 
-    super.onCreate();
+    ScanbotSDKInitializer()
+      .license(this, LICENSE_KEY) // see below
+      .initialize(this)
 }
 ```
 

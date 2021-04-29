@@ -11,21 +11,22 @@ Using the internal storage provides the following benefits:
 - https://developer.android.com/guide/topics/data/data-storage
 - https://developer.android.com/training/data-storage/files
 
-
 ## Change the default storage directory
 It is strongly recommended to use the internal storage. However, you can override the default storage directory of the Scanbot SDK on initialization.
 The `ScanbotSDKInitializer` class provides the method `sdkFilesDirectory(Application application, File sdkFilesDirectory)` which allows you to change the default storage directory.
 
 Example:
 
-```
-import io.scanbot.sdk.ScanbotSDKInitializer;
+```kotlin
+import io.scanbot.sdk.ScanbotSDKInitializer
 
-// Example for using a sub-folder in the external(!) storage:
-File customStorageDir = new File(getExternalFilesDir(null), "my-custom-storage-dir");
-customStorageDir.mkdirs();
+	...
 
-new ScanbotSDKInitializer()
+	// Example for using a sub-folder in the external(!) storage:
+    val customStorageDir = File(getExternalFilesDir(null), "my-custom-storage-dir")
+    customStorageDir.mkdirs()
+
+    ScanbotSDKInitializer()
         .sdkFilesDirectory(this, customStorageDir)
         ...
         .initialize(this)
@@ -44,16 +45,17 @@ The Scanbot SDK provides the ability to encrypt all stored images and PDF files 
 To accomplish this you have to follow these steps:
 1. Add the Scanbot SDK Crypto Persistence library to your app dependencies
 
-```
+```groovy
 implementation("io.scanbot:sdk-crypto-persistence:VERSION")
 ```
 
 2. Enable files encryption in `ScanbotSDKInitializer`
 
-```
+```kotlin
 ScanbotSDKInitializer()
-        .useFileEncryption(true)
-        .initialize(this)
+	// ...
+    .useFileEncryption(true)
+    .initialize(this)
 ```
 
 Default Encryptor implementation uses AndroidX Crypto solution under the hood.
@@ -64,8 +66,20 @@ The files encryptor uses the `AES256_GCM_HKDF_4KB` file encryption scheme. More 
 Also, Scanbot SDK provides a custom AES based encryption solution `io.scanbot.sdk.persistence.fileio.AESEncryptedFileIOProcessor`.
 To enable it you have to set it in the SDK initializer in the `useFileEncryption()` method:
 
-```
+```kotlin
 .useFileEncryption(true, AESEncryptedImageFileIOProcessor("any_user_password", AESEncryptedFileIOProcessor.AESEncrypterMode.AES256))
+```
+
+`AESEncryptedImageFileIOProcessor` exposes as public initial salt, iterations count and IV (initialization vector) values and the generated key:
+
+```kotlin
+val scanbotSDK = ScanbotSDK(context)
+val aesEncryptedFileIOProcessor = scanbotSDK.fileIOProcessor() as AESEncryptedFileIOProcessor
+
+val generatedKey = aesEncryptedFileIOProcessor.key
+val initialSalt = aesEncryptedFileIOProcessor.salt
+val initialIterationCounts = aesEncryptedFileIOProcessor.iterationCount
+val initialIV = aesEncryptedFileIOProcessor.initializationVector
 ```
 
 ⚠️ **Warning:** `AESEncryptedFileIOProcessor` does not save the password in secure storage between app sessions, so you have to implement this yourself and reuse it for SDK initialization.
@@ -75,7 +89,10 @@ To do this you have to implement the `io.scanbot.sdk.persistence.fileio.FileIOPr
 
 An instance of `FileIOProcessor` will be available during the app session and the user can use it to read and copy decrypted images, PDF files and `Bitmap`s.
 For example:
-```
+
+```kotlin
 val scanbotSDK = ScanbotSDK(context)
 val decryptedImageBitmap: Bitmap = scanbotSDK.fileIOProcessor().readImage(source: File, options: BitmapFactory.Options? = null)
 ```
+
+

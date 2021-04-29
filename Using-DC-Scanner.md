@@ -17,8 +17,10 @@ Try our [DC Scanner Example Apps](https://github.com/doo/scanbot-sdk-example-and
 ### Step 1 - Add DC Feature as a Dependency
 `DCScanner` is available with the SDK Package 4. You have to add the following dependencies for it:
 
-    implementation "io.scanbot:sdk-package-4:$latestVersion"
-    implementation "io.scanbot:sdk-barcode-assets:$latestVersion"
+```groovy
+implementation "io.scanbot:sdk-package-4:$latestVersion"
+implementation "io.scanbot:sdk-barcode-assets:$latestVersion"
+```
 
 It can be used in conjunction with `ScanbotCameraView` or separately. Let's have a look at an example with `ScanbotCameraView`.
 
@@ -31,48 +33,41 @@ Place the `eng.traineddata` file in the assets sub-folder `assets/ocr_blobs/` of
 
 Then on initialization of the SDK call the `prepareOCRLanguagesBlobs(true)` method. The usage of the DC Scanner also requires a call to `prepareDcBlobs(true)`:
 
-```
-import io.scanbot.sdk.ScanbotSDKInitializer;
+```kotlin
+import io.scanbot.sdk.ScanbotSDKInitializer
 
-new ScanbotSDKInitializer()
-      .prepareOCRLanguagesBlobs(true)
-      .prepareDcBlobs(true)
-      ...
-      .initialize(this);
+	...
+
+    ScanbotSDKInitializer()
+        .prepareOCRLanguagesBlobs(true)
+        .prepareDcBlobs(true)
+        // ...
+        .initialize(this)
 ```
 
 ### Step 3 - Get `DCScanner` instance from `ScanbotSDK` and attach it to `ScanbotCameraView`
 
-    ScanbotSDK scanbotSDK = new ScanbotSDK(this);
-    final DCScanner dcScanner = scanbotSDK.dcScanner();
-    DCScannerFrameHandler dcScannerFrameHandler = DCScannerFrameHandler.attach(cameraView, dcScanner);
+```kotlin
+val scanbotSDK = ScanbotSDK(this)
+val dcScanner: DCScanner = scanbotSDK.dcScanner()
+val dcScannerFrameHandler: DCScannerFrameHandler = DCScannerFrameHandler.attach(cameraView, dcScanner)
+```
 
 ### Step 4 - Add result handler for `DCScannerFrameHandler`
 
-    //java example
-    dcScannerFrameHandler.addResultHandler(new DCScannerFrameHandler.ResultHandler() {
-        @Override
-        public boolean handle(FrameHandlerResult<? extends DisabilityCertificateRecognizerResultInfo, ? extends SdkLicenseError> result) {
-            if (result instanceof FrameHandlerResult.Success) {
-                DisabilityCertificateRecognizerResultInfo resultInfo = (DisabilityCertificateRecognizerResultInfo) ((FrameHandlerResult.Success) result).getValue();
-                //to do something with result here
-            }
-            return false;
+```kotlin
+dcScannerFrameHandler.addResultHandler { result ->
+    when (result) {
+        is FrameHandlerResult.Success -> {
+            // to do something with result here result.value
         }
-    });
-
-    //kotlin example
-    dcScannerFrameHandler.addResultHandler { result ->
-        when (result) {
-            is FrameHandlerResult.Success -> {
-                // to do something with result here result.value
-            }
-            is FrameHandlerResult.Failure -> {
-                // handle license problem here result.error
-            }
+        is FrameHandlerResult.Failure -> {
+            // handle license problem here result.error
         }
-        false
     }
+    false
+}
+```
 
 `handle` will be triggered every time `DCScanner` detects document content in the camera preview frame or if a license error occurred. If `result.value` is not `null` and `result.value.recognitionSuccessful` flag is `true` then DC content was successfully recognised.
 

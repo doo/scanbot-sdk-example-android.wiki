@@ -18,12 +18,12 @@ Depending on the type of document, the following fields can be extracted:
 * check digits count
 * travel document type
 
-
 Try our [MRZ Scanner Example Apps](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/mrz-scanner) or check the following step by step integration instructions.
 
 ### Step 1 - Add MRZ Feature as a Dependency
 `MRZScanner` is available with the SDK Package 2. You have to add the following dependency for it:
-```
+
+```groovy
 api "io.scanbot:sdk-package-2:$latestVersion"
 ```
 
@@ -32,58 +32,48 @@ MRZ Scanner can be used in conjunction with `ScanbotCameraView` or separately. L
 
 ### Step 2 - Prepare the MRZ specific OCR blob files on initialization of the SDK
 
-```
-import io.scanbot.sdk.ScanbotSDKInitializer;
+```kotlin
+import io.scanbot.sdk.ScanbotSDKInitializer
 
-new ScanbotSDKInitializer()
-      .prepareMRZBlobs(true)
-      ...
-      .initialize(this);
+	...
+
+    ScanbotSDKInitializer()
+        .prepareMRZBlobs(true)
+        ...
+        .initialize(this)
 ```
 
 ### Step 3 - Get `MRZScanner` instance from `ScanbotSDK` and attach it to `ScanbotCameraView`
 
-    ScanbotSDK scanbotSDK = new ScanbotSDK(this);
-    final MRZScanner mrzScanner = scanbotSDK.mrzScanner();
-    MRZScannerFrameHandler mrzScannerFrameHandler = MRZScannerFrameHandler.attach(cameraView, mrzScanner);
+```kotlin
+val scanbotSDK = ScanbotSDK(this)
+val mrzScanner: MRZScanner = scanbotSDK.mrzScanner()
+val mrzScannerFrameHandler: MRZScannerFrameHandler = MRZScannerFrameHandler.attach(cameraView, mrzScanner)
+```
 
 ### Step 4 - Add result handler for `MRZScannerFrameHandler`
 
-    //java example
-    mrzScannerFrameHandler.addResultHandler(new MRZScannerFrameHandler.ResultHandler() {
-        @Override
-        public boolean handle(FrameHandlerResult<? extends MRZRecognitionResult, ? extends SdkLicenseError> result) {
-            if (result instanceof FrameHandlerResult.Success) {
-                MRZRecognitionResult mrzRecognitionResult = (MRZRecognitionResult) ((FrameHandlerResult.Success) result).getValue();
-                if (mrzRecognitionResult != null && mrzRecognitionResult.recognitionSuccessful) {
-                    //to do something with result here
-                }
-            }
-            return false;
-        }
-    });
-
-    //kotlin example
-    mrzScannerFrameHandler.addResultHandler { result ->
-        when (result) {
-            is FrameHandlerResult.Success -> result.value?.let {
-                if (it.recognitionSuccessful) {
-                    //to do something with result here
-                }
-            }
-            is FrameHandlerResult.Failure -> {
-                //handle license error here
+```kotlin
+mrzScannerFrameHandler.addResultHandler { result ->
+    when (result) {
+        is FrameHandlerResult.Success -> {
+            if (result.value.recognitionSuccessful) {
+                //to do something with result here
             }
         }
-        false
+        is FrameHandlerResult.Failure -> {
+            //handle license error here
+        }
     }
+    false
+}
+```
 
 `handle(FrameHandlerResult<? extends MRZRecognitionResult, ? extends SdkLicenseError> result)` will be triggered every time `MRZScanner` detects an MRZ area in the camera preview frame or if a license error has occurred.
 
 When an MRZ area is detected you will get an `MRZRecognitionResult` object as a result which contains all extracted data fields like `result.documentCode`, `result.firstName`, etc.
 
 You can now run your app and should see a simple camera preview that can scan MRZ data from your document.
-
 
 ### Adding a Finder Overlay
 

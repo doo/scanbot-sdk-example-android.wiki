@@ -30,7 +30,9 @@ If you need more customization options you have to implement custom Activities u
 
 The RTU UI components are distributed as a separate package. Add it as a dependency to your project:
 
-    implementation "io.scanbot:sdk-package-ui:$scanbotSdkVersion"
+```groovy
+implementation "io.scanbot:sdk-package-ui:$scanbotSdkVersion"
+```
 
 Get the latest `$scanbotSdkVersion` from the [[Release History]].
 

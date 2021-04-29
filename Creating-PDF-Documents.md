@@ -1,26 +1,29 @@
 Since version **1.39.0** the Scanbot SDK for Android provides a simple and convenient API ([`PDFRenderer`](https://scanbotsdk.github.io/documentation/android/api/io/scanbot/sdk/process/PDFRenderer.html)) to create PDF document files. The `PDFRenderer` supports multi-page PDFs where each given image will be stored as a PDF page. Furthermore, you can specify the physical output page size (e.g. A4, US Letter, Auto).
 
 Get an instance of `PDFRenderer` from `ScanbotSDK`:
-```
-import io.scanbot.sdk.ScanbotSDK;
-import io.scanbot.sdk.process.PDFRenderer;
-import io.scanbot.sdk.process.PDFPageSize;
 
-PDFRenderer pdfRenderer = new ScanbotSDK(this).pdfRenderer();
+```kotlin
+import io.scanbot.sdk.ScanbotSDK
+import io.scanbot.sdk.process.PDFRenderer
+
+val pdfRenderer: PDFRenderer = ScanbotSDK(context).pdfRenderer()
 ```
 
 Then you can create a PDF file from `Page` objects stored by our **RTU UI** components (e.g. result from the `DocumentScannerActivity`):
+
+```kotlin
+val pages: List<Page> = ...
+val pdfFile: File? = pdfRenderer.renderDocumentFromPages(pages, PDFPageSize.FIXED_A4)
 ```
-List<io.scanbot.sdk.persistence.Page> pages = ...;
-File pdfFile = pdfRenderer.renderDocumentFromPages(pages, PDFPageSize.FIXED_A4);
-```
+
 Please note: The PDF Renderer uses the **document image** (cropped image) of a `Page` object. So make sure all `Page` objects contain document images.
 
 
 Alternatively, create a PDF file from arbitrary image files (JPG or PNG) provided as file URIs:
-```
-List<android.net.Uri> imageFileUris = ...;  // ["file:///some/path/file1.jpg", "file:///some/path/file2.jpg", ...]
-File pdfFile = pdfRenderer.renderDocumentFromImages(imageFileUris, false, PDFPageSize.FIXED_A4);
+
+```kotlin
+val imageFileUris: List<Uri> = // ["file:///some/path/file1.jpg", "file:///some/path/file2.jpg", ...]
+val pdfFile: File? = pdfRenderer.renderDocumentFromImages(imageFileUris, false, PDFPageSize.FIXED_A4)
 ```
 
 You can specify one of the following [`PDFPageSize`](https://scanbotsdk.github.io/documentation/android/api/io/scanbot/sdk/process/PDFPageSize.html) as output size:

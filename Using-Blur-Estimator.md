@@ -1,4 +1,4 @@
-The Blur Estimator component allows you to detect the blurriness of still or live images. The result of estimation is a Float number within [0..1] range, where 0.0 is the most crisp image possible and 1.0 is the most blurred image possible.
+The Blur Estimator component allows you to detect the blurriness of still or live images. The result of estimation is a Float number within [0..1] range, where 0.0 is the most crisp image and 1.0 is the most blurred image.
 
 You can check the [GitHub example](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/blur-estimator) or just follow the steps below.
 
@@ -7,53 +7,23 @@ You can check the [GitHub example](https://github.com/doo/scanbot-sdk-example-an
 To start using Blur Estimator, first add the dependency for Scanbot SDK:
 
 ```groovy
-implementation("io.scanbot:sdk-package-4:$project.ext.scanbotSdkVersion")
+implementation("io.scanbot:sdk-package-1:$scanbotSdkVersion")
 ```
 
-Then, setup SDK initialization as described in the [Getting started](Getting-started#initialize-sdk) section.
-
-In addition to that, you need to set the `ScanbotSDKInitializer` flag for pre-fetching blobs for blur detector:
-
-```
-.prepareBlurEstimatorBlobs(true)
-```
-
-### Layout setup
-
-For Blur Estimator component adding the plain `ScanbotCameraView` to layout is enough:
-
-```xml
-   <io.scanbot.sdk.camera.ScanbotCameraView
-         android:id="@+id/camera_view"
-         android:layout_width="match_parent"
-         android:layout_height="match_parent" />
-```
-
-### Estimator code setup
-
-First of all, `ScanbotCameraView` needs to be set up:
+Then, at SDK initialization phase you need to set the `ScanbotSDKInitializer` flag for pre-fetching blobs for blur detector:
 
 ```kotlin
-cameraView = findViewById<ScanbotCameraView>(R.id.camera_view)
-cameraView.setCameraOpenCallback(CameraOpenCallback {
-    cameraView.postDelayed({
-        cameraView.useFlash(false)
-        cameraView.continuousFocus()
-    }, 700)
-})
-
-    ...
-
-override fun onResume() {
-    super.onResume()
-    cameraView.onResume()
-}
-
-override fun onPause() {
-    super.onPause()
-    cameraView.onPause()
-}
+ScanbotSDKInitializer()
+	...
+	.prepareBlurEstimatorBlobs(true)
+	.initialize(this)
 ```
+
+SDK initialization is described in detail in the [Getting started](Getting-started#initialize-sdk) section.
+
+### Estimating live preview image example
+
+First of all, `ScanbotCameraView` needs to be set up. For this refer to [Using ScanbotCameraView](Using-ScanbotCameraView.md#getting-started) chapter.
 
 Next, set up estimator, create `FrameHandler` and attach it to `ScanbotCameraView`:
 
@@ -61,26 +31,26 @@ Next, set up estimator, create `FrameHandler` and attach it to `ScanbotCameraVie
 val blurEstimator = ScanbotSDK(this).blurEstimator()
 resultCaption = findViewById<TextView>(R.id.blur_estimated_result)
 
-	...
+...
 
 val blurFrameHandler = object : FrameHandler {
+
     @Synchronized
     override fun handleFrame(previewFrame: FrameHandler.Frame): Boolean {
-        if (isEnabled.get()) {
-            val blurValue = blurEstimator.estimate(
-                previewFrame.frame, previewFrame.width, previewFrame.height,
-                previewFrame.frameOrientation)
+        val blurValue = blurEstimator.estimate(
+            previewFrame.frame, previewFrame.width, previewFrame.height,
+            previewFrame.frameOrientation)
 
-            runOnUiThread {
-                resultCaption.text = String.format("Image blurriness: %.2f", blurValue)
-            }
+		  // NOTE: 'handleFrame' method runs in background thread - don't forget to switch to main before touching any Views
+        runOnUiThread {
+            resultCaptionTextView.text = String.format("Image blurriness: %.2f", blurValue)
         }
-
+        
         return false
     }
 }
-
-	...
+    
+...
 
 cameraView.addFrameHandler(blurFrameHandler)
 ```

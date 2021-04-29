@@ -8,39 +8,42 @@ It is important to understand that this image data represents the **original pic
 To get the cropped document image, you have to perform document contour detection on the original image and apply the cropping operation by using the `ContourDetector` class:
 
 
-```
-cameraView.addPictureCallback(new PictureCallback() {
-    @Override
-    public void onPictureTaken(byte[] image, int imageOrientation) {
-        // Decode image byte array to Bitmap:
-        Bitmap originalBitmap = BitmapFactory.decodeByteArray(image, 0, image.length);
+```kotlin
+cameraView.addPictureCallback(object : PictureCallback() {
+    override fun onPictureTaken(image: ByteArray, imageOrientation: Int) {
+        fun restartCamera() {
+            // Continue with the camera preview to scan the next image:
+            cameraView.post {
+                cameraView.continuousFocus()
+                cameraView.startPreview()
+            }
+        }
 
-        // Rotate the original image if required:
-        if (imageOrientation > 0) {
-            Matrix matrix = new Matrix();
-            matrix.setRotate(imageOrientation, originalBitmap.getWidth() / 2f, originalBitmap.getHeight() / 2f);
-            originalBitmap = Bitmap.createBitmap(originalBitmap, 0, 0, originalBitmap.getWidth(), originalBitmap.getHeight(), matrix, false);
+        // Decode image byte array to Bitmap, and rotate according to orientation:
+        val imageProcessor: ImageProcessor = ScanbotSDK(context).imageProcessor()
+        val bitmap = imageProcessor.processJpeg(image, RotateOperation(imageOrientation))
+
+        if (bitmap == null) {
+            // license or feature is not available
+            restartCamera()
+            return
         }
 
         // Run document contour detection on original image:
-        ContourDetector detector = new ScanbotSDK(context).contourDetector();
-        detector.detect(originalBitmap);
-        // And crop by detected polygon to get the final document image:
-        Bitmap documentImage = detector.processImageAndRelease(originalBitmap, detector.getPolygonF(), ContourDetector.IMAGE_FILTER_NONE);
+        val detector: ContourDetector = ScanbotSDK(context).contourDetector()
+        detector.detect(bitmap)
+        val detectedPolygon = detector.polygonF
+        if (detectedPolygon != null) {
+            // And crop using detected polygon to get the final document image:
+            val documentImage = imageProcessor.processBitmap(bitmap, CropOperation(detectedPolygon))
 
-        // Work with the final document image (store it as file, etc)
-        // ...
+            // Work with the final document image (store it as a a file, etc)
+            // ...
 
-        // Continue with the camera preview to scan the next image:
-        cameraView.post(new Runnable() {
-            @Override
-            public void run() {
-                cameraView.continuousFocus();
-                cameraView.startPreview();
-            }
-        });
+            restartCamera()
+        }
     }
-});
+})
 ```
 
 ## Handling the `imageOrientation` parameter
@@ -57,22 +60,18 @@ This callback automatically crops a part of the snapped image which is visible i
 To instantiate `FinderPictureCallback` the user has to pass an instance of `ImageProcessor` to the `FinderPictureCallback`'s constuctor.
 As a result, the user will get an image in a `Bitmap` format in the `abstract fun onPictureTaken(image: Bitmap?)` method of the `FinderPictureCallback`.
 
-```
-ScanbotSDK scanbotSDK = new ScanbotSDK(this);
-cameraView.addPictureCallback(new FinderPictureCallback(scanbotSDK.imageProcessor()) {
-    @Override
-    public void onPictureTaken(Bitmap image) {
+```kotlin
+val scanbotSDK = ScanbotSDK(this)
+cameraView.addPictureCallback(object : FinderPictureCallback(scanbotSDK.imageProcessor()) {
+    override fun onPictureTaken(image: Bitmap?) {
         // Work with the final image (store it as file, etc)
         // ...
 
         // Continue with the camera preview to scan the next image:
-        cameraView.post(new Runnable() {
-            @Override
-            public void run() {
-                cameraView.continuousFocus();
-                cameraView.startPreview();
-            }
-        });
+        cameraView.post {
+            cameraView.continuousFocus()
+            cameraView.startPreview()
+        }
     }
-});
+})
 ```

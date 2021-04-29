@@ -7,7 +7,7 @@ Try our [Data Scanner SDK App](https://github.com/doo/scanbot-sdk-example-androi
 
 `Data Scanner SDK` is available with the SDK Package 2. You have to add the following dependencies for it:
 
-```
+```groovy
 api "io.scanbot:sdk-package-2:$latestSdkVersion"
 api "io.scanbot:sdk-generictext-assets:$latestSdkVersion"
 ```
@@ -21,24 +21,24 @@ Add OCR training data file (.traineddata) for the desired language to the `asset
 Add a call of `.prepareOCRLanguagesBlobs(true)` method in ScanbotSDKInitializer.
 
 ```kotlin
-    override fun onCreate() {
-        super.onCreate()
+override fun onCreate() {
+    super.onCreate()
 
-        ScanbotSDKInitializer()
-                .license(this, licenseKey)
-                // TODO: other configuration calls
-                .prepareOCRLanguagesBlobs(true)
-                .initialize(this)
-    }
+    ScanbotSDKInitializer()
+            .license(this, licenseKey)
+            // TODO: other configuration calls
+            .prepareOCRLanguagesBlobs(true)
+            .initialize(this)
+}
 ```
 
 ### Step 3 - Add `ScanbotCameraView` to layout
 
 ```xml
 <io.scanbot.sdk.camera.ScanbotCameraView
-        android:id="@+id/camera_view"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+    android:id="@+id/camera_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent" />
 ```
 
 ### Step 4 - get `GenericTextRecognizer` instance from `ScanbotSDK` and attach it to `ScanbotCameraView`
@@ -61,12 +61,14 @@ textRecognizer.setValidator("#### ######")
 ```kotlin
 textRecognizerFrameHandler.addResultHandler(object : GenericTextRecognizerFrameHandler.ResultHandler {
     override fun handle(result: FrameHandlerResult<GenericTextRecognitionResult, SdkLicenseError>): Boolean {
-           if (result is FrameHandlerResult.Success && result.value.validationSuccessful) {
-               proceedToResult(result.value.rawText)
-               return true
-           }
-           return false
-       }
+        if (result is FrameHandlerResult.Success && result.value.validationSuccessful) {
+            // NOTE: 'handle' method runs in background thread - don't forget to switch to main before touching any Views
+            runOnUiThread {
+                proceedToResult(result.value.rawText)
+            }
+            return true
+        }
+        return false
     }
 })
 ```
@@ -76,10 +78,10 @@ textRecognizerFrameHandler.addResultHandler(object : GenericTextRecognizerFrameH
 ```kotlin
 // CUSTOM VALIDATION FUNCTION in addition to a pattern:
 genericTextScanner.setValidator("######", object : GenericTextRecognizer.GenericTextValidationCallback {
-           override fun validate(text: String): Boolean {
-               return text.first() in listOf('1', '2') // TODO: add additional validation for the recognized text
-           }
-       })
+    override fun validate(text: String): Boolean {
+        return text.first() in listOf('1', '2') // TODO: add additional validation for the recognized text
+    }
+})
 
 // CUSTOM CLEANER FUNCTION.
 // If the string you intend on scanning is not clearly separated from other parts of the text
@@ -106,5 +108,4 @@ genericTextScanner.allowedSymbols = setOf('a', 'b', 'c')
 // the same recognized result
 genericTextScanner.minimumNumberOfRequiredFramesWithEqualRecognitionResult // (default is 2)
 genericTextScanner.maximumNumberOfAccumulatedFrames // (default is 3)
-
 ```

@@ -11,19 +11,17 @@ The following fields are supported:
 - `CARD_NUMBER`,
 - `CARD_EXPIRATION_DATE`
 
-
 Try our [EHIC Scanner Example App](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/ehic-scanner) or check the following step by step integration instructions.
 
 ### Step 1 - Add EHIC Scanner Feature as a Dependency
 
 `HealthInsuranceCardScanner` is available with the SDK Package 3. You have to add the following dependency for it:
 
-```
+```groovy
 api "io.scanbot:sdk-package-3:$latestVersion"
 ```
 
 It can be used in conjunction with `ScanbotCameraView` or separately. Let's have a look at an example with `ScanbotCameraView`.
-
 
 ### Step 2 - Prepare the OCR language blobs
 The EHIC Scanner is based on the OCR feature of Scanbot SDK. Please check the [[Optical Character Recognition]] docs for more details.
@@ -35,7 +33,9 @@ Then on initialization of the SDK call the `prepareOCRLanguagesBlobs(true)` meth
 ```kotlin
 import io.scanbot.sdk.ScanbotSDKInitializer
 
-ScanbotSDKInitializer()
+	...
+
+	ScanbotSDKInitializer()
       .prepareOCRLanguagesBlobs(true)
       ...
       .initialize(this)
@@ -58,7 +58,7 @@ hicScannerFrameHandler.addResultHandler(object : HealthInsuranceCardScannerFrame
             is FrameHandlerResult.Success -> {
                 val detectionResult = result.value
                 if (detectionResult?.status == HealthInsuranceCardDetectionStatus.SUCCESS) {
-                    // to do something with result here
+                    // do something with result here
                 }
             }
             is FrameHandlerResult.Failure -> {

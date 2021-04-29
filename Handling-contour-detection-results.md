@@ -1,27 +1,6 @@
 You can handle the contour detection results using `ContourDetectorFrameHandler#addResultHandler`. It might be useful if you want to guide your user through the snapping process by, for instance, displaying respective icons and status messages.
 
-Java example:
-```java
-//Java example
-contourDetectorFrameHandler.addResultHandler(new ContourDetectorFrameHandler.ResultHandler() {
-
-    @Override
-    public boolean handle(@NotNull FrameHandlerResult<? extends ContourDetectorFrameHandler.DetectedFrame, ? extends SdkLicenseError> result) {
-        if (result instanceof FrameHandlerResult.Success) {
-            final ContourDetectorFrameHandler.DetectedFrame detectedFrame = (ContourDetectorFrameHandler.DetectedFrame) ((FrameHandlerResult.Success) result).getValue();
-            //handle result here
-        } else {
-            //there is a license problem that needs to be handled
-        }
-
-       return false;
-    }
-});
-```
-
-Kotlin example:
 ```kotlin
-//Kotlin example
 contourDetectorFrameHandler.addResultHandler(ContourDetectorFrameHandler.ResultHandler { result ->
     when (result) {
         is FrameHandlerResult.Success -> {

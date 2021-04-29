@@ -9,7 +9,7 @@ For example:
   * `DocumentAutoSnappingController`
   * `ContourDetectorFrameHandler`
   * `ContourDetector`
-  * `FinderOverlayView` / `AdaptiveFinderOverlayView`
+  * `FinderOverlayView` / `AdaptiveFinderOverlayView` / `ZoomFinderOverlayView`
 
 - Image Processing and Filters
   * `ImageProcessor`
