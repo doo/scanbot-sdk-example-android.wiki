@@ -16,6 +16,7 @@
     * [[Using EHIC Scanner]]
     * [[Using Multiple Objects Detector]]
     * [[Using Blur Estimator]]
+    * [[Using Generic Document Recognizer]]
     * [[Using ID Card Scanner]]
     * [[Using Data Scanner SDK]]
     * [[Using License Plate Scanner]]

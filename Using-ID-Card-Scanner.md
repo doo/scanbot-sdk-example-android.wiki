@@ -12,10 +12,10 @@ Try our [ID Card Scanner Example For Live Detection](https://github.com/doo/scan
 
 ### Step 1 - Add ID Card Scanner Feature as a Dependency
 
-`IdCardScanner` is available with the SDK Package 4. You have to add the following dependencies for it:
+`IdCardScanner` is available with the SDK Package 3. You have to add the following dependencies for it:
 
 ```groovy
-api "io.scanbot:sdk-package-4:$latestSdkVersion"
+api "io.scanbot:sdk-package-3:$latestSdkVersion"
 api "io.scanbot:sdk-idcard-assets:$latestSdkVersion"
 ```
 
@@ -51,6 +51,8 @@ override fun onCreate() {
 ### Step 4 - get `IdCardScanner` instance from `ScanbotSDK`, set the needed blurriness acceptance score and attach it to `ScanbotCameraView`
 
 ```kotlin
+// Please note that each call to this method will create a new instance of IdCardScanner
+// It should be used on a "single instance per screen" basis
 val idCardScanner = scanbotSdk.idCardScanner()
 idCardScanner.acceptedSharpnessScore = 80f
 val idCardScannerFrameHandler = IdCardScannerFrameHandler.attach(cameraView, idCardScanner)

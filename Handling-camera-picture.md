@@ -37,7 +37,7 @@ cameraView.addPictureCallback(object : PictureCallback() {
             // And crop using detected polygon to get the final document image:
             val documentImage = imageProcessor.processBitmap(bitmap, CropOperation(detectedPolygon))
 
-            // Work with the final document image (store it as a a file, etc)
+            // Work with the final document image (store it as a file, etc)
             // ...
 
             restartCamera()

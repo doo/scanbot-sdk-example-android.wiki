@@ -49,6 +49,21 @@ For example:
   * `HealthInsuranceCardScannerFrameHandler`
   * `HealthInsuranceCardScanner`
 
+- Generic Document Recognizer
+  * `ScanbotCameraView`
+  * `GenericDocumentRecognizerFrameHandler`
+  * `GenericDocumentRecognizer`
+
+- License Plate Scanner
+  * `ScanbotCameraView`
+  * `LicensePlateScannerFrameHandler`
+  * `LicensePlateScanner`
+
+- Text Data Scanner
+  * `ScanbotCameraView`
+  * `GenericTextRecognizerFrameHandler`
+  * `GenericTextRecognizer`
+
 - ID Card Scanning
   * `ScanbotCameraView`
   * `IdCardScannerFrameHandler`

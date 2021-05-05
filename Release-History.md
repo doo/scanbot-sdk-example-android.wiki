@@ -1,8 +1,25 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.82.0**
+The current version of the SDK is **1.83.0**
 
 ## Release History and Changelog
+
+### Version 1.83.0 (05 May 2021)
+- 🎉 New:
+  * Introduced Generic Document Recognizer which provides the ability to scan various types of documents including German ID Cards, Passports and Driver's licenses. See [[Using Generic Document Recognizer]]
+- 🚀 Improvements:
+  * `IdCardScanner` is now deprecated. Consider using `GenericDocumentRecognizer` instead
+- 🐞 Bug fixes:
+- ⚠️ Breaking changes:
+  * **IMPORTANT!** Classical component `BlurEstimator` is no longer a singleton! You should get your instance from SDK, configure it and use it as needed. Calling `ScanbotSDK(this).blurEstimator()` elsewhere will return a new instance of this component with default config
+  * **IMPORTANT!** Classical component `TextOrientationScanner` is no longer a singleton! You should get your instance from SDK, configure it and use it as needed. Calling `ScanbotSDK(this).textOrientationScanner()` elsewhere will return a new instance of this component with default config
+  * **IMPORTANT!** Classical component `IdCardScanner` is no longer a singleton! You should get your instance from SDK, configure it and use it as needed. Calling `ScanbotSDK.idCardScanner()` elsewhere will return a new instance of this component with default config
+  * Refactor RTU's `NfcPassportScanningResult` entity: make corresponding fields of type Int
+- 🚙 Under the hood:
+  * Switched from using `org.jetbrains:annotations` to `androidx.annotation:annotation`
+  * Improved FinderView behaviour in RTU `BarcodeScannerActivity` screen layout
+  * Updated 3rd party libraries used in SDK, see [[Open Source Libraries in Scanbot SDK]]
+
 
 ### Version 1.82.0 (21 Apr 2021)
 - 🎉 New:

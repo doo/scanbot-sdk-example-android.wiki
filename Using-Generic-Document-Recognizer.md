@@ -13,7 +13,7 @@ There are two ways to integrate the component into the application:
 - Ready to use UI component ([more about RTU UI](Ready-To-Use-UI))
 
 ## Generic Document Recognizer classical component
-Try our [Generic Document Recognizer Example For Live Detection](https://github.com/doo/scanbot-sdk-example-android/tree/ii/generic_document_classical_component/classical-components-demo/generic-document-recognizer-livedetection), [Generic Document Recognizer Example For Auto Snapping](https://github.com/doo/scanbot-sdk-example-android/tree/ii/generic_document_classical_component/classical-components-demo/generic-document-recognizer-autosnapping) or check the following step by step integration instructions.
+Try our [Generic Document Recognizer Example For Live Detection](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/generic-document-recognizer-livedetection), [Generic Document Recognizer Example For Auto Snapping](https://github.com/doo/scanbot-sdk-example-android/tree/master/classical-components-demo/igeneric-document-recognizer-autosnapping) or check the following step by step integration instructions.
 
 ### Step 1 - Add Generic Document Recognizer Feature as a Dependency
 
