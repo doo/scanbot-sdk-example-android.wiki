@@ -5,7 +5,7 @@ Currently, Generic Document Recognizer supports the following types of documents
 - German Passport
 - German Driver's license
 
-As a result of scanning, the user gets the `GenericDocumentRecognitionResult` object, which contains a cropped document image and a Generic Document object if the result of the scanning was successful.
+As a result of scanning, the user gets the `GenericDocumentRecognitionResult` object, which contains a cropped document image and a `GenericDocument` object if the result of the scanning was successful.
 Each field is represented by the `Field` class, holding field's type, cropped visual source, recognized text and confidence level value.
 
 There are two ways to integrate the component into the application:
