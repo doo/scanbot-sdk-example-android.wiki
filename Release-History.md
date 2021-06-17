@@ -3,6 +3,34 @@
 The current version of the SDK is **1.83.2**
 
 ## Release History and Changelog
+## What is the latest version of the Scanbot SDK for Android?
+
+The current version of the SDK is **1.84.0**
+
+## Release History and Changelog
+
+### Version 1.84.0 (17 Jun 2021)
+- 🎉 New:
+  * Added a new supported barcode format `BarcodeFormat.MSI_PLESSEY`. By default MSI-Plessey is disabled, you must explicitly pass it as an accepted type
+  * Additional parameter `msiPlesseyChecksumAlgorithms: EnumSet<MSIPlesseyChecksumAlgorithm>` in `BarcodeScannerAdditionalConfig` for `BarcodeDetector` classical component
+  * Additional parameter `msiPlesseyChecksumAlgorithms: EnumSet<MSIPlesseyChecksumAlgorithm>` in `BarcodeScannerAdditionalConfiguration` for RTU UI screens
+  * Added new parameter to the `SdkLicenseInfo` class `licenseStatusMessage: String?`
+- 🚀 Improvements:
+  * More clear default values for user guidance strings on RTU UI screens
+- 🐞 Bug fixes:
+  * Fixed a problem with UPC-A barcodes being recognized as EAN13 barcodes
+  * Moved `BlurEstimator` assets to Package 1
+- ⚠️ Breaking changes:
+  - Disability Certificate Scanner:
+    * The ML blobs are now available as a separated library `io.scanbot:sdk-dc-assets:$latestSdkVersion`. Please make sure to add it to your dependencies to be able to use `DCScanner`.
+    * The obsolete method `ScanbotSDKInitializer#prepareDcBlobs(prepareBlobs: Boolean)` was removed from the SDK API.
+    * Added a new type to supported Disability Certificate formats - `DCFormType.Form_1b_Custom`
+  * **IMPORTANT!** Classical components `TIFFWriter`, `MRZScanner`, `BlurEstimator`, `PayFormScanner`, `ChequeScanner`, `DCScanner`, `HealthInsuranceCardScanner` and `MultipleObjectsDetector` are no longer singletons! You should get your instance from SDK, configure it and use it as needed. Calling `ScanbotSDK(this).<component>()` elsewhere will return a new instance of this component with default config
+  * Refactor RTU's `NfcPassportScanningResult` entity: make corresponding fields of Int type.
+  * Added new `setValidationType(validationType: HealthInsuranceCardValidationType)` method in `HealthInsuranceCardScanner`
+  * Changed signature of the `handleLicenceStatusError` method in `IScanbotSDKLicenseErrorHandler`. Added additional parameter `errorMessage : String`
+  * Marked as deprecated `reinitWithValidationType(validationType: HealthInsuranceCardValidationType)` method in `HealthInsuranceCardScanner`
+
 
 ### Version 1.83.2 (20 May 2021)
 - 🚀 Improvements:
