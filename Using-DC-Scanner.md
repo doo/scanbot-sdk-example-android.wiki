@@ -19,7 +19,7 @@ Try our [DC Scanner Example Apps](https://github.com/doo/scanbot-sdk-example-and
 
 ```groovy
 implementation "io.scanbot:sdk-package-4:$latestVersion"
-implementation "io.scanbot:sdk-barcode-assets:$latestVersion"
+implementation "io.scanbot:sdk-dc-assets:$latestVersion"
 ```
 
 It can be used in conjunction with `ScanbotCameraView` or separately. Let's have a look at an example with `ScanbotCameraView`.
@@ -31,7 +31,7 @@ The DC Recognizer is based on the OCR feature of Scanbot SDK. Please check the [
 In order to use the DC Recognizer you need to prepare the English OCR language file.
 Place the `eng.traineddata` file in the assets sub-folder `assets/ocr_blobs/` of your app.
 
-Then on initialization of the SDK call the `prepareOCRLanguagesBlobs(true)` method. The usage of the DC Scanner also requires a call to `prepareDcBlobs(true)`:
+Then on initialization of the SDK call the `prepareOCRLanguagesBlobs(true)` method:
 
 ```kotlin
 import io.scanbot.sdk.ScanbotSDKInitializer
@@ -40,7 +40,6 @@ import io.scanbot.sdk.ScanbotSDKInitializer
 
     ScanbotSDKInitializer()
         .prepareOCRLanguagesBlobs(true)
-        .prepareDcBlobs(true)
         // ...
         .initialize(this)
 ```
