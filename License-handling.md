@@ -5,7 +5,8 @@ From version 1.60.0 we have removed the app termination mechanism on license err
 ```kotlin
 val licenseInfo = ScanbotSDKInitializer()
     .license(this, "")
-    .licenceErrorHandler(IScanbotSDKLicenseErrorHandler { status, feature ->
+    .licenceErrorHandler(IScanbotSDKLicenseErrorHandler { status, feature, message ->
+        LoggerProvider.logger.d("ScanbotSDK", "license status:${status.name}, message: $message")
         when (status) {
             StatusFailureNotSet,
             StatusFailureCorrupted,
@@ -33,6 +34,8 @@ val licenseInfo = ScanbotSDKInitializer()
 `licenseInfo` - new object that represents license information. It is also available from `ScanbotSDK(context).licenseInfo`
 
 `licenseInfo.status` - enum for current license status:
+
+`licenseInfo.licenseStatusMessage` - string that helps to understand the current license status 
 
 - StatusOkay - License is valid and accepted.    
 - StatusTrial - No license set yet. The SDK is in trial mode.    
