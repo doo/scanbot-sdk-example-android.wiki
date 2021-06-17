@@ -169,9 +169,9 @@ import io.scanbot.sdk.ScanbotSDK
 ScanbotSDKInitializer()
     .withLogging(true)
     .license(this, LICENSE_KEY)
-    .licenceErrorHandler(IScanbotSDKLicenseErrorHandler { status, feature ->
+    .licenceErrorHandler(IScanbotSDKLicenseErrorHandler { status, feature, message ->
         // Handle license errors here:
-        LoggerProvider.getLogger().d("ExampleApplication", "License status: ${status.name}")
+        LoggerProvider.logger.d("ExampleApplication", "license status:${status.name}, message: $message")
         if (feature != SdkFeature.NoSdkFeature) {
             LoggerProvider.getLogger().d("ExampleApplication", "Missing SDK feature in license: ${feature.name}")
         }
@@ -190,6 +190,7 @@ import io.scanbot.sdk.ScanbotSDK
 val licenseInfo = ScanbotSDK(activity).licenseInfo
 LoggerProvider.getLogger().d("ExampleApplication", "License status: ${licenseInfo.status}")
 LoggerProvider.getLogger().d("ExampleApplication", "License isValid: ${licenseInfo.isValid}")
+LoggerProvider.getLogger().d("ExampleApplication", "License message: ${licenseInfo.licenseStatusMessage}")
 
 if (licenseInfo.isValid) {
     // Making your call into ScanbotSDK API is safe now.
