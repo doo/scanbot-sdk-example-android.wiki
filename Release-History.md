@@ -1,8 +1,22 @@
 ## What is the latest version of the Scanbot SDK for Android?
 
-The current version of the SDK is **1.84.0**
+The current version of the SDK is **1.85.0**
 
 ## Release History and Changelog
+
+### Version 1.85.0 (1 Jul 2021)
+- 🎉 New:
+  * Brand new “Next Generation” machine-learning-based barcode scanning engine with improved reliability and much faster performance
+  * Added new config parameter `engineMode: EngineMode` in `BarcodeScannerConfig` for `ScanbotBarcodeDetector`. By default `ScanbotBarcodeDetector` uses `EngineMode.NextGen` based on a new ML model
+  * Added new RTU config method `setEngineMode(engineMode: EngineMode)` in `BarcodeScannerConfiguration`. By default - `EngineMode.NextGen`
+  * Added the possibility to customize the delay between successful frames for `BatchBarcodeScannerActivity`. Default changed from 1000 ms to 0 ms (no delay)
+- 🐞 Bug fixes:
+  * Fixed incorrect toolbar color on `NfcPassportScannerActivity`
+- ⚠️ Breaking changes:
+  * Removed `disableMlDetector` config parameter in `BarcodeScannerConfig`. Use `EngineMode.LegacyFast` instead.
+  * Removed `BarcodeDetectorType` class and `setDetectorType()` method from Barcode RTU screens. Use `setEngineMode(engineMode: EngineMode)` instead.
+  * Removed unused parameters `width: Int` and `height: Int` from `detectFromJpeg(jpeg: ByteArray, frameOrientation: Int)` method in `ScanbotBarcodeDetector`
+
 
 ### Version 1.84.0 (17 Jun 2021)
 - 🎉 New:
