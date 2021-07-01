@@ -164,11 +164,45 @@ Please see this full example implementation of a fully customizable Activity in 
 
 👉 [MainActivity.kt](https://github.com/doo/scanbot-sdk-example-android/blob/master/classical-components-demo/barcode-scanner/src/main/java/io/scanbot/example/ui/MainActivity.kt)
 
+### Main configuration
+
+Scanbot SDK provides the ability to modify the default configuration of `ScanbotBarcodeDetector`.
+Here is an example how to specify a completely custom `BarcodeScannerConfig`:
+
+```kotlin
+val barcodeDetector = ScanbotSDK(this).barcodeDetector()
+val config = BarcodeScannerConfig(
+    barcodeFormats = BarcodeFormat.COMMON_CODES,
+    acceptedDocumentFormats = emptyList(),
+    engineMode = EngineMode.NextGen,
+    saveCameraPreviewFrame = false,
+    additionalConfig = BarcodeScannerAdditionalConfig()
+)
+barcodeDetector.setConfig(config)
+```
+
+Alternatively, utilize method `modifyConfig` to change only some of parameters:
+
+```
+barcodeDetector.modifyConfig {
+    setBarcodeFormats(BarcodeFormat.COMMON_CODE)
+    setEngineMode(EngineMode.NextGen)
+}
+```
+
+Parameters, currently available in `BarcodeScannerConfig` are:
+
+- `barcodeFormats`: list of `BarcodeFormat`s to scan. Default is `BarcodeFormat.COMMON_CODES`
+- `acceptedDocumentFormats`: list of `BarcodeDocumentFormat`s to scan. Default is the empty list, meaning no filtering is done and all formats are accepted.
+- `engineMode`: defines used Barcode Scanner `EngineMode`. Default is `EngineMode.NextGen`
+- `saveCameraPreviewFrame`: whether detector should save a frame with the successful detection result. If `true` - `BarcodeScanningResult` will contain the camera preview frame `Bitmap`, otherwise the preview frame will not be collected. Defaults to `false`.
+- `additionalConfig`: additional config for specific barcode types.
+
 ### Additional configuration
 
 Some peculiar use-cases require special handling. For example, we can configure `ScanbotBarcodeDetector` to scan only barcodes of expected lengths. This might reduce false scans. Such parameters work only for enumerated types of barcodes and, usually, you don't need to modify their default values.
 
-You can specify these parameters via `BarcodeScannerAdditionalConfig` entity as a part of `BarcodeScannerConfig`:
+User can specify these parameters via `BarcodeScannerAdditionalConfig` entity as a part of `BarcodeScannerConfig`:
 
 ```kotlin
 val barcodeDetector = ScanbotSDK(this).barcodeDetector()
@@ -177,6 +211,7 @@ val additionalConfig = BarcodeScannerAdditionalConfig(
     maximumTextLength = 0,
     minimum1DQuietZoneSize = 10,
     gs1DecodingEnabled = true,
+    msiPlesseyChecksumAlgorithms = EnumSet.of(MSIPlesseyChecksumAlgorithm.Mod10)
 )
 val config = BarcodeScannerConfig(
 	additionalConfig = additionalConfig,
@@ -185,7 +220,7 @@ val config = BarcodeScannerConfig(
 barcodeDetector.setConfig(config)
 ```
 
-Alternatively, you can utilize methods `modifyConfig` and `modifyAdditionalConfig` to only edit some of parameters:
+Alternatively, utilize methods `modifyConfig` and `modifyAdditionalConfig` to edit only some of parameters:
 
 ```kotlin
 barcodeDetector.modifyConfig {
@@ -194,6 +229,7 @@ barcodeDetector.modifyConfig {
         setMaximumTextLength(0)
         setMinimum1DQuietZoneSize(10)
         setGs1DecodingEnabled(true)
+        setMsiPlesseyChecksumAlgorithms(EnumSet.of(MSIPlesseyChecksumAlgorithm.Mod10))
     }
 	// modify other parameters
 }
@@ -205,3 +241,4 @@ Parameters, currently available in `BarcodeScannerAdditionalConfig` are:
 - `maximumTextLength`: maximum text length of the detected barcode. Setting to zero removes the limit. The default value is 0 (the setting is turned off). Currently works for ITF barcodes only!
 - `minimum1DQuietZoneSize`: minimum required quiet zone on the barcode. Measured in modules (the size of a minimal bar on the barcode). The default value is 10. Currently works for ITF barcodes only!
 - `gs1DecodingEnabled`: when set to `true`, the scanner assumes that the barcode can be a GS1 barcode. Turn it off, if you don't want to see decoded FNC1 characters ("]C1" and ASCII char 29). The default is `true`. Currently works for CODE128 barcodes only!
+- `msiPlesseyChecksumAlgorithms`: the checksum algorithms for MSI Plessey barcodes. The default value is `MSIPlesseyChecksumAlgorithm.Mod10`.
