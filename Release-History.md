@@ -16,7 +16,8 @@ The current version of the SDK is **1.85.0**
   * Removed `disableMlDetector` config parameter in `BarcodeScannerConfig`. Use `EngineMode.LegacyFast` instead.
   * Removed `BarcodeDetectorType` class and `setDetectorType()` method from Barcode RTU screens. Use `setEngineMode(engineMode: EngineMode)` instead.
   * Removed unused parameters `width: Int` and `height: Int` from `detectFromJpeg(jpeg: ByteArray, frameOrientation: Int)` method in `ScanbotBarcodeDetector`
-
+- 🚙 Under the hood:
+  * New third-party libraries: xsimd, xtl und xtensor (see Libraries.txt)
 
 ### Version 1.84.0 (17 Jun 2021)
 - 🎉 New:
